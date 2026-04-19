@@ -97,13 +97,17 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **BATCH-05**: Cancellation support on every long-running operation
 - [ ] **BATCH-06**: Operations panel shows in-flight work across the app
 
-### Procedural Trader Pool
+### Procedural Trader Pool — Top 100 Elite Roster (selected from candidate pool)
 
-- [ ] **POOL-01**: Generate at least 180 named procedural traders with archetype-aligned methodology assignments (smooth compounder, volatile but profitable, blown account, niche specialist, etc.)
+- [ ] **POOL-01**: Active roster of exactly **100 elite traders** — the "Phalanx 100." Selected via qualifier tournament from a larger candidate pool (POOL-06/07). No procedural trader enters the active roster without passing the qualifier gate.
 - [ ] **POOL-02**: Trader name generator uses real-name blocklist to avoid accidental collision with public traders
 - [ ] **POOL-03**: Each trader has persistent identity (UUID), tagline, primary methodology, secondary methodologies, risk profile, instrument preferences, timeframe preferences, persistent track record across seasons
 - [ ] **POOL-04**: Trader detail view shows real backtest history (no synthetic curves in v1), per-methodology performance, per-season ranking
-- [ ] **POOL-05**: Roster persists across sessions; new traders can be added; existing traders cannot be silently regenerated
+- [ ] **POOL-05**: Roster persists across sessions; the 100 slots are stable across runs; existing traders cannot be silently regenerated; entry/exit happens only via the qualifier or replacement cycle
+- [ ] **POOL-06**: Candidate pool generator — produce **500–1000 procedural traders** per qualifier round, each with archetype + methodology assignment (smooth compounder, volatile-but-profitable, niche specialist, contrarian, etc.). Configurable cap, default 600.
+- [ ] **POOL-07**: Qualifier gate — every candidate runs through the **full Tournament-mode pipeline** before becoming eligible: explicit IS+OOS split, modelling quality ≥ 90%, structural risk filter pass (no martingale/grid/asymmetric payoff), ≥ 200 trades, OOS-degradation penalty applied. Top 100 by composite score are admitted to the active roster. Failed candidates are recorded in a `qualifier_log` table with the gate they failed (audit trail).
+- [ ] **POOL-08**: Roster replacement cycle — at season end, traders ranking in the bottom 10 of the Phalanx 100 for **3 consecutive seasons** are eligible for replacement. Trigger a candidate-pool re-run; new top-of-pool challengers replace bottom-of-roster slots. Replacement events logged with rationale.
+- [ ] **POOL-09**: Roster quality dashboard — surface the qualifier round results (how many candidates ran, how many passed each gate, distribution of composite scores, current Phalanx 100 vs candidate Top 200 cutoff). Makes the meta-tournament visible to the user.
 
 ### Hall of Fame
 
@@ -292,6 +296,10 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 | POOL-03 | Phase 4 | Pending |
 | POOL-04 | Phase 4 | Pending |
 | POOL-05 | Phase 4 | Pending |
+| POOL-06 | Phase 4 | Pending |
+| POOL-07 | Phase 4 | Pending |
+| POOL-08 | Phase 4 | Pending |
+| POOL-09 | Phase 4 | Pending |
 | UI-01 | Phase 4 | Pending |
 | UI-02 | Phase 4 | Pending |
 | UI-03 | Phase 4 | Pending |
@@ -329,7 +337,7 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 | QUAL-05 | Phase 0 | Pending |
 
 **Coverage:**
-- v1 requirements: **106 total** (REQUIREMENTS.md previously stated 91 — corrected during roadmap creation; METHOD-00 added during Phase 0 planning to own the schema-freeze deliverable; per-category: FOUND 7 + ONBOARD 5 + INGEST 10 + METHOD 8 + SCORE 8 + TOURN 10 + GEN 12 + BATCH 6 + POOL 5 + HOF 8 + FT 10 + COMPL 5 + UI 7 + QUAL 5 = 106)
+- v1 requirements: **110 total** (POOL category grew 5→9 when the Phalanx 100 elite-roster + qualifier-tournament filtering model replaced the flat 180-trader pool; per-category: FOUND 7 + ONBOARD 5 + INGEST 10 + METHOD 8 + SCORE 8 + TOURN 10 + GEN 12 + BATCH 6 + POOL 9 + HOF 8 + FT 10 + COMPL 5 + UI 7 + QUAL 5 = 110)
 - Mapped to phases: **106** (100% coverage, zero orphans, zero duplicates)
 - Unmapped: **0**
 

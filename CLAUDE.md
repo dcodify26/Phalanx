@@ -2,7 +2,7 @@
 
 ## Project Brief
 
-Phalanx is a local-first Tauri desktop application that runs a continuous tournament between hundreds of named trading personas, each producing MT4 Expert Advisors that are scored on real MT4 Strategy Tester backtests over 10+ years of tick data. The top 3 strategies each season graduate to forward-testing on a demo broker account. Built as a single-user power tool for a serious retail trader who wants to discover disciplined, smooth-equity strategies through mass iteration rather than hand-crafting one EA at a time.
+Phalanx is a local-first Tauri desktop application that runs a continuous tournament between **the Phalanx 100** — an elite roster of trading personas selected from a much larger procedural candidate pool by a qualifier tournament. Each of the 100 produces MT4 Expert Advisors scored on real MT4 Strategy Tester backtests over 10+ years of tick data. The top 3 strategies each season graduate to forward-testing on a demo broker account. The roster itself is a meta-tournament: candidates must pass the full Tournament-mode discipline (IS+OOS, modelling quality ≥ 90%, structural risk filter, OOS-degradation penalty) before earning a slot. Built as a single-user power tool for a serious retail trader who wants to discover disciplined, smooth-equity strategies through mass iteration rather than hand-crafting one EA at a time.
 
 **Core value:** The smoothest equity curve over 10+ years of real backtest data wins — enforced through real MT4 ingestion, mandatory out-of-sample validation, and a composite scoring formula that penalises chop, drawdown, and overfitting.
 
@@ -75,7 +75,7 @@ All roles operate to the **Top 1% Standard**: if the output would not be recogni
 ## Planning
 
 - Project: `.planning/PROJECT.md`
-- Requirements: `.planning/REQUIREMENTS.md` (105 v1 REQ-IDs across 14 categories)
+- Requirements: `.planning/REQUIREMENTS.md` (110 v1 REQ-IDs across 14 categories — POOL grew 5→9 for the Phalanx 100 elite-roster + qualifier-tournament model)
 - Roadmap: `.planning/ROADMAP.md` (7 phases)
 - State: `.planning/STATE.md`
 - Research: `.planning/research/` (STACK.md, FEATURES.md, ARCHITECTURE.md, PITFALLS.md, SUMMARY.md)

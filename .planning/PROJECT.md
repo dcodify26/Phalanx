@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Phalanx is a local-first desktop application that runs a continuous tournament between hundreds of named trading personas, each producing MT4 Expert Advisors that are scored on real MT4 Strategy Tester backtests over 10+ years of tick data. The top 3 strategies each season graduate to forward-testing on a demo broker account. Built as a single-user power tool for a serious retail trader who wants to discover disciplined, smooth-equity strategies through mass iteration rather than hand-crafting one EA at a time.
+Phalanx is a local-first desktop application that runs a continuous tournament between **the Phalanx 100** — an elite roster of trading personas selected from a much larger procedural candidate pool by a qualifier tournament. Each of the 100 produces MT4 Expert Advisors scored on real MT4 Strategy Tester backtests over 10+ years of tick data. The top 3 strategies each season graduate to forward-testing on a demo broker account. The roster itself is a meta-tournament: candidates must pass the full Tournament-mode discipline (IS+OOS, modelling quality ≥ 90%, structural risk filter, OOS-degradation penalty) before earning a slot. Built as a single-user power tool for a serious retail trader who wants to discover disciplined, smooth-equity strategies through mass iteration rather than hand-crafting one EA at a time.
 
 ## Core Value
 
@@ -28,7 +28,7 @@ The smoothest equity curve over 10+ years of real backtest data wins — and the
 - [ ] Lab mode vs Tournament mode — Lab accepts any backtest range; Tournament requires train/validate/out-of-sample split with OOS-degradation penalty
 - [ ] Persistent local SQLite store — traders, methodologies, strategies, backtest_runs, trade_log, tournament_seasons, scores; UUID PKs and timestamp columns from day one for v2 sync-readiness
 - [ ] Hall of Fame inspired-by personas — Diera Almira, ICT, Rayner Teo, Al Brooks, Tom Hougaard, Ross Cameron with public-source citations and "inspired-by" badges; no fabricated quotes or invented track records
-- [ ] Procedural trader pool — generate hundreds of named personas with archetype-aligned methodology assignments (smooth compounder, volatile, blown account, etc.)
+- [ ] Procedural trader pool — Phalanx 100 elite roster selected from 500–1000 procedural candidates via a qualifier tournament that applies the full Tournament-mode gate (IS+OOS, modelling quality, structural risk filter, OOS-degradation). Roster replacement cycles bottom-of-100 traders out at season ends.
 - [ ] Tournament + leaderboard UI ported from prototype, with new screens for batch orchestration and walk-forward visualisation
 - [ ] Forward-test on demo broker — top-3 strategies attach to a designated demo MT4 account, live equity polled and tracked vs backtest expectation
 - [ ] Phalanx visual identity — serif-italic display, gold accents, dark austere palette, military-formation logo, locked from prototype
@@ -85,6 +85,7 @@ The smoothest equity curve over 10+ years of real backtest data wins — and the
 | AI-driven trader agents (real Claude calls) deferred to v2 | Cost + architecture not proven; v1 personas are procedural | — Pending |
 | Hall of Fame "inspired-by" attribution model from prototype | Public methodology only, no quotes, citation links — keep as-is | — Pending |
 | Phalanx brand and prototype UI/UX ported as-is | Already shipped, validated, on-thesis | — Pending |
+| Phalanx 100 elite roster + qualifier-tournament filter | Replaces the flat 180-trader pool from the prototype. "Best of the best make it into the 100" matches the smoothness thesis — only candidates that survive the same discipline as competing strategies earn a slot. | — Pending (added 2026-04-19) |
 
 ---
-*Last updated: 2026-04-19 after initialization*
+*Last updated: 2026-04-19 after Phalanx 100 elite-roster scope change*

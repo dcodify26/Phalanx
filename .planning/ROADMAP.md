@@ -2,7 +2,7 @@
 
 ## Overview
 
-Phalanx is built in seven phases that each ship a verifiable, demoable slice of the system — never horizontal layers. Phase 0 lays the Tauri/Rust/SQLite foundation, freezes the methodology JSON Schema, and stands up the disclaimer + demo-only compliance gates. Phase 1 delivers the MT4 `.htm` ingestion vertical slice — drop one report, see one row — gated by a five-broker fixture suite. Phase 2 builds the methodology registry, composite scoring engine (with structural risk filter and walk-forward / OOS-degradation penalty), and tournament state machine; the methodology JSON Schema freezes at this phase's exit. Phase 3 produces the MQL4 EA generator, with a look-ahead lint pass built **before** the first template ships. Phase 4 wires batch orchestration, the procedural trader pool, and the prototype UI port together so the product is fully demoable end-to-end. Phase 5 adds forward-testing on demo broker (with three-source verification) and swaps Hall of Fame personas from synthetic curves to real backtest results. Phase 6 is the polish, brand lock, and final QA + Security + Compliance sign-off before release.
+Phalanx is built in seven phases that each ship a verifiable, demoable slice of the system — never horizontal layers. Phase 0 lays the Tauri/Rust/SQLite foundation, freezes the methodology JSON Schema, and stands up the disclaimer + demo-only compliance gates. Phase 1 delivers the MT4 `.htm` ingestion vertical slice — drop one report, see one row — gated by a five-broker fixture suite. Phase 2 builds the methodology registry, composite scoring engine (with structural risk filter and walk-forward / OOS-degradation penalty), and tournament state machine; the methodology JSON Schema freezes at this phase's exit. Phase 3 produces the MQL4 EA generator, with a look-ahead lint pass built **before** the first template ships. Phase 4 wires batch orchestration and the prototype UI port together, then stands up the **Phalanx 100 elite roster** by running 500–1000 procedural candidates through a qualifier tournament that applies the full Tournament-mode gate; only candidates that survive earn one of the 100 slots. Phase 5 adds forward-testing on demo broker (with three-source verification) and swaps Hall of Fame personas from synthetic curves to real backtest results. Phase 6 is the polish, brand lock, and final QA + Security + Compliance sign-off before release.
 
 ## Phases
 
@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 1: MT4 `.htm` Ingestion Vertical Slice** - Drop one .htm → see one row in Lab; parser passes against ≥5 broker locales
 - [ ] **Phase 2: Methodology Registry + Tournament Scoring + WFO** - Schema-frozen registry, composite score with structural risk filter, walk-forward + OOS-degradation, season state machine
 - [ ] **Phase 3: MQL4 EA Generator (with look-ahead lint)** - Compilable .mq4 produced from `(Methodology, TraderSpec)`; look-ahead lint built **before** first template
-- [ ] **Phase 4: Batch Orchestration + Trader Pool + UI Port** - Generate N EAs in parallel, ingest a directory, sorted leaderboard; brand-locked UI ported from prototype
+- [ ] **Phase 4: Batch Orchestration + Phalanx 100 Roster + UI Port** - Generate N EAs in parallel, ingest a directory, sorted leaderboard; stand up the Phalanx 100 elite roster via qualifier tournament; brand-locked UI ported from prototype
 - [ ] **Phase 5: Forward-Test on Demo Broker + Hall of Fame** - Top-3 attached to demo with three-source verification; HoF personas swapped from synthetic to real backtest curves
 - [ ] **Phase 6: Polish + Final Compliance + Release** - Disclaimer footers everywhere, performance pass, code signing, QA + Security + Compliance sign-off, signed installer
 
@@ -76,16 +76,18 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. Optional `metaeditor.exe /compile` step (gated behind the COMPL-05 EULA sign-off from Phase 0) parses the `.log` output and surfaces compile errors loudly to the user; success or failure is recorded against the strategy row.
 **Plans**: TBD
 
-### Phase 4: Batch Orchestration + Trader Pool + UI Port
-**Goal**: Make the product fully demoable — generate N EAs in parallel for a season, ingest a directory of reports with progress + cancellation, render the brand-locked UI ported from the prototype, and populate the procedural trader pool.
+### Phase 4: Batch Orchestration + Phalanx 100 Roster + UI Port
+**Goal**: Make the product fully demoable — generate N EAs in parallel for a season, ingest a directory of reports with progress + cancellation, render the brand-locked UI ported from the prototype, and stand up the **Phalanx 100 elite roster** by running 500–1000 procedural candidates through a qualifier tournament that applies the full Tournament-mode gate.
 **Depends on**: Phase 3
-**Requirements**: BATCH-01, BATCH-02, BATCH-03, BATCH-04, BATCH-05, BATCH-06, POOL-01, POOL-02, POOL-03, POOL-04, POOL-05, UI-01, UI-02, UI-03, UI-04, UI-05, UI-06, UI-07
+**Requirements**: BATCH-01, BATCH-02, BATCH-03, BATCH-04, BATCH-05, BATCH-06, POOL-01, POOL-02, POOL-03, POOL-04, POOL-05, POOL-06, POOL-07, POOL-08, POOL-09, UI-01, UI-02, UI-03, UI-04, UI-05, UI-06, UI-07
 **Success Criteria** (what must be TRUE):
   1. User can start a tournament season, generate N EAs for N traders in parallel (`tokio::task::JoinSet`), and watch a real-time progress UI showing total / completed / failed (with reasons) / ETA; every long-running operation is cancellable.
   2. User can ingest a directory of `.htm` reports — atomic per-report transactions, parallel parse, progress events streamed via Tauri events (no polling) — and see the leaderboard re-rank on completion without a manual refresh.
-  3. User can browse the procedural trader pool of at least 180 named personas with archetype-aligned methodology assignments; the real-name blocklist prevents accidental collision with public traders, and the roster persists across sessions (no silent regeneration).
-  4. User can navigate all nine core views (Floor, Leaderboard, Trader Detail, Strategy Lab, Tournament, Live Book, Hall of Fame, Methodology Editor, Settings) with the locked Phalanx visual identity (serif-italic display, gold accents, austere dark palette, military-formation logo) ported from the prototype.
-  5. Equity-curve charts (Lightweight Charts canvas) render any series — including 50k+ trade equity — in under 500ms by LTTB-downsampling > 500 points and using binary IPC for payloads > 100KB; Tauri events trigger TanStack Query invalidation, never polling.
+  3. User can run a **qualifier tournament** that generates 500–1000 procedural candidates and filters them through the full Tournament-mode pipeline (IS+OOS, modelling quality ≥ 90%, structural risk filter, ≥ 200 trades, OOS-degradation penalty); the top 100 by composite score become the **Phalanx 100** active roster. Failed candidates are recorded in a `qualifier_log` table with the gate they failed.
+  4. User can browse the Phalanx 100 active roster — exactly 100 elite personas with archetype-aligned methodology assignments — plus the **Roster Quality Dashboard** showing how many candidates ran, how many passed each qualifier gate, the score distribution, and the cutoff between admitted and rejected. The real-name blocklist prevents accidental collision with public traders. Roster persists across sessions (no silent regeneration); entry/exit happens only via qualifier or replacement cycle.
+  5. At season end, traders ranking in the **bottom 10 of the Phalanx 100 for 3 consecutive seasons** are replaced via a candidate-pool re-run; replacement events are logged with rationale.
+  6. User can navigate all nine core views (Floor, Leaderboard, Trader Detail, Strategy Lab, Tournament, Live Book, Hall of Fame, Methodology Editor, Settings) with the locked Phalanx visual identity (serif-italic display, gold accents, austere dark palette, military-formation logo) ported from the prototype.
+  7. Equity-curve charts (Lightweight Charts canvas) render any series — including 50k+ trade equity — in under 500ms by LTTB-downsampling > 500 points and using binary IPC for payloads > 100KB; Tauri events trigger TanStack Query invalidation, never polling.
 **Plans**: TBD
 
 ### Phase 5: Forward-Test on Demo Broker + Hall of Fame
@@ -122,7 +124,7 @@ Phases execute in numeric order: 0 → 1 → 2 → 3 → 4 → 5 → 6 (decimals
 | 1. MT4 `.htm` Ingestion Vertical Slice | 0/TBD | Not started | - |
 | 2. Methodology Registry + Tournament Scoring + WFO | 0/TBD | Not started | - |
 | 3. MQL4 EA Generator (with look-ahead lint) | 0/TBD | Not started | - |
-| 4. Batch Orchestration + Trader Pool + UI Port | 0/TBD | Not started | - |
+| 4. Batch Orchestration + Phalanx 100 Roster + UI Port | 0/TBD | Not started | - |
 | 5. Forward-Test on Demo Broker + Hall of Fame | 0/TBD | Not started | - |
 | 6. Polish + Final Compliance + Release | 0/TBD | Not started | - |
 
