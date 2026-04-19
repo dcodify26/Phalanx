@@ -6,21 +6,32 @@
 //!   - typed IPC commands via `tauri-specta` (FOUND-07)
 //!   - the frameless 1600x1000 window (declared in `tauri.conf.json`)
 //!   - the `tauri-plugin-window-state` size/position persistence
-//!   - the `tauri-plugin-fs` and `tauri-plugin-dialog` plugins
-//!     (capabilities in `capabilities/default.json` gate what they touch)
-//!
-//! In debug builds the tauri-specta `Builder` exports the typed TS bindings
-//! into `../src/ipc/bindings.ts` so frontend code stays in lock-step with
-//! the Rust IPC surface (Pitfall B in 00-RESEARCH.md). The same export is
-//! also exposed via the standalone `bindings` binary so CI / pre-commit
-//! hooks can regenerate without launching a GUI.
+//!   - the `tauri-plugin-fs`, `tauri-plugin-dialog`, `tauri-plugin-sql`
+//!     plugins (capabilities in `capabilities/default.json` gate them)
+//!   - the storage-safety gate (FOUND-04) — refuses OneDrive/Dropbox/
+//!     Google Drive parents with an actionable error
+//!   - the daily-rotating tracing subscriber (FOUND-05) into
+//!     `<app_data_dir>/logs/`
+//!   - the sqlx-managed SQLite store (FOUND-03) at
+//!     `<storage_dir>/phalanx.db` with migration 0001 applied
+//!   - the layered Figment configuration (FOUND-06)
+//!   - the unified `AppState` injected via `app.manage(state)`
 
+pub mod app_state;
 pub mod commands;
+pub mod config;
 pub mod error;
+pub mod logging;
 pub mod services;
+
+#[cfg(test)]
+mod config_test;
 
 use tauri::Manager;
 use tauri_specta::{collect_commands, Builder};
+
+use crate::app_state::AppState;
+use crate::error::AppError;
 
 /// Build the tauri-specta `Builder` with every IPC command + event the
 /// app exposes. Single source of truth shared by `run()` and the
@@ -75,8 +86,6 @@ pub fn run() {
     // The file is committed; CI fails on a dirty `git diff src/ipc/bindings.ts`.
     #[cfg(debug_assertions)]
     {
-        // Don't crash the app if the export fails (e.g., read-only FS in CI);
-        // the standalone `bindings` binary is the primary path.
         match export_bindings() {
             Ok(p) => eprintln!("[phalanx] tauri-specta bindings written to {}", p.display()),
             Err(e) => eprintln!("[phalanx] tauri-specta export skipped: {e}"),
@@ -87,10 +96,39 @@ pub fn run() {
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_window_state::Builder::default().build())
+        // tauri-plugin-sql opens its OWN connection to the same file the
+        // sqlx pool below opens — sqlite supports concurrent readers + a
+        // single writer with WAL, so this is fine. Both connections route
+        // through the same libsqlite3-sys (Pitfall A — verified via
+        // `cargo tree -p sqlx | grep -c '^sqlx v'` returning 1).
+        .plugin(tauri_plugin_sql::Builder::default().build())
         .invoke_handler(specta_builder.invoke_handler())
         .setup(move |app| {
             // Mount tauri-specta event listeners on the main runtime handle.
             specta_builder.mount_events(app);
+
+            // ─── Storage / logging / DB / config bringup ───
+            // Order matters:
+            //   1. resolve + safety-check storage dir   (Plan 02 / FOUND-04)
+            //   2. init logging                          (Plan 02 / FOUND-05)
+            //   3. init database (sqlx pool + migrate)  (Plan 02 / FOUND-03)
+            //   4. load config                           (Plan 02 / FOUND-06)
+            //   5. construct AppState + manage()
+            //
+            // Any failure is fatal; we log via tracing::error! when we can
+            // and surface to stderr, then return Err to abort startup.
+            match bringup(app.handle()) {
+                Ok(state) => {
+                    app.manage(state);
+                }
+                Err(e) => {
+                    eprintln!("[phalanx] FATAL — startup failed: {e}");
+                    if tracing::dispatcher::has_been_set() {
+                        tracing::error!(error = %e, "phalanx startup failed");
+                    }
+                    return Err(Box::new(e));
+                }
+            }
 
             // Show the main window once setup is done so the user never
             // sees an empty frame during JS bundle load.
@@ -102,4 +140,57 @@ pub fn run() {
         })
         .run(tauri::generate_context!())
         .expect("error while running phalanx tauri app");
+}
+
+/// Synchronous startup glue. We can't use the macro-generated tokio
+/// runtime in the setup hook, so we spin a small one just for the
+/// async db init.
+fn bringup(app: &tauri::AppHandle) -> Result<AppState, AppError> {
+    use crate::services::storage_safety;
+
+    // 1. Resolve + safety-check storage directory.
+    let storage_dir = storage_safety::default_storage_dir(app)?;
+
+    // App data dir for logs + config (sibling of storage dir, both
+    // under %LOCALAPPDATA%/dev.phalanx.app on Windows by default).
+    let app_data_dir = app.path().app_data_dir()?;
+    std::fs::create_dir_all(&app_data_dir)?;
+    let app_config_dir = app.path().app_config_dir()?;
+    std::fs::create_dir_all(&app_config_dir)?;
+
+    // 2. Init logging — returns the WorkerGuard we hold in AppState.
+    let log_guard = logging::init(&app_data_dir)?;
+
+    // 3. Init database — runs migration 0001 + applies pragmas.
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .map_err(|e| AppError::Other(format!("tokio runtime build: {e}")))?;
+    let db = runtime
+        .block_on(async { phalanx_repository::init_database(&storage_dir).await })
+        .map_err(|e| match e {
+            phalanx_repository::RepositoryError::Sqlx(s) => AppError::Db(s),
+            phalanx_repository::RepositoryError::Migrate(m) => AppError::Migrate(m),
+            phalanx_repository::RepositoryError::Io(io) => AppError::Io(io),
+            phalanx_repository::RepositoryError::InvalidStoragePath(s) => AppError::Other(s),
+        })?;
+
+    // 4. Load config.
+    let config = config::Config::load(&app_config_dir)?;
+
+    // 5. Single highest-signal startup line — captures the four locations
+    // ops will need when something goes sideways at boot.
+    tracing::info!(
+        storage_dir = %storage_dir.display(),
+        log_dir = %app_data_dir.join("logs").display(),
+        config_dir = %app_config_dir.display(),
+        sqlx_pool_size = 8,
+        "phalanx bringup complete",
+    );
+
+    Ok(AppState {
+        db,
+        config,
+        _log_guard: log_guard,
+    })
 }
