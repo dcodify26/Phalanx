@@ -43,17 +43,16 @@ pub const DISCLAIMER_VERSION: i32 = 1;
 ///   -> `src-tauri/`                      (..)
 ///   -> `phalanx/`                        (..)
 ///   -> `phalanx/resources/disclaimer/v1.md`
-pub const DISCLAIMER_TEXT: &str =
-    include_str!("../../../../resources/disclaimer/v1.md");
+pub const DISCLAIMER_TEXT: &str = include_str!("../../../../resources/disclaimer/v1.md");
 
 /// Returns `true` if the user must (re-)acknowledge the disclaimer.
 ///
 /// Three cases:
 /// * `None` — first run, never acknowledged → must acknowledge.
 /// * `Some(v)` where `v < DISCLAIMER_VERSION` — copy bumped since last
-///    ack → must re-acknowledge.
+///   ack → must re-acknowledge.
 /// * `Some(v)` where `v >= DISCLAIMER_VERSION` — current (or future, in
-///    the unlikely case of a downgrade) → skip the modal.
+///   the unlikely case of a downgrade) → skip the modal.
 ///
 /// Plan 00-05's modal logic calls this on launch with the value loaded
 /// from `app_settings.disclaimer_version`.

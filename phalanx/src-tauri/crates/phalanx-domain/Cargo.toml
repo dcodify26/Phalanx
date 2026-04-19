@@ -21,3 +21,9 @@ sqlx = { workspace = true }
 # referenced by tauri-specta-decorated commands and surface in the
 # generated TS bindings (Plan 00-04, COMPL-01 + COMPL-03).
 specta = { workspace = true }
+
+[dev-dependencies]
+# COMPL-03 audit-script integration test (tests/audit_script.rs) plants a
+# regression in a tempdir, invokes pwsh against the audit script, and
+# asserts non-zero exit code.
+tempfile = "3"

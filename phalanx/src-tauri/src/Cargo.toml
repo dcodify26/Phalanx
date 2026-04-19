@@ -69,6 +69,12 @@ tempfile = "3"
 serial_test = "3"
 temp-env = "0.3"
 tokio = { workspace = true }
+# COMPL-03 — trybuild compile-fail harness. Asserts that
+# tests/compile_fail/no_live_kind.rs (which tries to construct
+# AccountKind::Live) does NOT compile. If the test ever starts
+# compiling, someone added the Live variant without the COMPL-03
+# release sign-off — CI catches this.
+trybuild = "1"
 
 [features]
 # DELIBERATELY NOT DEFINED in v1: no `live_unsafe` feature exists.

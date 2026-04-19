@@ -65,6 +65,18 @@ jobs:
       - name: cargo deny
         run: cargo deny --manifest-path src-tauri/Cargo.toml --all-features check advisories bans licenses sources
 
+      - name: COMPL-03 audit — no live-broker code paths
+        # Greps the source tree for `live_unsafe`, `AccountKind::Live`,
+        # `cfg(feature = "live_unsafe")`, and broker-live URL patterns.
+        # See scripts/audit-no-live-paths.ps1 + .planning/phases/00-foundation-compliance-gates/00-RESEARCH.md §5.2.
+        run: pwsh ./scripts/audit-no-live-paths.ps1
+        shell: pwsh
+
+      - name: COMPL-03 trybuild compile-fail test
+        # Asserts that `tests/compile_fail/no_live_kind.rs` does NOT compile.
+        # Proves the AccountKind::Live variant is absent at compile time.
+        run: cargo test --manifest-path src-tauri/Cargo.toml --test trybuild
+
       - name: Generator look-ahead lint stub
         # Phase 0: no templates yet → stub returns SUCCESS with a friendly message.
         # Phase 3: drop in real rules; workflow stays unchanged.

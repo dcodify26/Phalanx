@@ -1,0 +1,5 @@
+error[E0599]: no variant or associated item named `Live` found for enum `AccountKind` in the current scope
+  --> tests/compile_fail/no_live_kind.rs:24:26
+   |
+24 |     let _ = AccountKind::Live;
+   |                          ^^^^ variant or associated item not found in `AccountKind`

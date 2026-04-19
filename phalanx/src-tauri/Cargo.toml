@@ -89,3 +89,28 @@ panic = "abort"
 [profile.dev]
 opt-level = 0
 incremental = true
+
+# ─── COMPL-03 — DEMO-ONLY ENFORCEMENT (compile-time invariant) ───
+#
+# DELIBERATELY NOT DEFINED in this workspace or in any member crate:
+# the `live_unsafe` feature does not exist. There is no opt-in path
+# to a live-broker code path in v1.
+#
+# A future v2 release that wants to ship live trading must:
+#   1. Add a `live_unsafe = []` feature to the host binary's [features]
+#      block in src/Cargo.toml.
+#   2. Pass a separate Compliance + Legal review (LIVE-01..04
+#      requirements in REQUIREMENTS.md).
+#   3. Add UI affordances and re-verification gates per Phase 5
+#      forward-test policy.
+#
+# CI runs `scripts/audit-no-live-paths.ps1` and `cargo test --test
+# trybuild` on every commit to block any PR that introduces:
+#   - the `live_unsafe` feature
+#   - `cfg(feature = "live_unsafe")`
+#   - the `AccountKind::Live` variant
+#   - broker-live URL patterns (mt4live, OANDA live, IB Gateway Live)
+# until the COMPL-03 release sign-off has been recorded.
+#
+# See `.planning/phases/00-foundation-compliance-gates/00-RESEARCH.md`
+# §5.2 for the full doctrine.

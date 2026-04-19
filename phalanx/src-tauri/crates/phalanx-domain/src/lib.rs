@@ -8,8 +8,10 @@
 
 #![forbid(unsafe_code)]
 
+pub mod account;
 pub mod disclaimer;
 pub mod onboarding;
 
+pub use account::{AccountKind, DemoBroker};
 pub use disclaimer::{requires_re_acknowledgement, DISCLAIMER_TEXT, DISCLAIMER_VERSION};
 pub use onboarding::OnboardingStep;
