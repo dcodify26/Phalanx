@@ -32,10 +32,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The first-run wizard walks the user through MT4 path confirmation, demo-broker enrollment (live accounts rejected at the gate), and Tickstory + Dukascopy tick-data setup; bundled sample `.htm` fixtures import successfully end-to-end.
   4. The Cargo workspace builds clean (`cargo nextest`, `cargo deny`, frontend `vitest` all green in CI), `tauri-specta` emits typed bindings, and the methodology JSON Schema validates the bundled sample YAML.
   5. The MetaEditor auto-compile EULA review is documented and signed off, unblocking GEN-09 in Phase 3.
-**Plans**: 2/5 plans complete
+**Plans**: 3/5 plans complete
 - [x] 00-01-PLAN.md — Workspace + Tauri scaffold + typed IPC + frameless titlebar + CI on windows-latest (FOUND-01, FOUND-02, FOUND-07, QUAL-01..05)
 - [x] 00-02-PLAN.md — Storage (sqlx + migration 0001) + OneDrive refusal + tracing logs + Figment config (FOUND-03..06)
-- [ ] 00-03-PLAN.md — Methodology JSON Schema FROZEN at v1 + validator crate + bundled sample (METHOD-00; Phase 0 exit gate, unblocks Phase 2)
+- [x] 00-03-PLAN.md — Methodology JSON Schema FROZEN at v1 + validator crate + bundled sample (METHOD-00; Phase 0 exit gate, unblocks Phase 2)
 - [ ] 00-04-PLAN.md — Compliance gates: disclaimer constant + COMPL-03 compile-time-absent demo-only (trybuild + audit grep) + COMPL-05 EULA review template (COMPL-01, COMPL-03, COMPL-05)
 - [ ] 00-05-PLAN.md — Strict onboarding wizard composing all four prior plans (ONBOARD-01..05)
 
@@ -120,7 +120,7 @@ Phases execute in numeric order: 0 → 1 → 2 → 3 → 4 → 5 → 6 (decimals
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 0. Foundation + Compliance Gates | 2/5 | In Progress | - |
+| 0. Foundation + Compliance Gates | 3/5 | In Progress | - |
 | 1. MT4 `.htm` Ingestion Vertical Slice | 0/TBD | Not started | - |
 | 2. Methodology Registry + Tournament Scoring + WFO | 0/TBD | Not started | - |
 | 3. MQL4 EA Generator (with look-ahead lint) | 0/TBD | Not started | - |
