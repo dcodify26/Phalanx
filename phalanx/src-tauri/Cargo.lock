@@ -3062,6 +3062,7 @@ dependencies = [
  "chrono",
  "serde",
  "serde_json",
+ "specta",
  "sqlx",
  "thiserror 1.0.69",
  "uuid",

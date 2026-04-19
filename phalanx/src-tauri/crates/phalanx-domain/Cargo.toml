@@ -17,3 +17,7 @@ chrono.workspace = true
 # from non-sqlx contexts (e.g. WASM frontend if we ever add one). Pulling
 # default-features = false keeps the leaf crate tiny.
 sqlx = { workspace = true }
+# specta::Type so domain types (AccountKind, DemoBroker, ...) can be
+# referenced by tauri-specta-decorated commands and surface in the
+# generated TS bindings (Plan 00-04, COMPL-01 + COMPL-03).
+specta = { workspace = true }
