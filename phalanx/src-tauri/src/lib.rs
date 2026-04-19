@@ -17,6 +17,7 @@
 
 pub mod commands;
 pub mod error;
+pub mod services;
 
 use tauri::Manager;
 use tauri_specta::{collect_commands, Builder};

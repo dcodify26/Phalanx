@@ -39,19 +39,36 @@ phalanx-repository = { path = "../crates/phalanx-repository" }
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
+anyhow.workspace = true
 tokio.workspace = true
 tracing.workspace = true
+tracing-subscriber = { workspace = true }
+tracing-appender = { workspace = true }
+figment = { workspace = true }
+chrono.workspace = true
+sqlx.workspace = true
+
+# Windows Known Folder API for storage safety (Plan 02 Task 1, FOUND-04).
+# Pure Windows-targeted crate; harmless on other targets where it's a no-op.
+known-folders = "1"
 
 # Tauri 2 host
 tauri = { workspace = true, features = [] }
 tauri-plugin-fs = { workspace = true }
 tauri-plugin-dialog = { workspace = true }
 tauri-plugin-window-state = { workspace = true }
+tauri-plugin-sql = { version = "2.4", features = ["sqlite"] }
 
 # Typed IPC layer (FOUND-07)
 specta = { workspace = true }
 specta-typescript = { workspace = true }
 tauri-specta = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"
+serial_test = "3"
+temp-env = "0.3"
+tokio = { workspace = true }
 
 [features]
 # DELIBERATELY NOT DEFINED in v1: no `live_unsafe` feature exists.
