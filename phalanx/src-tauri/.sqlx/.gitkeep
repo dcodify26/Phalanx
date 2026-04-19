@@ -1,0 +1,9 @@
+Plan 00-02 reserves this directory for sqlx offline cache (`cargo sqlx prepare --workspace`).
+The directory MUST be committed (per RESEARCH §2.3) so CI builds with
+`SQLX_OFFLINE=true` without needing a live DATABASE_URL.
+
+Cached query files (`query-<hash>.json`) appear here once any sqlx::query!
+or sqlx::query_as! macro is used. Plan 00-02 Task 2 deliberately uses
+the runtime-checked sqlx::query / sqlx::query_as APIs (no compile-time
+DATABASE_URL needed) so this directory stays empty until Phase 1 starts
+emitting compile-time-checked queries. The .gitkeep keeps the path stable.

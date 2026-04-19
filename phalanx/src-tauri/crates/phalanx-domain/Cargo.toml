@@ -13,3 +13,7 @@ serde_json.workspace = true
 thiserror.workspace = true
 uuid.workspace = true
 chrono.workspace = true
+# sqlx::Type derive is gated on this dep so the domain crate stays usable
+# from non-sqlx contexts (e.g. WASM frontend if we ever add one). Pulling
+# default-features = false keeps the leaf crate tiny.
+sqlx = { workspace = true }

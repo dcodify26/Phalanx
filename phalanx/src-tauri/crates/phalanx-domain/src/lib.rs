@@ -1,21 +1,12 @@
 //! Phalanx shared domain types.
 //!
 //! This is the leaf crate of the workspace — it depends on NO sibling
-//! `phalanx-*` crates. Plans 02–04 will populate it with concrete types
-//! (`Account`, `BacktestRun`, `Methodology`, `OnboardingStep`, etc.).
+//! `phalanx-*` crates. Plans 02–04 populate it with concrete types as
+//! they're needed (`OnboardingStep` lands in Plan 02; `Account`,
+//! `BacktestRun`, `Methodology` follow in Plans 03–04).
 
 #![forbid(unsafe_code)]
 
-/// Plan-00-01 placeholder so the crate compiles cleanly.
-/// Removed in Plan 03 once real domain types land.
-pub fn placeholder() {}
+pub mod onboarding;
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn placeholder_runs() {
-        placeholder();
-    }
-}
+pub use onboarding::OnboardingStep;

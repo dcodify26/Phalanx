@@ -10,7 +10,14 @@ publish.workspace = true
 phalanx-domain = { path = "../phalanx-domain" }
 
 serde.workspace = true
+serde_json.workspace = true
 thiserror.workspace = true
-sqlx.workspace = true
+sqlx = { workspace = true, features = ["migrate"] }
+tokio.workspace = true
 chrono.workspace = true
 uuid.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { workspace = true }
