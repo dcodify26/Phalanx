@@ -141,3 +141,14 @@ pub async fn set_onboarding_step(
     .await?;
     Ok(())
 }
+
+/// Convenience reader for just the onboarding step. Plan 05 calls this
+/// from `get_onboarding_state` and from the window-state gating in
+/// `main.rs::run` (Pitfall F — force 1600x1000 until Complete).
+pub async fn get_onboarding_step(pool: &SqlitePool) -> Result<OnboardingStep, RepositoryError> {
+    let row: (OnboardingStep,) =
+        sqlx::query_as("SELECT onboarding_step FROM app_settings WHERE id = 1")
+            .fetch_one(pool)
+            .await?;
+    Ok(row.0)
+}

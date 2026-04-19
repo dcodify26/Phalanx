@@ -37,7 +37,19 @@ use crate::error::AppError;
 /// app exposes. Single source of truth shared by `run()` and the
 /// `bindings` generator binary.
 pub fn build_specta_builder() -> Builder<tauri::Wry> {
-    Builder::<tauri::Wry>::new().commands(collect_commands![commands::ping])
+    Builder::<tauri::Wry>::new().commands(collect_commands![
+        commands::ping,
+        commands::get_onboarding_state,
+        commands::acknowledge_disclaimer,
+        commands::scan_mt4_installs,
+        commands::confirm_mt4_paths,
+        commands::confirm_demo_broker,
+        commands::import_sample_fixture,
+        commands::enter_main_app,
+        commands::get_disclaimer_text,
+        commands::get_disclaimer_version,
+        commands::inspect_mt4_path,
+    ])
 }
 
 /// Generated-file header. Used both by `export_bindings()` and asserted
@@ -148,9 +160,25 @@ pub fn run() {
                 return Err(Box::new(e));
             }
 
-            // Show the main window once setup is done so the user never
-            // sees an empty frame during JS bundle load.
+            // ─── Window-state gating (Plan 05 / Pitfall F) ───
+            // tauri-plugin-window-state restored a previously-maximised
+            // size before our setup hook ran; if the user is still in
+            // onboarding, force the default 1600x1000 so the modal
+            // layout doesn't break. Restoration resumes naturally on
+            // the next launch after Complete.
             if let Some(win) = app.get_webview_window("main") {
+                let pool = app.state::<AppState>().db.clone();
+                let onboarding_complete = tauri::async_runtime::block_on(async move {
+                    phalanx_repository::settings::get_onboarding_step(&pool).await
+                })
+                .map(|s| s == phalanx_domain::OnboardingStep::Complete)
+                .unwrap_or(false);
+                if !onboarding_complete {
+                    use tauri::{LogicalSize, Size};
+                    let _ = win.set_size(Size::Logical(LogicalSize::new(1600.0, 1000.0)));
+                }
+                // Show the main window once setup is done so the user never
+                // sees an empty frame during JS bundle load.
                 let _ = win.show();
             }
 

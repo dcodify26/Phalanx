@@ -47,6 +47,9 @@ tracing-appender = { workspace = true }
 figment = { workspace = true }
 chrono.workspace = true
 sqlx.workspace = true
+# Plan 05 sample-fixture importer hashes the bundled .htm bytes so the
+# placeholder-row dedup key is stable across installs.
+sha2 = "0.10"
 
 # Windows Known Folder API for storage safety (Plan 02 Task 1, FOUND-04).
 # Pure Windows-targeted crate; harmless on other targets where it's a no-op.

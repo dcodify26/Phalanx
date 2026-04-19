@@ -14,4 +14,4 @@ pub mod onboarding;
 
 pub use account::{AccountKind, DemoBroker};
 pub use disclaimer::{requires_re_acknowledgement, DISCLAIMER_TEXT, DISCLAIMER_VERSION};
-pub use onboarding::OnboardingStep;
+pub use onboarding::{Mt4InstallCandidate, OnboardingState, OnboardingStep};

@@ -31,7 +31,9 @@ use std::path::Path;
 use sqlx::sqlite::{SqliteConnectOptions, SqlitePoolOptions};
 use sqlx::{ConnectOptions, SqlitePool};
 
+pub mod compliance_log;
 pub mod migrate;
+pub mod placeholder_backtest_runs;
 pub mod settings;
 
 /// Repository-layer errors. Mapped into `AppError` by the host via

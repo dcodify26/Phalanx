@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 /// Variants per RESEARCH §4.1. The discriminant is stored in
 /// `app_settings.onboarding_step` as a snake_case string via the
 /// `sqlx::Type` derive.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, sqlx::Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, sqlx::Type, specta::Type)]
 #[sqlx(rename_all = "snake_case")]
 #[serde(rename_all = "snake_case")]
 pub enum OnboardingStep {
@@ -46,6 +46,55 @@ impl OnboardingStep {
             Self::Complete => "complete",
         }
     }
+}
+
+/// Snapshot of the onboarding state surfaced to the frontend by
+/// `get_onboarding_state`. Plan 05's `OnboardingRouter` reads this
+/// once on mount + on every `OnboardingProgressed` event refetch and
+/// renders the matching wizard step.
+///
+/// `step` is the server-authoritative source of truth — the frontend
+/// MUST route off this field, never off the boolean flags. The flags
+/// exist for UI affordances like "✓ Disclaimer acknowledged" badges in
+/// Settings.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct OnboardingState {
+    pub step: OnboardingStep,
+    pub disclaimer_acknowledged: bool,
+    pub demo_broker_designated: bool,
+    pub mt4_paths_confirmed: bool,
+    pub sample_fixture_imported: bool,
+    /// Phase 0 stub; Phase 5 wires the full Tickstory wizard. Always
+    /// `false` after a fresh install.
+    pub tickdata_configured: bool,
+}
+
+/// One candidate MT4 install discovered by `scan_mt4_installs`.
+///
+/// Not every field is required for a candidate to be displayable —
+/// the frontend renders cards for every candidate and shows missing
+/// fields ("terminal.exe not found") so the user can decide whether
+/// to manually point at a different folder. Only `confirm_mt4_paths`
+/// requires a fully-validated candidate (Plan 05 Test 8).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct Mt4InstallCandidate {
+    /// Install root directory (parent of `terminal.exe` in installed
+    /// mode; the per-broker hashed dir under `%APPDATA%/MetaQuotes/
+    /// Terminal/<HASH>/` in portable mode).
+    pub root: String,
+    /// Path to `terminal.exe` if found, else `None`.
+    pub terminal_exe: Option<String>,
+    /// Path to the `Experts/` directory (writability tested at
+    /// confirm-time, not scan-time).
+    pub experts_dir: Option<String>,
+    /// Path to `tester/files/` if found.
+    pub tester_files_dir: Option<String>,
+    /// Best-effort broker label parsed from `accounts.ini Server=` or
+    /// `origin.txt`. Helps the user disambiguate multiple installs in
+    /// the cards UI.
+    pub broker_label: Option<String>,
 }
 
 #[cfg(test)]

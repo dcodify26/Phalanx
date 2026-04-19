@@ -8,7 +8,180 @@ import { invoke as __TAURI_INVOKE } from "@tauri-apps/api/core";
 export const commands = {
 	// Smoke-test command. Returns the literal string `"pong"`.
 	ping: () => typedError<string, string>(__TAURI_INVOKE("ping")),
+	/**
+	 *  Read the current onboarding state. Frontend calls this on mount and
+	 *  routes the wizard component off `state.step`.
+	 */
+	getOnboardingState: () => typedError<OnboardingState, string>(__TAURI_INVOKE("get_onboarding_state")),
+	/**
+	 *  Acknowledge the disclaimer (COMPL-01 / ONBOARD-02). Persists the
+	 *  timestamp + version to `app_settings`, advances the step machine to
+	 *  `Mt4Paths`, and writes one `compliance_log` row.
+	 */
+	acknowledgeDisclaimer: () => typedError<null, string>(__TAURI_INVOKE("acknowledge_disclaimer")),
+	/**
+	 *  Trigger the assisted MT4 install scan (ONBOARD-01). Returns zero or
+	 *  more candidates; the frontend renders cards + a manual file-picker
+	 *  fallback button.
+	 */
+	scanMt4Installs: () => typedError<Mt4InstallCandidate[], string>(__TAURI_INVOKE("scan_mt4_installs")),
+	/**
+	 *  Persist a user-confirmed MT4 install (ONBOARD-01). Validates strictly
+	 *  (terminal.exe + Experts/ writable + tester/files/ exists), extends
+	 *  the runtime FS scope so subsequent reads/writes succeed, persists
+	 *  the validated paths, and advances to the demo-broker step.
+	 */
+	confirmMt4Paths: (candidate: Mt4InstallCandidate) => typedError<null, string>(__TAURI_INVOKE("confirm_mt4_paths", { candidate })),
+	/**
+	 *  Persist the demo-broker designation (ONBOARD-03 / COMPL-03 belt-and-
+	 *  braces). Phase 0 enforces the Server= substring check; live-pattern
+	 *  servers are rejected at this gate.
+	 */
+	confirmDemoBroker: (broker: DemoBroker) => typedError<null, string>(__TAURI_INVOKE("confirm_demo_broker", { broker })),
+	/**
+	 *  One-click bundled sample-fixture import (ONBOARD-05). Resolves the
+	 *  bundled `.htm` via `BaseDirectory::Resource`, hashes it, writes one
+	 *  row to the Phase-0-temporary `placeholder_backtest_runs` table, and
+	 *  advances the wizard to `Complete`.
+	 */
+	importSampleFixture: () => typedError<null, string>(__TAURI_INVOKE("import_sample_fixture")),
+	/**
+	 *  Server-authoritative chokepoint. The frontend MUST `await` this
+	 *  command before rendering `<MainAppShell />`; on `OnboardingIncomplete`
+	 *  the router falls back to the disclaimer screen so the user gets back
+	 *  into the wizard. The reason string identifies which gate failed.
+	 */
+	enterMainApp: () => typedError<null, string>(__TAURI_INVOKE("enter_main_app")),
+	/**
+	 *  Return the canonical disclaimer markdown body. The frontend renders
+	 *  this through its markdown viewer in [`DisclaimerGate`].
+	 */
+	getDisclaimerText: () => typedError<string, string>(__TAURI_INVOKE("get_disclaimer_text")),
+	/**
+	 *  Return the current disclaimer version (the i32 constant, hand-bumped
+	 *  by Compliance when a copy change is materially significant). The
+	 *  frontend uses this to display the version in the modal and to detect
+	 *  stale acknowledgements after an upgrade.
+	 */
+	getDisclaimerVersion: () => typedError<number, string>(__TAURI_INVOKE("get_disclaimer_version")),
+	/**
+	 *  Inspect a user-picked directory and return a [`Mt4InstallCandidate`]
+	 *  describing what we found. Returns `Err` only when the directory
+	 *  fails the same minimum bar as the assisted scan (no terminal.exe
+	 *  AND no Experts/ folder) — that's a strong signal the user picked
+	 *  something other than an MT4 install.
+	 */
+	inspectMt4Path: (path: string) => typedError<Mt4InstallCandidate, string>(__TAURI_INVOKE("inspect_mt4_path", { path })),
 };
+
+/* Types */
+/**
+ *  Typed payload for Plan 00-05's `confirm_demo_broker` Tauri command.
+ * 
+ *  The `server` field is what the demo-verification gate checks against
+ *  the broker-name dictionary + the `accounts.ini Server=` substring.
+ *  `account_id` is the MT4 account number the user enrols. Plan 05
+ *  persists these into `app_settings.demo_broker_*` columns.
+ */
+export type DemoBroker = {
+	/**
+	 *  MT4 account number, as displayed by the terminal. Stored as
+	 *  String because some brokers prefix with letters or use leading
+	 *  zeros that must be preserved.
+	 */
+	account_id: string,
+	/**
+	 *  MT4 server identifier, e.g. `IC-Demo`, `Pepperstone-Demo`.
+	 *  Matched against the broker dictionary at enrolment time.
+	 */
+	server: string,
+};
+
+/**
+ *  One candidate MT4 install discovered by `scan_mt4_installs`.
+ * 
+ *  Not every field is required for a candidate to be displayable —
+ *  the frontend renders cards for every candidate and shows missing
+ *  fields ("terminal.exe not found") so the user can decide whether
+ *  to manually point at a different folder. Only `confirm_mt4_paths`
+ *  requires a fully-validated candidate (Plan 05 Test 8).
+ */
+export type Mt4InstallCandidate = {
+	/**
+	 *  Install root directory (parent of `terminal.exe` in installed
+	 *  mode; the per-broker hashed dir under `%APPDATA%/MetaQuotes/
+	 *  Terminal/<HASH>/` in portable mode).
+	 */
+	root: string,
+	// Path to `terminal.exe` if found, else `None`.
+	terminalExe: string | null,
+	/**
+	 *  Path to the `Experts/` directory (writability tested at
+	 *  confirm-time, not scan-time).
+	 */
+	expertsDir: string | null,
+	// Path to `tester/files/` if found.
+	testerFilesDir: string | null,
+	/**
+	 *  Best-effort broker label parsed from `accounts.ini Server=` or
+	 *  `origin.txt`. Helps the user disambiguate multiple installs in
+	 *  the cards UI.
+	 */
+	brokerLabel: string | null,
+};
+
+/**
+ *  Snapshot of the onboarding state surfaced to the frontend by
+ *  `get_onboarding_state`. Plan 05's `OnboardingRouter` reads this
+ *  once on mount + on every `OnboardingProgressed` event refetch and
+ *  renders the matching wizard step.
+ * 
+ *  `step` is the server-authoritative source of truth — the frontend
+ *  MUST route off this field, never off the boolean flags. The flags
+ *  exist for UI affordances like "✓ Disclaimer acknowledged" badges in
+ *  Settings.
+ */
+export type OnboardingState = {
+	step: OnboardingStep,
+	disclaimerAcknowledged: boolean,
+	demoBrokerDesignated: boolean,
+	mt4PathsConfirmed: boolean,
+	sampleFixtureImported: boolean,
+	/**
+	 *  Phase 0 stub; Phase 5 wires the full Tickstory wizard. Always
+	 *  `false` after a fresh install.
+	 */
+	tickdataConfigured: boolean,
+};
+
+/**
+ *  Where the user is in the strict first-run wizard.
+ * 
+ *  Variants per RESEARCH §4.1. The discriminant is stored in
+ *  `app_settings.onboarding_step` as a snake_case string via the
+ *  `sqlx::Type` derive.
+ */
+export type OnboardingStep = 
+/**
+ *  "Not financial advice" disclaimer modal (COMPL-01). Cannot be
+ *  closed; cannot be skipped; re-shown on every disclaimer-version
+ *  bump and on every onboarding reset.
+ */
+"disclaimer" | 
+// MT4 install discovery + path validation (ONBOARD-01).
+"mt4_paths" | 
+/**
+ *  Demo broker designation; live accounts rejected at the gate
+ *  (ONBOARD-03 + COMPL-03 belt-and-braces).
+ */
+"demo_broker" | 
+/**
+ *  One-click bundled-fixture import so the user lands in a populated
+ *  Lab view immediately (ONBOARD-05).
+ */
+"sample_fixture" | 
+// Onboarding finished — main app is reachable.
+"complete";
 
 /* Tauri Specta runtime */
 async function typedError<T, E>(result: Promise<T>): Promise<{ status: "ok"; data: T } | { status: "error"; error: E }> {

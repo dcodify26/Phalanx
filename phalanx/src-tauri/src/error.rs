@@ -86,3 +86,19 @@ impl Serialize for AppError {
         serializer.serialize_str(&self.to_string())
     }
 }
+
+// Manual `specta::Type` impl so `AppError` can flow through tauri-specta
+// commands (Plan 05). We surface as a plain `string` in TypeScript —
+// the on-wire representation per `impl Serialize` above is exactly that.
+// All structured handling lives Rust-side in `match` arms; the frontend
+// gets a stringified message + uses substring matching for known reasons
+// (e.g. "Onboarding incomplete: disclaimer" — fall back to disclaimer
+// screen, asserted by the Plan 05 router test).
+//
+// Defer to `String::definition` so any future spec changes to how
+// strings are represented stay in sync without touching this impl.
+impl specta::Type for AppError {
+    fn definition(types: &mut specta::Types) -> specta::datatype::DataType {
+        <String as specta::Type>::definition(types)
+    }
+}

@@ -1,0 +1,84 @@
+//! Bundled sample-fixture importer (Plan 05 / RESEARCH §4.7 / ONBOARD-05).
+//!
+//! Phase 0 ships ONE bundled `.htm` fixture so the user lands in a
+//! populated Lab placeholder seconds after onboarding finishes. The
+//! file is bundled via `tauri.conf.json bundle.resources` and resolved
+//! at runtime via `BaseDirectory::Resource` (Pitfall G — never construct
+//! resource paths by string).
+//!
+//! Phase 0 does NOT parse the .htm — the real MT4 parser lands in
+//! Phase 1 INGEST. We only:
+//!   1. Read the bundled bytes.
+//!   2. SHA-256 hash them so re-imports are dedupable.
+//!   3. Write one row to the Phase-0-temporary
+//!      `placeholder_backtest_runs` table.
+//!
+//! Phase 1 INGEST replaces the row write with a real parser invocation
+//! AND ships a forward-only migration that drops the placeholder table
+//! after copying any rows of interest into the real `backtest_runs`
+//! table.
+
+use sha2::{Digest, Sha256};
+use tauri::path::BaseDirectory;
+use tauri::AppHandle;
+use tauri::Manager;
+
+use crate::app_state::AppState;
+use crate::error::AppError;
+
+/// The bundled fixture's relative path inside the Tauri resource bundle.
+///
+/// Documented in `phalanx/src-tauri/src/tauri.conf.json bundle.resources`
+/// — Plan 05 added `../../sample-fixtures/icmarkets-xauusd-2024-12.htm`
+/// to that list.
+pub const SAMPLE_FIXTURE_RESOURCE: &str = "sample-fixtures/icmarkets-xauusd-2024-12.htm";
+
+/// Plan-05 placeholder label for the imported sample row. Phase 1
+/// INGEST will replace this with a parsed-broker + parsed-symbol label.
+pub const SAMPLE_FIXTURE_LABEL: &str =
+    "Sample fixture (Phase 0 placeholder — IC Markets XAUUSD 2024-12)";
+
+/// Resolve, read, hash, and import the bundled sample fixture.
+///
+/// Returns the SHA-256 digest of the bundle bytes (Phase 1 INGEST will
+/// reuse this as the dedup key when migrating placeholder rows into
+/// `backtest_runs`).
+pub async fn import_bundled(
+    app: &AppHandle,
+    state: &AppState,
+) -> Result<[u8; 32], AppError> {
+    let fixture_path = app
+        .path()
+        .resolve(SAMPLE_FIXTURE_RESOURCE, BaseDirectory::Resource)?;
+
+    let bytes = tokio::fs::read(&fixture_path).await.map_err(|e| {
+        AppError::Other(format!(
+            "failed to read bundled sample fixture at {}: {e}",
+            fixture_path.display()
+        ))
+    })?;
+
+    let mut hasher = Sha256::new();
+    hasher.update(&bytes);
+    let digest: [u8; 32] = hasher.finalize().into();
+
+    phalanx_repository::placeholder_backtest_runs::insert_placeholder(
+        &state.db,
+        digest,
+        SAMPLE_FIXTURE_LABEL,
+    )
+    .await
+    .map_err(|e| match e {
+        phalanx_repository::RepositoryError::Sqlx(s) => AppError::Db(s),
+        phalanx_repository::RepositoryError::Migrate(m) => AppError::Migrate(m),
+        phalanx_repository::RepositoryError::Io(io) => AppError::Io(io),
+        phalanx_repository::RepositoryError::InvalidStoragePath(s) => AppError::Other(s),
+    })?;
+
+    tracing::info!(
+        fixture = %fixture_path.display(),
+        bytes = bytes.len(),
+        "sample fixture imported (Phase 0 placeholder)",
+    );
+    Ok(digest)
+}

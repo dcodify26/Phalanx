@@ -1,0 +1,45 @@
+<!--
+  Phalanx Phase 0 sample fixture — bundled in installer via
+  tauri.conf.json bundle.resources. Phase 0's placeholder importer
+  reads + hashes these bytes; Phase 1 INGEST will use a richer real-
+  world fixture and exercise the actual MT4 .htm parser. Keep this
+  file small + well-formed; broker locale = decimal-dot.
+-->
+<html>
+<head>
+  <title>Strategy Tester: Phalanx Sample EA / IC Markets-Demo / XAUUSD</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+</head>
+<body>
+  <table>
+    <tr><td colspan="6"><b>Strategy Tester Report</b></td></tr>
+    <tr><td colspan="6">Phalanx Sample EA</td></tr>
+    <tr><td colspan="6">IC Markets-Demo (Build 1380)</td></tr>
+    <tr><td>Symbol</td><td colspan="5">XAUUSD (Gold vs US Dollar)</td></tr>
+    <tr><td>Period</td><td colspan="5">1 Hour (H1) 2024.01.01 00:00 - 2024.12.31 23:59</td></tr>
+    <tr><td>Model</td><td colspan="5">Every tick (the most precise method based on all available least timeframes)</td></tr>
+    <tr><td>Parameters</td><td colspan="5">Risk=1.0; ATRPeriod=14; StopATR=2.0; TakeATR=3.0;</td></tr>
+    <tr><td>Bars in test</td><td>6234</td><td>Ticks modelled</td><td>4892145</td><td>Modelling quality</td><td>99.90%</td></tr>
+    <tr><td>Mismatched charts errors</td><td colspan="5">0</td></tr>
+    <tr><td>Initial deposit</td><td colspan="5">10000.00</td></tr>
+    <tr><td>Spread</td><td colspan="5">Current (20)</td></tr>
+    <tr><td>Total net profit</td><td>3142.55</td><td>Gross profit</td><td>9876.40</td><td>Gross loss</td><td>-6733.85</td></tr>
+    <tr><td>Profit factor</td><td>1.47</td><td>Expected payoff</td><td>15.71</td></tr>
+    <tr><td>Absolute drawdown</td><td>412.30</td><td>Maximal drawdown</td><td>1247.85 (10.42%)</td><td>Relative drawdown</td><td>10.42% (1247.85)</td></tr>
+    <tr><td>Total trades</td><td>200</td><td>Short positions (won %)</td><td>97 (54.64%)</td><td>Long positions (won %)</td><td>103 (52.43%)</td></tr>
+    <tr><td>Profit trades (% of total)</td><td>107 (53.50%)</td><td>Loss trades (% of total)</td><td>93 (46.50%)</td></tr>
+    <tr><td>Largest profit trade</td><td>284.50</td><td>Largest loss trade</td><td>-189.20</td></tr>
+    <tr><td>Average profit trade</td><td>92.30</td><td>Average loss trade</td><td>-72.41</td></tr>
+    <tr><td>Maximum consecutive wins (profit)</td><td>9 (842.10)</td><td>Maximum consecutive losses (loss)</td><td>5 (-321.40)</td></tr>
+    <tr><td>Maximal consecutive profit (count)</td><td>1124.30 (8)</td><td>Maximal consecutive loss (count)</td><td>-441.20 (4)</td></tr>
+    <tr><td>Average consecutive wins</td><td>3</td><td>Average consecutive losses</td><td>2</td></tr>
+  </table>
+  <table>
+    <tr><th>#</th><th>Time</th><th>Type</th><th>Order</th><th>Size</th><th>Price</th><th>S/L</th><th>T/P</th><th>Profit</th><th>Balance</th></tr>
+    <tr><td>1</td><td>2024.01.02 09:00:00</td><td>buy</td><td>1</td><td>0.10</td><td>2071.45</td><td>2061.45</td><td>2086.45</td><td></td><td></td></tr>
+    <tr><td>2</td><td>2024.01.02 14:00:00</td><td>t/p</td><td>1</td><td>0.10</td><td>2086.45</td><td>2061.45</td><td>2086.45</td><td>150.00</td><td>10150.00</td></tr>
+    <tr><td>3</td><td>2024.01.03 10:00:00</td><td>sell</td><td>2</td><td>0.10</td><td>2065.20</td><td>2075.20</td><td>2050.20</td><td></td><td></td></tr>
+    <tr><td>4</td><td>2024.01.03 15:00:00</td><td>s/l</td><td>2</td><td>0.10</td><td>2075.20</td><td>2075.20</td><td>2050.20</td><td>-100.00</td><td>10050.00</td></tr>
+  </table>
+</body>
+</html>

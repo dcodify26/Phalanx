@@ -42,7 +42,8 @@
     "resources": [
       "../../methodologies/_schema.v1.json",
       "../../methodologies/donchian-breakout-baseline.v1.yaml",
-      "../../templates/mql4/donchian-breakout-baseline.v1.tera"
+      "../../templates/mql4/donchian-breakout-baseline.v1.tera",
+      "../../sample-fixtures/icmarkets-xauusd-2024-12.htm"
     ],
     "windows": {
       "signCommand": null
