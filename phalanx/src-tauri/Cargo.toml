@@ -55,8 +55,10 @@ tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
 tracing-appender = "0.2"
 figment = { version = "0.10", features = ["toml", "env"] }
 
-# Schema validation (Plan 03 uses this)
-jsonschema = "0.18"
+# Schema validation (Plan 03 uses this).
+# `draft202012` is opt-in in jsonschema 0.18; without it the
+# Draft::Draft202012 enum variant doesn't exist.
+jsonschema = { version = "0.18", features = ["draft202012"] }
 
 # Template engine (Phase 3 will heavily use this; declared for cross-crate alignment)
 tera = "1"

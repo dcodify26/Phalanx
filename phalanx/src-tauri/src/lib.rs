@@ -114,6 +114,7 @@ pub fn run() {
             //   3. init database (sqlx pool + migrate)  (Plan 02 / FOUND-03)
             //   4. load config                           (Plan 02 / FOUND-06)
             //   5. construct AppState + manage()
+            //   6. methodology resource smoke check     (Plan 03 / METHOD-00)
             //
             // Any failure is fatal; we log via tracing::error! when we can
             // and surface to stderr, then return Err to abort startup.
@@ -128,6 +129,23 @@ pub fn run() {
                     }
                     return Err(Box::new(e));
                 }
+            }
+
+            // ─── Methodology resource-resolved smoke check (Pitfall G) ───
+            // Resolve the bundled sample YAML via BaseDirectory::Resource
+            // (NOT include_str! — the include_str check happens at
+            // build-time in `phalanx-methodology`'s tests; this check
+            // proves the *bundled* file in the installer still matches
+            // the *bundled* schema).
+            //
+            // In dev, BaseDirectory::Resource resolves to src-tauri/, so
+            // the relative resource paths from tauri.conf.json land in
+            // the project tree. In a packaged installer, they're inside
+            // the resource bundle. Either way, the same code path runs.
+            if let Err(e) = methodology_smoke_check(app.handle()) {
+                eprintln!("[phalanx] FATAL — methodology smoke check failed: {e}");
+                tracing::error!(error = %e, "methodology smoke check failed");
+                return Err(Box::new(e));
             }
 
             // Show the main window once setup is done so the user never
@@ -193,4 +211,52 @@ fn bringup(app: &tauri::AppHandle) -> Result<AppState, AppError> {
         config,
         _log_guard: log_guard,
     })
+}
+
+/// Resource-resolved methodology smoke check (Plan 00-03 / METHOD-00 /
+/// Pitfall G).
+///
+/// Proves three things at startup:
+///   1. The bundled `_schema.v1.json` compiles as a valid Draft 2020-12
+///      JSON Schema (already proven by `MethodologyValidator::from_embedded`,
+///      but cheap to re-run here so a corrupt installer fails on launch).
+///   2. The bundled sample YAML still validates against the bundled
+///      schema. Defense in depth on top of the build-time `include_str!`
+///      test in `phalanx-methodology` — the bundle resource could be
+///      replaced post-build without recompiling.
+///   3. The methodology's declared `template:` file exists in the
+///      bundled `templates/mql4/` directory (1:1 binding shape).
+///
+/// Resolves both via `app.path().resolve(.., BaseDirectory::Resource)`
+/// per Pitfall G — never construct paths by string, so dev vs production
+/// resolution stays consistent.
+fn methodology_smoke_check(app: &tauri::AppHandle) -> Result<(), AppError> {
+    use tauri::path::BaseDirectory;
+
+    let validator = phalanx_methodology::MethodologyValidator::from_embedded()?;
+
+    // Resolve the bundled sample YAML.
+    let sample_path = app
+        .path()
+        .resolve("methodologies/donchian-breakout-baseline.v1.yaml", BaseDirectory::Resource)?;
+
+    let yaml_text = std::fs::read_to_string(&sample_path)?;
+    let methodology = validator.validate(&yaml_text)?;
+
+    // Resolve the bundled .tera templates directory and assert the
+    // methodology's declared template lives there.
+    let templates_dir = app
+        .path()
+        .resolve("templates/mql4", BaseDirectory::Resource)?;
+
+    validator.assert_template_exists(&methodology, &templates_dir)?;
+
+    tracing::info!(
+        sample_path = %sample_path.display(),
+        templates_dir = %templates_dir.display(),
+        methodology_id = %methodology.id,
+        "methodology schema validated, sample loaded",
+    );
+
+    Ok(())
 }

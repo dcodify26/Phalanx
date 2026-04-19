@@ -65,6 +65,15 @@ pub enum AppError {
     #[error("Tauri error: {0}")]
     Tauri(#[from] tauri::Error),
 
+    /// Methodology subsystem error — wraps the embedded-schema validator,
+    /// the YAML parser, and the forward-migration mechanism. Any failure
+    /// here at startup is fatal: it means the bundled schema and the
+    /// bundled sample drifted apart, which would silently break Phase 2's
+    /// registry. Surfaces from Plan 00-03's runtime resource-resolved
+    /// smoke check (Pitfall G).
+    #[error("Methodology subsystem error: {0}")]
+    Methodology(#[from] phalanx_methodology::MethodologyError),
+
     #[error("{0}")]
     Other(String),
 }

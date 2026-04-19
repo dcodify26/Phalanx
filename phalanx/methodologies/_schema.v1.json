@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "phalanx.dev/methodology/v1",
+  "$id": "https://phalanx.dev/methodology/v1",
   "title": "Phalanx Methodology",
   "description": "FROZEN methodology JSON Schema (METHOD-00). Phase 0 exit gate. Schema_version is const=1; future schema bumps add a new file (_schema.v2.json) and a new migrate arm in phalanx-methodology::migrate. additionalProperties:false is intentional — schema drift must surface loudly, not silently.",
   "type": "object",
