@@ -1,0 +1,54 @@
+# cargo-deny configuration for the Phalanx Rust workspace.
+# Reference: 00-RESEARCH.md §6.4.
+#
+# Two non-negotiable bans encoded here:
+#   - serde_yml (RUSTSEC-2025-0068, unsound): we use serde_norway instead.
+#   - openssl-sys: prefer rustls; openssl-sys drags a C build chain that
+#     breaks Windows-MSVC reproducibility.
+#
+# CI invocation: `cargo deny --all-features check advisories bans licenses sources`.
+
+[graph]
+targets = [
+  { triple = "x86_64-pc-windows-msvc" },
+  { triple = "x86_64-unknown-linux-gnu" },
+]
+
+[advisories]
+db-path = "~/.cargo/advisory-db"
+db-urls = ["https://github.com/rustsec/advisory-db"]
+yanked = "deny"
+ignore = []
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+deny = [
+  { name = "serde_yml" },          # RUSTSEC-2025-0068 — unsound, archived.
+  { name = "openssl-sys" },        # prefer rustls; avoid C build chain on Windows.
+]
+
+[licenses]
+unused-allowed-license = "warn"
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "Unicode-3.0",
+  "Unicode-DFS-2016",
+  "MPL-2.0",
+  "CC0-1.0",
+  "CDLA-Permissive-2.0",
+  "OpenSSL",
+]
+confidence-threshold = 0.93
+exceptions = []
+
+[sources]
+unknown-registry = "warn"
+unknown-git = "warn"
+allow-git = []

@@ -1,0 +1,185 @@
+# Phalanx CI — runs on windows-latest from day one (QUAL-05).
+#
+# Three jobs, two run in parallel and the third gates on both:
+#   1. rust       — fmt + clippy + nextest (ci profile) + cargo deny + lint stub
+#   2. frontend   — biome + vitest + tsc
+#   3. e2e-smoke  — depends on [rust, frontend]; tauri-driver + playwright smoke
+#
+# Reference: 00-RESEARCH.md §6.6.
+#
+# CRITICAL: This workflow lives at phalanx/.github/workflows/ci.yml because
+# the Tauri app is in the phalanx/ subdir. When/if the repo root becomes the
+# canonical CI surface, move this to .github/workflows/ci.yml at the repo
+# root and prefix every `working-directory` with `phalanx`.
+
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+defaults:
+  run:
+    shell: bash
+    working-directory: phalanx
+
+env:
+  # Skip sqlx's compile-time DB connection — Phase 0 has no migrations yet.
+  SQLX_OFFLINE: "true"
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+
+jobs:
+  rust:
+    name: Rust (fmt + clippy + nextest + deny + lint)
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: phalanx/src-tauri
+
+      - name: Install nextest
+        uses: taiki-e/install-action@nextest
+
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@cargo-deny
+
+      - name: cargo fmt --check
+        run: cargo fmt --all --manifest-path src-tauri/Cargo.toml --check
+
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets --manifest-path src-tauri/Cargo.toml -- -D warnings
+
+      - name: cargo nextest (ci profile)
+        run: cargo nextest run --profile ci --workspace --manifest-path src-tauri/Cargo.toml
+
+      - name: cargo deny
+        run: cargo deny --manifest-path src-tauri/Cargo.toml --all-features check advisories bans licenses sources
+
+      - name: Generator look-ahead lint stub
+        # Phase 0: no templates yet → stub returns SUCCESS with a friendly message.
+        # Phase 3: drop in real rules; workflow stays unchanged.
+        run: cargo run -p phalanx-mql4-gen --bin lint --manifest-path src-tauri/Cargo.toml -- src-tauri/crates/phalanx-mql4-gen/templates/mql4
+
+      - name: Upload nextest junit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nextest-junit
+          path: phalanx/src-tauri/target/nextest/ci/junit.xml
+          if-no-files-found: ignore
+
+  frontend:
+    name: Frontend (biome + vitest + tsc)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: phalanx/pnpm-lock.yaml
+
+      - name: pnpm install
+        run: pnpm install --frozen-lockfile
+
+      - name: biome check
+        run: pnpm biome check .
+
+      - name: vitest (with coverage)
+        run: pnpm vitest run --coverage
+
+      - name: tsc --noEmit
+        run: pnpm tsc --noEmit
+
+      - name: Upload vitest coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-coverage
+          path: phalanx/coverage
+          if-no-files-found: ignore
+
+  e2e-smoke:
+    name: E2E smoke (tauri-driver + playwright)
+    runs-on: windows-latest
+    needs: [rust, frontend]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: phalanx/src-tauri
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: phalanx/pnpm-lock.yaml
+
+      - name: pnpm install
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm playwright install --with-deps chromium
+
+      - name: Install tauri-driver
+        run: cargo install tauri-driver --locked
+
+      - name: Match Edge driver to runner Edge build
+        # windows-latest ships Edge stable; download the matching msedgedriver.
+        # If versions drift, the WebDriver session hangs silently — bail loudly.
+        shell: pwsh
+        run: |
+          $edgePkg = Get-AppxPackage Microsoft.Edge -ErrorAction SilentlyContinue
+          if (-not $edgePkg) {
+            $edgePath = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+            if (Test-Path $edgePath) {
+              $edgeVer = (Get-Item $edgePath).VersionInfo.ProductVersion
+            } else {
+              throw "Cannot locate Microsoft Edge to align msedgedriver version"
+            }
+          } else {
+            $edgeVer = $edgePkg.Version
+          }
+          Write-Host "Edge version: $edgeVer"
+          $url = "https://msedgedriver.azureedge.net/$edgeVer/edgedriver_win64.zip"
+          Invoke-WebRequest -Uri $url -OutFile edgedriver.zip
+          Expand-Archive -Path edgedriver.zip -DestinationPath edgedriver -Force
+          echo "$PWD\edgedriver" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Build Tauri app (debug)
+        run: pnpm tauri build --debug
+
+      - name: Run Playwright smoke
+        run: pnpm playwright test --project=tauri-smoke
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: phalanx/playwright-report
+          if-no-files-found: ignore

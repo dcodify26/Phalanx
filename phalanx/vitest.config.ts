@@ -22,12 +22,7 @@ export default defineConfig({
       reporter: ["text", "lcov"],
       thresholds: { lines: 60 },
       include: ["src/**/*.{ts,tsx}"],
-      exclude: [
-        "src/main.tsx",
-        "src/ipc/bindings.ts",
-        "src/**/*.d.ts",
-        "src/**/*.test.{ts,tsx}",
-      ],
+      exclude: ["src/main.tsx", "src/ipc/bindings.ts", "src/**/*.d.ts", "src/**/*.test.{ts,tsx}"],
     },
   },
 });

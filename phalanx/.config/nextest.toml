@@ -1,0 +1,18 @@
+# cargo-nextest configuration for the Phalanx Rust workspace.
+# Local: `cargo nextest run` (default profile — fast feedback, fail fast).
+# CI:    `cargo nextest run --profile ci` (slower timeouts, retries with
+#         exponential backoff, JUnit XML for the GitHub Actions reporter).
+# Reference: 00-RESEARCH.md §6.1.
+
+[profile.default]
+slow-timeout = { period = "5s", terminate-after = 2 }
+fail-fast = true
+
+[profile.ci]
+slow-timeout = { period = "60s", terminate-after = 2 }
+fail-fast = false
+retries = { backoff = "exponential", count = 2, delay = "1s", jitter = true }
+failure-output = "immediate-final"
+
+[profile.ci.junit]
+path = "junit.xml"
