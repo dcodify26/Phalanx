@@ -22,7 +22,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **ONBOARD-01**: First-run wizard guides user through MT4 install detection (no auto-discovery — user confirms `MT4/Experts/` and `MT4/tester/files/` paths)
 - [ ] **ONBOARD-02**: First-run "not financial advice / past performance ≠ future results" disclaimer modal with explicit acknowledgement
 - [ ] **ONBOARD-03**: First-run demo-broker enrollment — user designates a demo MT4 account; live accounts are rejected at this gate
-- [ ] **ONBOARD-04**: Tickstory + Dukascopy tick-data setup wizard (non-skippable for Tournament mode; skippable for Lab mode)
+- [ ] **ONBOARD-04**: Tickstory + Dukascopy tick-data setup wizard (non-skippable for Tournament mode; skippable for Lab mode). **Phase split**: Phase 0 ships the wizard machinery (stub modal, "set this up later" button, wiring to a placeholder Tournament action); the Tournament-mode enforcement gate is fully exercised in Phase 4 when the real Tournament UI ships and a real Tournament action is wired through the wizard-completed check.
 - [ ] **ONBOARD-05**: Sample fixture import flow — bundled sample `.htm` reports let the user verify the full pipeline before running their own backtest
 
 ### MT4 Ingestion
@@ -40,6 +40,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Methodology Registry
 
+- [ ] **METHOD-00**: Methodology JSON Schema frozen at `schema_version=1` with all fields locked (name, family enum, description, symbols, timeframes, parameters{kind, default, min, max}, template 1:1 binding to a `.tera` file, citations); deterministic forward-migration mechanism scaffolded (v=1 arm + atomic-rewrite helper) for future schema_version bumps
 - [ ] **METHOD-01**: Versioned methodology definitions stored as YAML files in `methodologies/` directory, parsed via `serde_norway`
 - [ ] **METHOD-02**: Frozen JSON Schema for methodology format with `schema_version` field from migration 0001; deterministic forward-migration functions per version bump
 - [ ] **METHOD-03**: Schema includes: name, family (SMC/ICT/SNR/Wyckoff/Donchian/Bollinger/EMA-ribbon/harmonic/stat-arb/engulfing/gap-go), description, supported symbols, supported timeframes, parameters with defaults + ranges, MQL4 template fragment slot, public source citations
@@ -242,6 +243,7 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 | INGEST-08 | Phase 1 | Pending |
 | INGEST-09 | Phase 1 | Pending |
 | INGEST-10 | Phase 1 | Pending |
+| METHOD-00 | Phase 0 | Pending |
 | METHOD-01 | Phase 2 | Pending |
 | METHOD-02 | Phase 2 | Pending |
 | METHOD-03 | Phase 2 | Pending |
@@ -327,12 +329,13 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 | QUAL-05 | Phase 0 | Pending |
 
 **Coverage:**
-- v1 requirements: **105 total** (REQUIREMENTS.md previously stated 91 — corrected during roadmap creation; per-category: FOUND 7 + ONBOARD 5 + INGEST 10 + METHOD 7 + SCORE 8 + TOURN 10 + GEN 12 + BATCH 6 + POOL 5 + HOF 8 + FT 10 + COMPL 5 + UI 7 + QUAL 5 = 105)
-- Mapped to phases: **105** (100% coverage, zero orphans, zero duplicates)
+- v1 requirements: **106 total** (REQUIREMENTS.md previously stated 91 — corrected during roadmap creation; METHOD-00 added during Phase 0 planning to own the schema-freeze deliverable; per-category: FOUND 7 + ONBOARD 5 + INGEST 10 + METHOD 8 + SCORE 8 + TOURN 10 + GEN 12 + BATCH 6 + POOL 5 + HOF 8 + FT 10 + COMPL 5 + UI 7 + QUAL 5 = 106)
+- Mapped to phases: **106** (100% coverage, zero orphans, zero duplicates)
 - Unmapped: **0**
 
 **Notes on cross-cutting REQ-IDs:**
 - COMPL and QUAL appear cross-cutting in spirit but each REQ-ID has a single primary-work phase where its deliverable lands; downstream phases consume the artifact rather than re-doing the work.
+- METHOD-00 (schema freeze) lands in Phase 0 as the architectural keystone that unblocks Phase 2's METHOD-01..07 work; the schema is locked at `schema_version=1` in Phase 0 and Phase 2 builds the registry + editor + additional methodologies on top of an immovable shape.
 - COMPL-01 (first-run disclaimer): first-class deliverable in Phase 0.
 - COMPL-02 (footer on every backtest screen + every exported report): final-pass audit lands in Phase 6 because the full set of screens isn't known until Phase 5 closes.
 - COMPL-03 (demo-only is compile-time absent): established as a code-level invariant in Phase 0 (no live code path is ever written); audited again in Phase 5 as part of FT-02/FT-03.
@@ -342,4 +345,4 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 
 ---
 *Requirements defined: 2026-04-19*
-*Last updated: 2026-04-19 — traceability mapped to 7-phase roadmap; total REQ-ID count corrected from 91 to 105*
+*Last updated: 2026-04-19 — traceability mapped to 7-phase roadmap; total REQ-ID count corrected from 91 to 105; METHOD-00 added during Phase 0 planning to formally own the schema-freeze deliverable (count now 106)*
