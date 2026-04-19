@@ -17,6 +17,12 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 name = "phalanx-app"
 path = "main.rs"
 
+# Standalone bindings generator. Regenerates src/ipc/bindings.ts without
+# launching the GUI. Invoked by `pnpm bindings` and CI.
+[[bin]]
+name = "bindings"
+path = "bin/bindings.rs"
+
 [build-dependencies]
 tauri-build = { workspace = true }
 
