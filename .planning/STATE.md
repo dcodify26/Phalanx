@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-04-19)
 ## Current Position
 
 Phase: 0 of 6 (Foundation + Compliance Gates)
-Plan: 3 of 5 complete (00-01 + 00-02 + 00-03 landed; 00-04/05 pending)
-Status: Wave 2 in progress — 00-03 done (methodology schema FROZEN at v1, METHOD-00 satisfied); 00-04 still pending (Cargo.toml conflict prevented parallel run); 00-05 waits for all of Wave 2
-Last activity: 2026-04-19 — Plan 00-03 landed (methodology JSON Schema FROZEN at v1 + phalanx-methodology crate + runtime resource-resolved smoke check)
+Plan: 4 of 5 complete (00-01 + 00-02 + 00-03 + 00-04 landed; 00-05 pending)
+Status: Wave 2 complete — all three compliance gates landed (COMPL-01 backend half + COMPL-03 compile-time-absent demo-only invariant + COMPL-05 EULA review template). Wave 3 (00-05 onboarding) unblocked.
+Last activity: 2026-04-19 — Plan 00-04 landed (3 atomic commits: disclaimer infrastructure + AccountKind { Demo } + trybuild + audit script + EULA template; 46/46 workspace tests + 2 ignored, +12 from baseline 34)
 
-Progress: [███░░░░░░░] 30%
+Progress: [████░░░░░░] 40%
 
 ## Performance Metrics
 
@@ -60,20 +60,29 @@ Recent decisions affecting current work:
 - 00-03: Forward-migration shape locked — `migrate_to_current` has v=1 passthrough arm + `UnknownSchemaVersion` catch-all; `rewrite_file` does atomic tempfile + sync_all + rename. Phase 2's first schema bump only adds a match arm.
 - 00-03: Defense-in-depth validation — `include_str!` build-time check + `BaseDirectory::Resource` runtime check at startup. Catches drift between the schema-author and sample-author at build, and bundled-vs-installed drift post-build.
 - 00-03: All `Methodology` model structs use `#[serde(deny_unknown_fields)]` on top of the schema's `additionalProperties: false`. If the schema ever drifts open at the top level the typed model still rejects.
+- 00-04: COMPL-03 enforced as a 4-layer defense — workspace + host Cargo.toml marker comments declaring `live_unsafe` intentionally absent + `AccountKind { Demo }` enum (no Live variant) + trybuild compile-fail proof at `src-tauri/src/tests/compile_fail/no_live_kind.rs` + PowerShell audit script `scripts/audit-no-live-paths.ps1` greps the source tree on every CI run. Removing any one layer still leaves three.
+- 00-04: AccountKind contract for Plan 05 + Phase 5 — `match account.kind { AccountKind::Demo => ... }` is the canonical pattern; exhaustive on Demo because no other variant exists. No runtime `is_live()` check needed; absence is the contract.
+- 00-04: DISCLAIMER_VERSION = 1, hand-bumped i32 (NOT a build-time hash). DISCLAIMER_TEXT loaded via `include_str!` from `phalanx/resources/disclaimer/v1.md`. `requires_re_acknowledgement(stored: Option<i32>) -> bool` is the gate Plan 05 calls; Plan 02's `app_settings.disclaimer_version` column is the persistence side.
+- 00-04: Tests live at `src-tauri/src/tests/` (host crate package boundary), NOT `src-tauri/tests/` as the plan listed. Cargo discovers integration tests at `<package>/tests/` and the host crate package is `src-tauri/src/`.
+- 00-04: trybuild `.stderr` snapshot committed at `tests/compile_fail/no_live_kind.stderr`. Without it trybuild fails on first run with "successfully created new stderr files"; with it CI matches the exact rustc E0599 error verbatim.
+- 00-04: EULA review template path is `.planning/compliance/metaeditor-eula-review.md` at the REPO ROOT (the project's `.planning/` lives at the repo root, not inside `phalanx/` as the plan listed).
+- 00-04: Pre-existing `result_large_err` (6) + `derivable_impls` (2) clippy warnings in `phalanx-app` are now CI-blocking under `cargo clippy --all-targets -- -D warnings`. Predate Plan 04 — visible at commit 0c51b5f under clippy 1.95. Out of scope for COMPL-03; should be cleaned up before Plan 05 lands.
 
 ### Pending Todos
 
-None yet.
+- COMPL-05 EULA review awaiting Compliance + Legal sign-off at `.planning/compliance/metaeditor-eula-review.md` — must close before Phase 3 GEN-09 ships.
+- Disclaimer copy in `phalanx/resources/disclaimer/v1.md` is a placeholder; final wording awaits Compliance review at Phase 0 sign-off.
+- Pre-existing `result_large_err` (6) + `derivable_impls` (2) clippy warnings in `phalanx-app` — CI-blocking under `--all-targets -D warnings`. Box the large error variants or shrink `MethodologyError`; replace manual `impl Default for {Config, ScoringConfig}` with `#[derive(Default)]`.
 
 ### Blockers/Concerns
 
-- COMPL-05 (MetaEditor auto-compile EULA review) must complete in Phase 0 to unblock GEN-09 in Phase 3.
+- COMPL-05 (MetaEditor auto-compile EULA review) template ready; awaits human Compliance + Legal sign-off before Phase 3 GEN-09 can ship.
 - Five-broker `.htm` fixture acquisition strategy not yet specified — Phase 1 hard gate; should be resolved during Phase 0 or Phase 1 prep.
-- Tera vs askama template-engine decision is open — STACK.md prefers askama (compile-time), ARCHITECTURE.md prefers Tera (runtime-editable). Resolve in Phase 0.
+- Tera vs askama template-engine decision is open — STACK.md prefers askama (compile-time), ARCHITECTURE.md prefers Tera (runtime-editable). Plan 03 picked Tera (workspace dep); decision effectively settled, document.
 - Non-US compliance posture (UK FCA, EU MiFID II, APAC ASIC/MAS) not researched — required before any non-US release; surface in Phase 6 sign-off.
 
 ## Session Continuity
 
 Last session: 2026-04-19
-Stopped at: Plan 00-03 landed (Wave 2 — methodology JSON Schema FROZEN at v1 + phalanx-methodology crate + Pitfall G runtime resource-resolved smoke check). 34/34 workspace tests green (was 25; +9 methodology). Two atomic commits: e23a913 + 4e61f0e. METHOD-00 satisfied; Phase 2 unblocked from architectural keystone perspective. Plan 00-04 still pending (Cargo.toml conflict means it must run sequential to 00-03, not parallel as originally hoped). Plan 00-05 still gated on all of Wave 2.
+Stopped at: Plan 00-04 landed (Wave 2 closed — three compliance gates satisfied). 46/46 workspace tests green + 2 ignored (was 34; +12 from baseline). Three atomic commits: 94d5f08 (Task 1: COMPL-01 disclaimer constant + text + helper) + 0f17158 (Task 2: COMPL-03 AccountKind { Demo } + trybuild + audit script + CI) + e34e608 (Task 3: COMPL-05 EULA template). COMPL-01 (backend half) + COMPL-03 (compile-time invariant) + COMPL-05 (template ready for sign-off) all satisfied. Plan 00-05 (onboarding wizard) is fully unblocked.
 Resume file: None
