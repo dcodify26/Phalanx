@@ -39,7 +39,11 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "resources": [],
+    "resources": [
+      "../../methodologies/_schema.v1.json",
+      "../../methodologies/donchian-breakout-baseline.v1.yaml",
+      "../../templates/mql4/donchian-breakout-baseline.v1.tera"
+    ],
     "windows": {
       "signCommand": null
     }

@@ -1,0 +1,21 @@
+schema_version: 1
+id: donchian-breakout-baseline
+name: Donchian Breakout (Baseline)
+family: donchian
+description: |
+  Classic Donchian channel breakout — entry on close above the prior
+  20-bar high (long) or below the prior 20-bar low (short). Exit on
+  opposite-channel touch. Baseline reference for Phase 2 registry tests.
+symbols: [XAUUSD, EURUSD]
+timeframes: [H1, H4]
+parameters:
+  - { name: lookback, kind: int, default: 20, min: 5, max: 200, description: "Channel lookback bars" }
+  - { name: risk_pct, kind: float, default: 0.5, min: 0.1, max: 2.0, description: "Risk % per trade" }
+template: donchian-breakout-baseline.v1.tera
+citations:
+  - title: "Turtle Trading System Original Rules"
+    url: "https://www.tradingblox.com/originalturtles/rules.htm"
+    kind: pdf
+risk_hints:
+  expected_trades_per_month: { min: 4, max: 12 }
+  expected_drawdown_pct: { max: 25 }

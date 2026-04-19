@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "phalanx.dev/methodology/v1",
+  "title": "Phalanx Methodology",
+  "description": "FROZEN methodology JSON Schema (METHOD-00). Phase 0 exit gate. Schema_version is const=1; future schema bumps add a new file (_schema.v2.json) and a new migrate arm in phalanx-methodology::migrate. additionalProperties:false is intentional — schema drift must surface loudly, not silently.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "family",
+    "description",
+    "symbols",
+    "timeframes",
+    "parameters",
+    "template",
+    "citations"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "FROZEN at 1 for the lifetime of v1. Future bumps add a v2 schema file plus a migrate_v1_to_v2 arm in phalanx-methodology::migrate."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable kebab-case identifier; used as the primary key in the registry."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Human-readable methodology name."
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "smc",
+        "ict",
+        "snr-mtf-tl",
+        "wyckoff",
+        "donchian",
+        "bollinger-mr",
+        "ema-ribbon",
+        "harmonic",
+        "stat-arb",
+        "engulfing",
+        "gap-go"
+      ],
+      "description": "One of the 11 frozen methodology families. Phase 2 starter library covers ≥8 of these (METHOD-07)."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "Plain-language description of the methodology's edge thesis."
+    },
+    "symbols": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9]{3,12}$"
+      },
+      "description": "Symbol whitelist (uppercase tickers). MT4 broker suffixes (e.g. EURUSD.r) are NOT supported in v1; the parser canonicalises to the bare symbol."
+    },
+    "timeframes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": ["M1", "M5", "M15", "M30", "H1", "H4", "D1", "W1", "MN1"]
+      },
+      "description": "MT4 timeframe whitelist."
+    },
+    "parameters": {
+      "type": "array",
+      "description": "Free parameters exposed to the generator + scorer. METHOD-04 caps the count in Tournament mode (max 5 without explicit override).",
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "default"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "kind": {
+            "enum": ["int", "float", "bool", "enum"]
+          },
+          "default": {},
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "values": { "type": "array" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "template": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*\\.v[0-9]+\\.tera$",
+      "description": "Filename in templates/mql4/ — 1:1 binding. The validator's assert_template_exists confirms the referenced file is on disk at startup."
+    },
+    "citations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "url"],
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "author": { "type": "string" },
+          "kind": { "enum": ["video", "book", "article", "pdf", "thread"] }
+        }
+      },
+      "description": "At least one public-source citation. HoF + Methodology Editor surface these to the user (HOF-04)."
+    },
+    "risk_hints": {
+      "type": "object",
+      "description": "Optional. Authored hints used by the scorer to flag a methodology that out-performs its expected risk profile (potential overfit canary).",
+      "properties": {
+        "expected_trades_per_month": {
+          "type": "object",
+          "properties": {
+            "min": { "type": "integer" },
+            "max": { "type": "integer" }
+          }
+        },
+        "expected_drawdown_pct": {
+          "type": "object",
+          "properties": {
+            "max": { "type": "number" }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
