@@ -216,30 +216,130 @@ Explicitly excluded. Documented to prevent scope creep.
 
 ## Traceability
 
-Which phases cover which requirements. Updated during roadmap creation.
+Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01..07 | Phase 0 | Pending |
-| ONBOARD-01..05 | Phase 0 | Pending |
-| INGEST-01..10 | Phase 1 | Pending |
-| METHOD-01..07 | Phase 2 | Pending |
-| SCORE-01..08 | Phase 2 | Pending |
-| TOURN-01..10 | Phase 2 | Pending |
-| GEN-01..12 | Phase 3 | Pending |
-| BATCH-01..06 | Phase 4 | Pending |
-| POOL-01..05 | Phase 4 | Pending |
-| UI-01..07 | Phase 4 | Pending |
-| FT-01..10 | Phase 5 | Pending |
-| HOF-01..08 | Phase 5 | Pending |
-| COMPL-01..05 | Phase 0 + Phase 5 + Phase 6 | Pending |
-| QUAL-01..05 | Cross-cutting (every phase) | Pending |
+| FOUND-01 | Phase 0 | Pending |
+| FOUND-02 | Phase 0 | Pending |
+| FOUND-03 | Phase 0 | Pending |
+| FOUND-04 | Phase 0 | Pending |
+| FOUND-05 | Phase 0 | Pending |
+| FOUND-06 | Phase 0 | Pending |
+| FOUND-07 | Phase 0 | Pending |
+| ONBOARD-01 | Phase 0 | Pending |
+| ONBOARD-02 | Phase 0 | Pending |
+| ONBOARD-03 | Phase 0 | Pending |
+| ONBOARD-04 | Phase 0 | Pending |
+| ONBOARD-05 | Phase 0 | Pending |
+| INGEST-01 | Phase 1 | Pending |
+| INGEST-02 | Phase 1 | Pending |
+| INGEST-03 | Phase 1 | Pending |
+| INGEST-04 | Phase 1 | Pending |
+| INGEST-05 | Phase 1 | Pending |
+| INGEST-06 | Phase 1 | Pending |
+| INGEST-07 | Phase 1 | Pending |
+| INGEST-08 | Phase 1 | Pending |
+| INGEST-09 | Phase 1 | Pending |
+| INGEST-10 | Phase 1 | Pending |
+| METHOD-01 | Phase 2 | Pending |
+| METHOD-02 | Phase 2 | Pending |
+| METHOD-03 | Phase 2 | Pending |
+| METHOD-04 | Phase 2 | Pending |
+| METHOD-05 | Phase 2 | Pending |
+| METHOD-06 | Phase 2 | Pending |
+| METHOD-07 | Phase 2 | Pending |
+| SCORE-01 | Phase 2 | Pending |
+| SCORE-02 | Phase 2 | Pending |
+| SCORE-03 | Phase 2 | Pending |
+| SCORE-04 | Phase 2 | Pending |
+| SCORE-05 | Phase 2 | Pending |
+| SCORE-06 | Phase 2 | Pending |
+| SCORE-07 | Phase 2 | Pending |
+| SCORE-08 | Phase 2 | Pending |
+| TOURN-01 | Phase 2 | Pending |
+| TOURN-02 | Phase 2 | Pending |
+| TOURN-03 | Phase 2 | Pending |
+| TOURN-04 | Phase 2 | Pending |
+| TOURN-05 | Phase 2 | Pending |
+| TOURN-06 | Phase 2 | Pending |
+| TOURN-07 | Phase 2 | Pending |
+| TOURN-08 | Phase 2 | Pending |
+| TOURN-09 | Phase 2 | Pending |
+| TOURN-10 | Phase 2 | Pending |
+| GEN-01 | Phase 3 | Pending |
+| GEN-02 | Phase 3 | Pending |
+| GEN-03 | Phase 3 | Pending |
+| GEN-04 | Phase 3 | Pending |
+| GEN-05 | Phase 3 | Pending |
+| GEN-06 | Phase 3 | Pending |
+| GEN-07 | Phase 3 | Pending |
+| GEN-08 | Phase 3 | Pending |
+| GEN-09 | Phase 3 | Pending |
+| GEN-10 | Phase 3 | Pending |
+| GEN-11 | Phase 3 | Pending |
+| GEN-12 | Phase 3 | Pending |
+| BATCH-01 | Phase 4 | Pending |
+| BATCH-02 | Phase 4 | Pending |
+| BATCH-03 | Phase 4 | Pending |
+| BATCH-04 | Phase 4 | Pending |
+| BATCH-05 | Phase 4 | Pending |
+| BATCH-06 | Phase 4 | Pending |
+| POOL-01 | Phase 4 | Pending |
+| POOL-02 | Phase 4 | Pending |
+| POOL-03 | Phase 4 | Pending |
+| POOL-04 | Phase 4 | Pending |
+| POOL-05 | Phase 4 | Pending |
+| UI-01 | Phase 4 | Pending |
+| UI-02 | Phase 4 | Pending |
+| UI-03 | Phase 4 | Pending |
+| UI-04 | Phase 4 | Pending |
+| UI-05 | Phase 4 | Pending |
+| UI-06 | Phase 4 | Pending |
+| UI-07 | Phase 4 | Pending |
+| FT-01 | Phase 5 | Pending |
+| FT-02 | Phase 5 | Pending |
+| FT-03 | Phase 5 | Pending |
+| FT-04 | Phase 5 | Pending |
+| FT-05 | Phase 5 | Pending |
+| FT-06 | Phase 5 | Pending |
+| FT-07 | Phase 5 | Pending |
+| FT-08 | Phase 5 | Pending |
+| FT-09 | Phase 5 | Pending |
+| FT-10 | Phase 5 | Pending |
+| HOF-01 | Phase 5 | Pending |
+| HOF-02 | Phase 5 | Pending |
+| HOF-03 | Phase 5 | Pending |
+| HOF-04 | Phase 5 | Pending |
+| HOF-05 | Phase 5 | Pending |
+| HOF-06 | Phase 5 | Pending |
+| HOF-07 | Phase 5 | Pending |
+| HOF-08 | Phase 5 | Pending |
+| COMPL-01 | Phase 0 | Pending |
+| COMPL-02 | Phase 6 | Pending |
+| COMPL-03 | Phase 0 | Pending |
+| COMPL-04 | Phase 5 | Pending |
+| COMPL-05 | Phase 0 | Pending |
+| QUAL-01 | Phase 0 | Pending |
+| QUAL-02 | Phase 0 | Pending |
+| QUAL-03 | Phase 0 | Pending |
+| QUAL-04 | Phase 0 | Pending |
+| QUAL-05 | Phase 0 | Pending |
 
 **Coverage:**
-- v1 requirements: 91 total
-- Mapped to phases: 91 (pending roadmap finalisation)
-- Unmapped: 0
+- v1 requirements: **105 total** (REQUIREMENTS.md previously stated 91 — corrected during roadmap creation; per-category: FOUND 7 + ONBOARD 5 + INGEST 10 + METHOD 7 + SCORE 8 + TOURN 10 + GEN 12 + BATCH 6 + POOL 5 + HOF 8 + FT 10 + COMPL 5 + UI 7 + QUAL 5 = 105)
+- Mapped to phases: **105** (100% coverage, zero orphans, zero duplicates)
+- Unmapped: **0**
+
+**Notes on cross-cutting REQ-IDs:**
+- COMPL and QUAL appear cross-cutting in spirit but each REQ-ID has a single primary-work phase where its deliverable lands; downstream phases consume the artifact rather than re-doing the work.
+- COMPL-01 (first-run disclaimer): first-class deliverable in Phase 0.
+- COMPL-02 (footer on every backtest screen + every exported report): final-pass audit lands in Phase 6 because the full set of screens isn't known until Phase 5 closes.
+- COMPL-03 (demo-only is compile-time absent): established as a code-level invariant in Phase 0 (no live code path is ever written); audited again in Phase 5 as part of FT-02/FT-03.
+- COMPL-04 (HoF takedown protocol document): must be committed before HoF release in Phase 5.
+- COMPL-05 (MetaEditor EULA review): must complete in Phase 0 to unblock GEN-09 in Phase 3.
+- QUAL-01 to QUAL-05: test infrastructure stood up in Phase 0 (CI green from day one); each subsequent phase adds its own tests onto that infrastructure as part of the phase's normal work, not as a separate REQ-ID.
 
 ---
 *Requirements defined: 2026-04-19*
-*Last updated: 2026-04-19 after initialization*
+*Last updated: 2026-04-19 — traceability mapped to 7-phase roadmap; total REQ-ID count corrected from 91 to 105*
