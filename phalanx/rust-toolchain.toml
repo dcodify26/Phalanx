@@ -1,0 +1,13 @@
+[toolchain]
+# Pinned to a recent stable that supports:
+#   - edition2024 (>=1.85, required by transitive deps like time-core 0.1.8)
+#   - debug_closure_helpers (stable in 1.91, used by specta 2.0.0-rc.24)
+#   - const TypeId::of (stable in 1.91, used by specta 2.0.0-rc.24)
+#   - every Tauri 2.10 / sqlx 0.8 transitive dep's MSRV (currently 1.88
+#     for time, darling, serde_with — but specta forces ≥1.91 anyway)
+# 1.95.0 chosen as the latest currently-shipping stable.
+# RESEARCH.md proposed 1.81.0 — the dependency graph has moved on; this
+# pin is the corrected floor (see 00-01-SUMMARY.md "Deviations from RESEARCH").
+channel = "1.95.0"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

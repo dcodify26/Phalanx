@@ -1,0 +1,60 @@
+[package]
+name = "phalanx-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Phalanx Tauri host binary"
+default-run = "phalanx-app"
+
+[lib]
+name = "phalanx_app_lib"
+path = "lib.rs"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "phalanx-app"
+path = "main.rs"
+
+[build-dependencies]
+tauri-build = { workspace = true }
+
+[dependencies]
+# Workspace member crates (FOUND-02: host depends on every leaf crate)
+phalanx-domain = { path = "../crates/phalanx-domain" }
+phalanx-methodology = { path = "../crates/phalanx-methodology" }
+phalanx-mt4-parser = { path = "../crates/phalanx-mt4-parser" }
+phalanx-scoring = { path = "../crates/phalanx-scoring" }
+phalanx-tournament = { path = "../crates/phalanx-tournament" }
+phalanx-mql4-gen = { path = "../crates/phalanx-mql4-gen" }
+phalanx-repository = { path = "../crates/phalanx-repository" }
+
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+# Tauri 2 host
+tauri = { workspace = true, features = [] }
+tauri-plugin-fs = { workspace = true }
+tauri-plugin-dialog = { workspace = true }
+tauri-plugin-window-state = { workspace = true }
+
+# Typed IPC layer (FOUND-07)
+specta = { workspace = true }
+specta-typescript = { workspace = true }
+tauri-specta = { workspace = true }
+
+[features]
+# DELIBERATELY NOT DEFINED in v1: no `live_unsafe` feature exists.
+# A future v2 release that wants to ship live trading must:
+#   1. Add a `live_unsafe = []` feature here.
+#   2. Pass a separate Compliance + Legal review (LIVE-01..04 requirements).
+#   3. Add UI affordances and re-verification gates.
+# CI runs a repo-level grep that blocks any PR introducing
+# `feature = "live_unsafe"` or `cfg(feature = "live_unsafe")` until that
+# review happens. (See .planning/phases/00-foundation-compliance-gates/
+# 00-RESEARCH.md §5.2 for the COMPL-03 compile-time-absent doctrine.)
+default = []

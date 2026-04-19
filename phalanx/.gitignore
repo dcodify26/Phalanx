@@ -1,0 +1,43 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build outputs
+dist
+dist-ssr
+build
+src-tauri/target
+target
+
+# Test outputs
+coverage
+playwright-report
+test-results
+*.log
+
+# insta snapshot drafts (commit *.snap, ignore *.snap.new)
+**/snapshots/*.snap.new
+**/.insta/
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+Thumbs.db
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# nextest output
+target/nextest
+
+# tauri
+src-tauri/gen

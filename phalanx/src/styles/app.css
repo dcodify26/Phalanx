@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Phalanx visual identity tokens (locked).
+   Serif-italic display + austere dark palette + gold accent. */
+@theme {
+  --color-phalanx-gold: #c9a84a;
+  --color-phalanx-gold-soft: #e8d089;
+  --color-phalanx-ink: #0a0a0a;
+
+  --font-display: "Cormorant Garamond", "Spectral", "Source Serif Pro", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--color-phalanx-ink);
+  color: #e5e5e5;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}

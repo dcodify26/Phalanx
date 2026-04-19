@@ -1,0 +1,21 @@
+[package]
+name = "phalanx-mql4-gen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+phalanx-domain = { path = "../phalanx-domain" }
+
+serde.workspace = true
+thiserror.workspace = true
+tera.workspace = true
+
+# The look-ahead lint binary at src/bin/lint.rs is added in Plan 00-01 Task 3
+# (autodetected by cargo via the standard `src/bin/*` convention — no
+# explicit [[bin]] entry needed).
+
+[dev-dependencies]
+proptest = "1.5"

@@ -1,0 +1,89 @@
+# Cargo workspace root for the Phalanx Rust backend.
+# Layout: pure-domain leaf crates under crates/, host binary under src/.
+# See .planning/phases/00-foundation-compliance-gates/00-RESEARCH.md §2.5
+# for the rationale and the FOUND-02 mapping.
+
+[workspace]
+resolver = "2"
+members = [
+  "crates/phalanx-domain",
+  "crates/phalanx-methodology",
+  "crates/phalanx-mt4-parser",
+  "crates/phalanx-scoring",
+  "crates/phalanx-tournament",
+  "crates/phalanx-mql4-gen",
+  "crates/phalanx-repository",
+  "src",
+]
+default-members = ["src"]
+
+[workspace.package]
+edition = "2021"
+# Floor matches our toolchain pin; specta 2.0.0-rc.24 needs 1.91+ for
+# debug_closure_helpers / const TypeId::of (see rust-toolchain.toml).
+rust-version = "1.91"
+version = "0.1.0"
+license = "Proprietary"
+publish = false
+authors = ["Phalanx Project"]
+
+[workspace.dependencies]
+# Core serialisation + types
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Use serde_norway (NOT serde_yaml — archived; NOT serde_yml — RUSTSEC-2025-0068)
+serde_norway = "0.9"
+thiserror = "1"
+anyhow = "1"
+uuid = { version = "1.11", features = ["v7", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Async + DB. sqlx pinned to align with tauri-plugin-sql 2.4.0 (Plan 02).
+# Do NOT add `bundled` here; tauri-plugin-sql owns libsqlite3-sys.
+sqlx = { version = "0.8", default-features = false, features = [
+  "runtime-tokio",
+  "sqlite",
+  "macros",
+  "uuid",
+  "chrono",
+] }
+tokio = { version = "1.40", features = ["full"] }
+
+# Logging + config (Plan 02 wires these into the host)
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tracing-appender = "0.2"
+figment = { version = "0.10", features = ["toml", "env"] }
+
+# Schema validation (Plan 03 uses this)
+jsonschema = "0.18"
+
+# Template engine (Phase 3 will heavily use this; declared for cross-crate alignment)
+tera = "1"
+
+# Tauri 2 (host = 2.10.x; build script crate is on the 2.5.x line per
+# upstream's split versioning — verified via `cargo info tauri-build`).
+tauri = { version = "2.10", features = [] }
+tauri-build = { version = "2.5", features = [] }
+tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-window-state = "2"
+
+# Typed IPC layer (FOUND-07). v2 RC; pinned exact for stability per
+# RESEARCH §11.6 ("verify API at scaffold-time"). Versions verified live
+# via `cargo info`: specta 2.0.0-rc.24, specta-typescript 0.0.11,
+# tauri-specta 2.0.0-rc.24 are the latest aligned trio.
+specta = { version = "=2.0.0-rc.24", features = ["derive"] }
+specta-typescript = "=0.0.11"
+tauri-specta = { version = "=2.0.0-rc.24", features = ["derive", "typescript"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[profile.dev]
+opt-level = 0
+incremental = true
