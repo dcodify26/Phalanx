@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-04-19T20:00:00.000Z"
+last_updated: "2026-04-19T20:30:00.000Z"
 progress:
   total_phases: 2
   completed_phases: 1
   total_plans: 9
-  completed_plans: 7
+  completed_plans: 8
 ---
 
 # Project State
@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-04-19)
 ## Current Position
 
 Phase: 1 of 6 (MT4 .htm Ingestion Vertical Slice)
-Plan: 2 of 4 complete (01-01 + 01-02 landed; 01-03, 01-04 pending)
-Status: Phase 1 wave 2 complete — forward migration `20260420020000_backtest_runs.sql` drops the Phase-0 placeholder + creates the real `backtest_runs` (28 cols) and `optimization_runs` (15 cols) tables per RESEARCH §13. `phalanx-repository::backtest_runs` + `optimization_runs` modules ship typed insert/find/get/list functions plus 7 in-memory SQLite integration tests (insert + dedup-by-source-hash UNIQUE + full row round-trip + ordering + count + optimization variant + schema_versions sanity). `RepositoryError::Json` variant added. Phase-0 placeholder Rust module neutralised in-place (no-op + #[deprecated]) so Plan 00-05's call sites compile + pass. Plan 01-03 (Tauri ingest service + 4 commands + ingest-progress events) is the next wave.
-Last activity: 2026-04-19 — Plan 01-02 landed (2 atomic commits: 16efba9 Task 1 — forward migration drops placeholder + creates real tables, placeholder module neutralised; cab9271 Task 2 — backtest_runs + optimization_runs repository modules + 7 integration tests + RepositoryError::Json + host fan-out for the new variant. 158/158 workspace tests + 2 skipped, +7 net from Plan 01-01 baseline 151. cargo clippy --workspace --all-targets -- -D warnings clean.)
+Plan: 3 of 4 complete (01-01 + 01-02 + 01-03 landed; 01-04 pending)
+Status: Phase 1 wave 3 complete — Tauri ingest service + 4 commands + `phalanx://ingest-progress` events + tauri-specta bindings shipped. `services::ingest::run` orchestrates read-bytes -> sha256 -> dedup-by-source-hash (probes both backtest_runs + optimization_runs) -> parse_report -> persist into the right table -> emit Done. AlreadyImported short-circuit on dedup hit. 4 typed Tauri commands wired through tauri-specta: `ingest_report` + `list_recent_runs` + `get_run` + `get_modelling_quality_floor`. Plus a no-op type-marker command so IngestProgress surfaces in bindings.ts for the frontend's typed event listener. AppError gains Parser + Repository(String) + AlreadyImported variants; Config gains `tournament: TournamentConfig { modelling_quality_floor_pct: f64 }` (default 90.0). 6 new integration tests + 2 new config tests. Bindings.ts regenerated with 4 commands + IngestProgress + IngestOutcome + StoredKind + BacktestRunSummary + BacktestRunDetail + transitively-pulled domain types. Plan 01-04 (frontend Lab view) is the final Phase 1 wave.
+Last activity: 2026-04-19 — Plan 01-03 landed (2 atomic commits: 5eb9b7e Task 1 — services::ingest orchestration + AppError::Parser/Repository/AlreadyImported variants + From<RepositoryError> impl + Config.tournament.modelling_quality_floor_pct + 6 integration tests + 2 config tests; 2f188c4 Task 2 — commands::ingest with 4 commands + 1 type-marker + BacktestRunSummary/BacktestRunDetail payload types + lib.rs collect_commands! growth from 11 to 16 + bindings.ts regen. 166/166 workspace tests + 2 skipped, +8 net from Plan 01-02 baseline 158. cargo clippy clean. pnpm tsc clean. Vitest 6/6 pass.)
 
-Progress: [████████░░] 78%
+Progress: [█████████░] 89%
 
 ## Performance Metrics
 
@@ -103,6 +103,15 @@ Recent decisions affecting current work:
 - 01-02: Repository helpers (`locale_to_sql`, `mt4_build_to_sql`, `parse_naive_datetime`, `parse_created_at`) duplicated across `backtest_runs.rs` + `optimization_runs.rs` rather than extracted. Each module stays self-contained; helpers are short enough that drift would be obvious in code review. Extract if a third user emerges.
 - 01-02: Repository tests use `SqlitePoolOptions::new().max_connections(1).connect("sqlite::memory:")` + `migrate::run` directly (NOT `init_database`) — single-conn pool keeps in-memory state shared across the test; no temp files; sub-second runtime per case.
 - 01-02: All sqlx queries continue runtime-checked (`sqlx::query(...).bind(...)`) — `.sqlx/` cache stays empty per Plan 00-02 discipline. Compile-time `query!` macros remain a deferred opt-in.
+- 01-03: services::ingest factored into `run` (Tauri-facing, takes &AppHandle) + `run_inner` (test-facing, takes `&mut (dyn FnMut(IngestProgress) + Send)` for emit). The `+ Send` bound on the trait object is load-bearing — without it the future tauri's command macro wraps fails the Send requirement at the `.await` on `tokio::fs::read`.
+- 01-03: Dedup pre-check probes BOTH `backtest_runs` AND `optimization_runs` for the source_hash before parsing. The UNIQUE constraint on each table is the race-safe contract; the pre-check is the user affordance (skips the parser cost on an already-imported file).
+- 01-03: AppError gains `Parser(#[from] ParserError)` + `Repository(String)` + `AlreadyImported { existing_id }` variants. `From<RepositoryError>` routes Sqlx -> Db, Migrate -> Migrate, Io -> Io, InvalidStoragePath/Json -> Repository(String). All variants surface through the existing String-deferred specta::Type impl with no new specta wiring needed.
+- 01-03: AppError::AlreadyImported variant reserved for the UNIQUE-constraint race path (Phase 4 batch concurrency); today the service-layer dedup pre-check returns `Ok(IngestOutcome::AlreadyImported)`, not Err. Variant pre-declared so Phase 4 doesn't need to add it later.
+- 01-03: OptimizationRunInput symbol/period defaults synthesised at the IPC boundary because the parser's `OptimizationSummary` lacks symbol/period fields (Phase 1 RESEARCH §6 limitation). Service fills `symbol=""`, `period_label="(optimisation)"`, `period_start/end=now_utc().naive_utc()`. Documented Phase 2/4 extension hook in code.
+- 01-03: Config gains `tournament: TournamentConfig { modelling_quality_floor_pct: f64 }` (default 90.0; env override `PHALANX__TOURNAMENT__MODELLING_QUALITY_FLOOR_PCT`). Surfaced via `commands::get_modelling_quality_floor()`. Phase 2 will extend `tournament` with more fields.
+- 01-03: tauri-specta type-marker pattern for event payloads — register `_<event>_type_marker() -> Result<Option<PayloadType>, AppError>` no-op command so specta emits the event payload type in bindings.ts. Documented as not-for-runtime-use. Cheaper than mounting typed event channels via tauri-specta's `mount_events` for a v2.0.0-rc.24 release; Phase 4+ may upgrade.
+- 01-03: Decimal-as-string at the IPC wire format — every Decimal field on BacktestRunSummary + BacktestRunDetail is rendered as `String` via `Decimal::to_string()`. The frontend parses to a number for display formatting; precision math stays server-side. Matches the workspace `rust_decimal/serde-str` feature established in Plan 01-01.
+- 01-03: Integration tests at `src/tests/ingest.rs` reuse the parser crate's fixtures directly via `CARGO_MANIFEST_DIR/../crates/phalanx-mt4-parser/tests/fixtures/<name>.htm`. Avoids drift between two fixture trees; the bundled `phalanx/sample-fixtures/icmarkets-xauusd-2024-12.htm` stub (3.5KB) is untouched (Plan 00-05's onboarding placeholder; Phase 1.x cleanup will replace).
 
 ### Pending Todos
 
@@ -120,5 +129,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-04-19
-Stopped at: Plan 01-02 landed (Phase 1 wave 2 closed). 158/158 workspace tests green + 2 skipped (was 151; +7 net new across the new tests/backtest_runs.rs integration file). cargo clippy --workspace --all-targets -- -D warnings stays clean. Two atomic commits: 16efba9 (Task 1: forward migration 20260420020000_backtest_runs.sql + Phase-0 placeholder Rust module neutralised in-place with #[deprecated] no-op functions + sample_fixture.rs / onboarding.rs call sites get #[allow(deprecated)]; 4 files), cab9271 (Task 2: phalanx-repository::backtest_runs + optimization_runs modules with SingleRunInput/OptimizationRunInput borrowed inputs + BacktestRunRow/OptimizationRunRow read shapes + 5 functions [insert/find/get/list/count] + 7 #[tokio::test] integration cases against sqlite::memory: + RepositoryError::Json variant + 3 host call-site updates for the new variant; 9 files). Migration drops placeholder_backtest_runs cleanly + creates backtest_runs (28 cols) and optimization_runs (15 cols) per RESEARCH §13. Forward-only discipline preserved — placeholder migration file stays in repo. Plan 01-03 (Tauri ingest service + 4 commands [ingest_report, list_recent_runs, get_run, get_modelling_quality_floor] + phalanx://ingest-progress events + tauri-specta bindings) is the next wave.
+Stopped at: Plan 01-03 landed (Phase 1 wave 3 closed). 166/166 workspace tests green + 2 skipped (was 158; +8 net new = 6 services::ingest integration tests + 2 TournamentConfig env-override tests). cargo clippy --workspace --all-targets -- -D warnings stays clean. pnpm tsc --noEmit clean. Vitest 6/6 pass (no regression — bindings.test.ts header check still green). Two atomic commits: 5eb9b7e (Task 1: services::ingest::run + run_inner orchestrator + IngestOutcome/StoredKind/IngestProgress payload types + INGEST_PROGRESS_EVENT const + AppError::Parser/Repository/AlreadyImported variants + From<RepositoryError> impl + Config.tournament.modelling_quality_floor_pct (default 90.0) + 6 ingest tests + 2 config tests; 7 files), 2f188c4 (Task 2: commands::ingest with 4 typed commands [ingest_report, list_recent_runs, get_run, get_modelling_quality_floor] + 1 type-marker command + BacktestRunSummary/BacktestRunDetail payload types + lib.rs collect_commands! growth from 11 to 16 + bindings.ts regen via `pnpm bindings`; 5 files). bindings.ts now contains 16 commands + IngestProgress + IngestOutcome + StoredKind + BacktestRunSummary + BacktestRunDetail + transitively-pulled domain types (Locale, Trade, Operation, EquityPoint, EquityPointKind, TradeKind). Plan 01-04 (frontend Lab view: drop zone + leaderboard + virtualised trade list + Lightweight Charts equity curve + LTTB downsampler) is the FINAL Phase 1 wave.
 Resume file: None
