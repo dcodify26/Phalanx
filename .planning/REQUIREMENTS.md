@@ -40,14 +40,14 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Methodology Registry
 
-- [ ] **METHOD-00**: Methodology JSON Schema frozen at `schema_version=1` with all fields locked (name, family enum, description, symbols, timeframes, parameters{kind, default, min, max}, template 1:1 binding to a `.tera` file, citations); deterministic forward-migration mechanism scaffolded (v=1 arm + atomic-rewrite helper) for future schema_version bumps
-- [ ] **METHOD-01**: Versioned methodology definitions stored as YAML files in `methodologies/` directory, parsed via `serde_norway`
-- [ ] **METHOD-02**: Frozen JSON Schema for methodology format with `schema_version` field from migration 0001; deterministic forward-migration functions per version bump
-- [ ] **METHOD-03**: Schema includes: name, family (SMC/ICT/SNR/Wyckoff/Donchian/Bollinger/EMA-ribbon/harmonic/stat-arb/engulfing/gap-go), description, supported symbols, supported timeframes, parameters with defaults + ranges, MQL4 template fragment slot, public source citations
-- [ ] **METHOD-04**: Registry loaded into `Arc<RwLock<MethodologyRegistry>>` at startup; explicit reload on save (no file watcher in v1)
-- [ ] **METHOD-05**: Schema validation on every load with actionable error messages pointing to file + line
+- [x] **METHOD-00**: Methodology JSON Schema frozen at `schema_version=1` with all fields locked (name, family enum, description, symbols, timeframes, parameters{kind, default, min, max}, template 1:1 binding to a `.tera` file, citations); deterministic forward-migration mechanism scaffolded (v=1 arm + atomic-rewrite helper) for future schema_version bumps
+- [x] **METHOD-01**: Versioned methodology definitions stored as YAML files in `methodologies/` directory, parsed via `serde_norway`
+- [x] **METHOD-02**: Frozen JSON Schema for methodology format with `schema_version` field from migration 0001; deterministic forward-migration functions per version bump
+- [x] **METHOD-03**: Schema includes: name, family (SMC/ICT/SNR/Wyckoff/Donchian/Bollinger/EMA-ribbon/harmonic/stat-arb/engulfing/gap-go), description, supported symbols, supported timeframes, parameters with defaults + ranges, MQL4 template fragment slot, public source citations
+- [x] **METHOD-04**: Registry loaded into `Arc<RwLock<MethodologyRegistry>>` at startup; explicit reload on save (no file watcher in v1)
+- [x] **METHOD-05**: Schema validation on every load with actionable error messages pointing to file + line
 - [x] **METHOD-06**: In-app methodology editor with Form mode (typed fields) and YAML mode (Monaco editor) — both write to same file
-- [ ] **METHOD-07**: Bundled starter library with at least 8 methodologies (SMC order blocks, ICT Silver Bullet, Malaysian SNR MTF TL, Wyckoff, Donchian breakout, Bollinger mean reversion, EMA-ribbon trend, harmonic patterns)
+- [x] **METHOD-07**: Bundled starter library with at least 8 methodologies (SMC order blocks, ICT Silver Bullet, Malaysian SNR MTF TL, Wyckoff, Donchian breakout, Bollinger mean reversion, EMA-ribbon trend, harmonic patterns)
 
 ### Scoring Engine
 
@@ -247,14 +247,14 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 | INGEST-08 | Phase 1 | Pending |
 | INGEST-09 | Phase 1 | Pending |
 | INGEST-10 | Phase 1 | Pending |
-| METHOD-00 | Phase 0 | Pending |
-| METHOD-01 | Phase 2 | Pending |
-| METHOD-02 | Phase 2 | Pending |
-| METHOD-03 | Phase 2 | Pending |
-| METHOD-04 | Phase 2 | Pending |
-| METHOD-05 | Phase 2 | Pending |
+| METHOD-00 | Phase 0 | Complete |
+| METHOD-01 | Phase 2 | Complete |
+| METHOD-02 | Phase 2 | Complete |
+| METHOD-03 | Phase 2 | Complete |
+| METHOD-04 | Phase 2 | Complete |
+| METHOD-05 | Phase 2 | Complete |
 | METHOD-06 | Phase 2 | Complete |
-| METHOD-07 | Phase 2 | Pending |
+| METHOD-07 | Phase 2 | Complete |
 | SCORE-01 | Phase 2 | Complete |
 | SCORE-02 | Phase 2 | Complete |
 | SCORE-03 | Phase 2 | Complete |
