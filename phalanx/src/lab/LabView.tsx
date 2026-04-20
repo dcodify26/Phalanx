@@ -1,30 +1,35 @@
 /**
- * Plan 01-04 — Lab view top-level layout.
+ * Plan 01-04 — Lab view top-level layout (Task 2 wiring).
  *
- * Task 1 ships:
- *   - Toolbar with the page title + ingest status / error surface
- *   - DropZone (always visible — empty-state pitch when no reports;
- *     compact secondary affordance when reports exist)
- *   - Leaderboard placeholder div (real Leaderboard lands in Task 2)
- *   - ProgressIndicator pinned bottom-right
+ * - Toolbar with the page title + ingest status / error surface
+ * - DropZone (always visible — full empty-state when no rows;
+ *   compact secondary affordance when rows exist)
+ * - Leaderboard with click-to-select
+ * - ReportDetail rendered when a row is selected and detail is loaded
+ * - ProgressIndicator pinned bottom-right
  *
- * Task 2 replaces the leaderboard placeholder with the real
- * `<Leaderboard />` + `<ReportDetail />` wiring (selectedId state +
- * useReportDetail hook + ModellingQualityBadge).
+ * Auto-selects the just-imported row on a successful ingest mutation
+ * so the user lands in the detail view immediately.
  */
 import { commands } from "@/ipc/bindings";
 import { useQuery } from "@tanstack/react-query";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { DropZone } from "./DropZone";
+import { Leaderboard } from "./Leaderboard";
+import { ModellingQualityBadge } from "./ModellingQualityBadge";
 import { ProgressIndicator } from "./ProgressIndicator";
+import { ReportDetail } from "./ReportDetail";
+import { classifyIngestError } from "./types";
 import { useImportedReports } from "./useImportedReports";
 import { useIngestReport } from "./useIngestReport";
-import { classifyIngestError } from "./types";
+import { useReportDetail } from "./useReportDetail";
 
 const DEFAULT_FLOOR = 90;
 
 export function LabView() {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const reports = useImportedReports();
+  const detail = useReportDetail(selectedId);
   const floorQ = useQuery<number, Error>({
     queryKey: ["mq-floor"],
     queryFn: async () => {
@@ -36,9 +41,20 @@ export function LabView() {
   });
   const ingest = useIngestReport();
 
-  const handleIngest = useCallback((path: string) => ingest.mutate(path), [ingest]);
+  const handleIngest = useCallback(
+    (path: string) => {
+      ingest.mutate(path, {
+        onSuccess: (outcome) => {
+          if (outcome && "id" in outcome) {
+            setSelectedId(outcome.id);
+          }
+        },
+      });
+    },
+    [ingest],
+  );
 
-  const _floor = floorQ.data ?? DEFAULT_FLOOR;
+  const floor = floorQ.data ?? DEFAULT_FLOOR;
   const rows = reports.data ?? [];
   const hasRows = rows.length > 0;
   const ingestError = ingest.error ? classifyIngestError(ingest.error.message) : null;
@@ -72,12 +88,15 @@ export function LabView() {
         <DropZone onIngestStart={handleIngest} />
       )}
 
-      {/* Task 2 replaces this with the real Leaderboard + ReportDetail. */}
-      <div data-testid="leaderboard-pending" className="phalanx-leaderboard__empty">
-        {hasRows
-          ? `${rows.length} report${rows.length === 1 ? "" : "s"} imported (Task 2 wiring pending).`
-          : "No reports imported yet \u2014 drop a Strategy Tester .htm to start."}
-      </div>
+      <Leaderboard
+        rows={rows}
+        floor={floor}
+        selectedId={selectedId}
+        onSelect={setSelectedId}
+        BadgeComponent={ModellingQualityBadge}
+      />
+
+      {selectedId && detail.data && <ReportDetail detail={detail.data} floor={floor} />}
 
       <ProgressIndicator />
     </div>

@@ -96,7 +96,7 @@ describe("OnboardingRouter — server-authoritative enter_main_app gate", () => 
     // Defensive read: check at the moment after enterMainApp resolved
     // that no main-shell content is in the DOM.
     expect(screen.queryByTestId("main-app-shell")).not.toBeInTheDocument();
-    expect(screen.queryByText(/Welcome to Phalanx/i)).not.toBeInTheDocument();
+    expect(screen.queryByTestId("lab-view")).not.toBeInTheDocument();
 
     // Assertion 2 — Router falls back to the disclaimer screen.
     await waitFor(
@@ -133,7 +133,10 @@ describe("OnboardingRouter — server-authoritative enter_main_app gate", () => 
       },
       { timeout: 2000 },
     );
-    expect(screen.getByText(/Welcome to Phalanx/i)).toBeInTheDocument();
+    // Plan 01-04 — MainAppShell now renders the real Lab view in place
+    // of the Plan 00-05 "Welcome to Phalanx" placeholder. Assert the
+    // lab-view test id is present.
+    expect(screen.getByTestId("lab-view")).toBeInTheDocument();
   });
 
   test("router routes to the disclaimer step when state.step === disclaimer", async () => {
