@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-04-19)
 ## Current Position
 
 Phase: 3 of 6 (MQL4 EA Generator)
-Plan: 2 of 4 complete — Phase 3 Wave 2A landed (Plan 03-02: generator engine + donchian template)
-Status: Phase 3 Wave 2 IN PROGRESS — 03-02 (generator engine) COMPLETE; 03-03 (magic allocator) COMPLETE (parallel). Wave 3 (03-04 generate command) depends on both and can now execute.
-Last activity: 2026-04-20 — Plan 03-02 landed (3 atomic commits: ccb5bae Task 1 — render API; 6eadc5c Task 2 — donchian template + lint integration; 3bb3a18 Task 3 — snapshot harness).
+Plan: 3 of 4 complete — Phase 3 Wave 2B landed (Plan 03-03: magic-number allocator + ea_files + pre-scan)
+Status: Phase 3 Wave 2 COMPLETE — 03-02 (generator engine) + 03-03 (magic allocator) both COMPLETE. Wave 3 (03-04 generate command) can now execute.
+Last activity: 2026-04-20 — Plan 03-03 landed (3 atomic commits: 1868f81 Task 1 — migration + MagicAllocator; 37e4752 Task 2 — ea_files module; c7b3183 Task 3 — hardened pre-scan + RepositoryError match coverage).
 
-Progress: [████░░░░░░] 50% (2/4 Phase 3 plans)
+Progress: [██████░░░░] 75% (3/4 Phase 3 plans)
 
 ## Performance Metrics
 
@@ -160,6 +160,11 @@ Recent decisions affecting current work:
 - 03-02: MarketInfo(MODE_ASK/BID) required everywhere instead of raw Bid/Ask — phalanx-mql4-lint banned_tokens rule is not comment-aware, fires on Bid/Ask even in Tera {# #} comments and MQL4 comments.
 - 03-02: FIXTURES const slice over insta::glob feature — simpler, no feature flag needed, Phase 3.1 appends entries without harness rewrite.
 - 03-02: donchian YAML symbols updated to [XAUUSD, GBPJPY] (from [XAUUSD, EURUSD]) per TOURN-04 default symbols; 5 parameters added (channel_period, atr_period, atr_mult, risk_pct, entry_shift:shift_literal).
+- 03-03: SQLite error code for PK violation = 1555 (SQLITE_CONSTRAINT_PRIMARYKEY) in this environment — RESEARCH §Section 5 MEDIUM confidence resolved. Allocator accepts both 1555 + 2067 belt-and-suspenders.
+- 03-03: Partial UNIQUE index (WHERE deleted_at IS NULL) is the ONLY correct way to enforce active-row uniqueness in SQLite — table-level UNIQUE(col, nullable_col) treats NULL != NULL so two active rows can share the same path without violating it.
+- 03-03: schema_versions version numbering is workspace-global (sequential across all plans); version 4 was claimed by Plan 02-03 (tournament), generator migration uses version 5.
+- 03-03: regex promoted to workspace dep — phalanx-mql4-lint, phalanx-app (magic pre-scan) both use regex.workspace = true; avoids duplicate instantiation.
+- 03-03: Never-reclaim + MAX(magic)+1 strategy: revoked rows stay in table; MAX()+1 always advances past them; gap-finding is unnecessary when never-reclaim is invariant.
 
 ### Pending Todos
 
@@ -177,5 +182,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-04-20
-Stopped at: Plan 03-02 complete (Wave 2A of Phase 3). Phase 3 now 2/4 complete. Next: Plan 03-04 (generate command + UI — Wave 3) depends on 03-02 + 03-03 (both done). Key commits: 03-02 [ccb5bae Task 1, 6eadc5c Task 2, 3bb3a18 Task 3].
+Stopped at: Plan 03-03 complete (Wave 2B of Phase 3). Phase 3 now 3/4 complete. Wave 2 fully done (03-02 + 03-03 parallel). Next: Plan 03-04 (generate command + UI — Wave 3) depends on both; ready to execute. Key commits: 03-03 [1868f81 Task 1, 37e4752 Task 2, c7b3183 Task 3].
 Resume file: None

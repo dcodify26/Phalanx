@@ -147,7 +147,7 @@ Phases execute in numeric order: 0 → 1 → 2 → 3 → 4 → 5 → 6 (decimals
 | 0. Foundation + Compliance Gates | 5/5 | Complete    | 2026-04-19 |
 | 1. MT4 `.htm` Ingestion Vertical Slice | 1/4 | Complete    | 2026-04-20 |
 | 2. Methodology Registry + Tournament Scoring + WFO | 4/4 | Complete   | 2026-04-20 |
-| 3. MQL4 EA Generator (with look-ahead lint) | 2/4 | In Progress|  |
+| 3. MQL4 EA Generator (with look-ahead lint) | 3/4 | In Progress|  |
 | 3.1. Methodology Template Backfill | 0/TBD | Not started | - |
 | 4. Batch Orchestration + Phalanx 100 Roster + UI Port | 0/TBD | Not started | - |
 | 5. Forward-Test on Demo Broker + Hall of Fame | 0/TBD | Not started | - |

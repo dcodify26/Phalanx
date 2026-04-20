@@ -79,7 +79,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **GEN-02**: Look-ahead lint pass blocks any template referencing `Close[0]`, `Open[0]`, `High[0]`, `Low[0]`, `iClose(..,0)`, `Bid`, `Ask`, or `Volume[0]` in signal-evaluation logic — built **before** the first generator template ships; the lint runs in CI on every commit
 - [x] **GEN-03**: All entry signal logic must use `shift=1` or higher; multi-timeframe lookups use `iBarShift` not `0`
 - [x] **GEN-04**: Generated EA includes mandatory risk management — ATR-based position sizing, ATR-based stop-loss, max position cap, daily and total drawdown halt thresholds
-- [ ] **GEN-05**: Magic-number sequence allocator — SQLite-backed counter in namespace 8000000-8999999, prevents collision when running multiple EAs
+- [x] **GEN-05**: Magic-number sequence allocator — SQLite-backed counter in namespace 8000000-8999999, prevents collision when running multiple EAs
 - [x] **GEN-06**: Position-size validator emitted into every EA — clamps to broker min/max lot, enforces account currency conversion
 - [x] **GEN-07**: Weekend-close + Friday-cutoff filter, news-blackout window, broker GMT-offset input
 - [ ] **GEN-08**: Atomic write to `MT4/Experts/EA_{TraderName}_{methodology_slug}.mq4`; write to temp + rename to avoid partial files
@@ -277,7 +277,7 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 | GEN-02 | Phase 3 | Complete |
 | GEN-03 | Phase 3 | Complete |
 | GEN-04 | Phase 3 | Complete |
-| GEN-05 | Phase 3 | Pending |
+| GEN-05 | Phase 3 | Complete |
 | GEN-06 | Phase 3 | Complete |
 | GEN-07 | Phase 3 | Complete |
 | GEN-08 | Phase 3 | Pending |
