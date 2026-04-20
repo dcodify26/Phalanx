@@ -8,17 +8,22 @@ publish.workspace = true
 
 [dependencies]
 phalanx-domain = { path = "../phalanx-domain" }
+phalanx-methodology = { path = "../phalanx-methodology" }
+phalanx-mql4-lint = { path = "../phalanx-mql4-lint" }
 
-serde.workspace = true
-thiserror.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
 tera.workspace = true
-
-# The look-ahead lint binary at src/bin/lint.rs is added in Plan 00-01 Task 3
-# (autodetected by cargo via the standard `src/bin/*` convention — no
-# explicit [[bin]] entry needed).
+thiserror.workspace = true
+tracing.workspace = true
+sha2 = "0.10"
 
 [dev-dependencies]
+insta = { workspace = true }
+phalanx-mql4-lint = { path = "../phalanx-mql4-lint" }
+# Keep proptest for the properties harness (Phase 0 baseline, reused in Phase 3.1)
 proptest = "1.5"
+serde_norway.workspace = true
 
 [lints]
 workspace = true

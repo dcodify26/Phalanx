@@ -28,7 +28,7 @@ rust_decimal = { workspace = true }
 # Snapshot tests on parsed `ParsedReport` per broker fixture — the
 # Phase 1 exit gate. `json` feature serialises via serde_json::to_value
 # so structurally-equivalent reports diff cleanly.
-insta = { version = "1.40", features = ["json", "redactions"] }
+insta = { workspace = true }
 # Property tests on locale round-trip + gif_strip idempotence + encoding
 # idempotence (default 256 cases per #[test]).
 proptest = "1"

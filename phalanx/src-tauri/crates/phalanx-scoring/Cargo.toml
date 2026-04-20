@@ -18,7 +18,7 @@ specta = { workspace = true }
 
 [dev-dependencies]
 proptest = "1.5"
-insta = { version = "1.40", features = ["json"] }
+insta = { workspace = true }
 
 [lints]
 workspace = true
