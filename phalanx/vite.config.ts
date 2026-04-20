@@ -9,8 +9,16 @@ import { defineConfig } from "vite";
 //   - port 1420 (matches src-tauri/tauri.conf.json devUrl)
 //   - host 127.0.0.1 (loopback only)
 //   - envPrefix includes TAURI_ENV_* (per Tauri 2 docs)
+//
+// Plan 02-04: worker.format = 'es' is required so the monaco-yaml YAML
+// language worker bundles correctly (RESEARCH §Pitfall 3). Without this,
+// Vite outputs the worker as a CommonJS chunk which the browser rejects
+// when loaded via `new Worker(..., { type: 'module' })`.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  worker: {
+    format: "es",
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

@@ -59,11 +59,81 @@ vi.mock("@tauri-apps/api/core", () => ({
         return 90;
       case "_ingest_progress_type_marker":
         return null;
+      // Plan 02-01 methodology commands — defaults for simple tests.
+      case "list_methodologies":
+        return [];
+      case "get_methodology":
+        return null;
+      case "save_methodology":
+        return null;
+      case "validate_methodology_text":
+        return null;
+      // Plan 02-02 scoring commands.
+      case "get_score_breakdown":
+        return null;
+      case "_score_complete_type_marker":
+        return null;
+      // Plan 02-03 tournament commands.
+      case "create_season":
+        return "mock-season-id";
+      case "list_seasons":
+        return [];
+      case "get_season_state":
+        return null;
+      case "advance_season":
+        return "submissions";
+      case "submit_to_tournament":
+        return { outcome: "rejected", rejections: [] };
       default:
         throw new Error(`unmocked tauri command: ${cmd}`);
     }
   }),
 }));
+
+// Mock @monaco-editor/react to a simple textarea stub so YamlMode tests
+// don't need a real Monaco instance in jsdom.
+// Uses createElement to avoid JSX in a .ts file.
+vi.mock("@monaco-editor/react", () => {
+  const React = require("react");
+  return {
+    default: ({
+      value,
+      onChange,
+    }: {
+      value?: string;
+      onChange?: (v: string | undefined) => void;
+    }) =>
+      React.createElement("textarea", {
+        value: value ?? "",
+        onChange: (e: { target: { value: string } }) => onChange?.(e.target.value),
+        "data-testid": "monaco-stub",
+      }),
+  };
+});
+
+// Mock monaco-yaml so setupMonacoYaml() doesn't try to load workers.
+vi.mock("monaco-yaml", () => ({
+  configureMonacoYaml: vi.fn(),
+}));
+
+// Mock recharts to lightweight stubs — the full library triggers canvas
+// calls that fail in jsdom. Uses createElement to avoid JSX in a .ts file.
+vi.mock("recharts", () => {
+  const React = require("react");
+  return {
+    BarChart: ({ children }: { children?: unknown }) =>
+      React.createElement("div", { "data-testid": "recharts-bar-chart" }, children),
+    Bar: ({ dataKey, name }: { dataKey?: string; name?: string }) =>
+      React.createElement("div", { "data-testid": `recharts-bar-${dataKey ?? name ?? "bar"}` }),
+    XAxis: () => React.createElement("div", { "data-testid": "recharts-x-axis" }),
+    YAxis: () => React.createElement("div", { "data-testid": "recharts-y-axis" }),
+    Tooltip: () => React.createElement("div", { "data-testid": "recharts-tooltip" }),
+    CartesianGrid: () => React.createElement("div", { "data-testid": "recharts-grid" }),
+    ResponsiveContainer: ({ children }: { children?: unknown }) =>
+      React.createElement("div", { "data-testid": "recharts-responsive-container" }, children),
+    Cell: () => React.createElement("div", { "data-testid": "recharts-cell" }),
+  };
+});
 
 vi.mock("@tauri-apps/api/window", () => ({
   getCurrentWindow: () => ({

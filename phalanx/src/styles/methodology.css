@@ -1,0 +1,375 @@
+/* Plan 02-04 — Methodology Editor visual identity (Phalanx brand).
+   Serif-italic display + austere dark palette + gold accents. */
+
+/* ─── Layout ──────────────────────────────────────────────────────────── */
+
+.phalanx-methodology-view {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-phalanx-ink, #0a0a0a);
+  color: #e5e5e5;
+}
+
+.phalanx-methodology-view__list {
+  display: flex;
+  flex-direction: column;
+  width: 18rem;
+  min-width: 14rem;
+  border-right: 1px solid rgba(201, 168, 74, 0.15);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.phalanx-methodology-view__editor {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 0.75rem 1.25rem;
+}
+
+.phalanx-methodology-view__list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.phalanx-methodology-view__empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 12rem;
+  color: #606060;
+  font-style: italic;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.phalanx-methodology-view__loading,
+.phalanx-methodology-view__error {
+  padding: 1rem;
+  color: #888;
+  font-size: 0.85rem;
+}
+
+/* ─── Methodology cards ───────────────────────────────────────────────── */
+
+.phalanx-method-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  border-bottom: 1px solid #161616;
+  transition: background-color 0.1s ease;
+}
+
+.phalanx-method-card:hover {
+  background: rgba(201, 168, 74, 0.05);
+}
+
+.phalanx-method-card--selected {
+  background: rgba(201, 168, 74, 0.12);
+  border-left: 2px solid var(--color-phalanx-gold, #c9a84a);
+}
+
+.phalanx-method-card:focus-visible {
+  outline: 2px solid var(--color-phalanx-gold, #c9a84a);
+  outline-offset: -2px;
+}
+
+.phalanx-method-card__name {
+  font-family: var(--font-display, serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-phalanx-gold, #c9a84a);
+}
+
+.phalanx-method-card__family {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #909090;
+}
+
+.phalanx-method-card__id {
+  font-size: 0.7rem;
+  color: #606060;
+  font-family: ui-monospace, monospace;
+}
+
+/* ─── Editor container ────────────────────────────────────────────────── */
+
+.phalanx-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.phalanx-editor__header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(201, 168, 74, 0.15);
+}
+
+.phalanx-editor__title {
+  font-family: var(--font-display, serif);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--color-phalanx-gold, #c9a84a);
+  margin: 0;
+}
+
+.phalanx-editor__family-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a0a0a0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #333;
+  border-radius: 0.2rem;
+  padding: 0.15rem 0.4rem;
+}
+
+.phalanx-editor__mode-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid #252525;
+}
+
+.phalanx-editor__tab {
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  background: transparent;
+  color: #888;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.1s ease, border-color 0.1s ease;
+}
+
+.phalanx-editor__tab:hover:not(:disabled) {
+  color: #ccc;
+}
+
+.phalanx-editor__tab--active {
+  color: var(--color-phalanx-gold, #c9a84a);
+  border-bottom-color: var(--color-phalanx-gold, #c9a84a);
+}
+
+.phalanx-editor__tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.phalanx-editor__tab:focus-visible {
+  outline: 2px solid var(--color-phalanx-gold, #c9a84a);
+  outline-offset: -2px;
+}
+
+.phalanx-editor__mode-guard {
+  font-size: 0.75rem;
+  color: #c0915a;
+  margin: 0;
+  padding: 0.35rem 0;
+}
+
+.phalanx-editor__body {
+  min-height: 12rem;
+}
+
+.phalanx-editor__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+  border-top: 1px solid #1c1c1c;
+}
+
+.phalanx-editor__save-error {
+  font-size: 0.75rem;
+  color: #ee7070;
+}
+
+.phalanx-editor__save-ok {
+  font-size: 0.75rem;
+  color: #80c080;
+}
+
+.phalanx-editor__loading,
+.phalanx-editor__error {
+  padding: 2rem;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+/* ─── Form mode ───────────────────────────────────────────────────────── */
+
+.phalanx-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+}
+
+.phalanx-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.phalanx-form__label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #909090;
+}
+
+.phalanx-form__required {
+  margin-left: 0.15rem;
+  color: #c07070;
+}
+
+.phalanx-form__input {
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 0.25rem;
+  color: #e0e0e0;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.6rem;
+  font-family: inherit;
+  transition: border-color 0.1s ease;
+}
+
+.phalanx-form__input:focus {
+  border-color: rgba(201, 168, 74, 0.5);
+  outline: none;
+}
+
+.phalanx-form__input--sm {
+  width: 7rem;
+}
+
+.phalanx-form__input--xs {
+  width: 5rem;
+}
+
+.phalanx-form__select {
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 0.25rem;
+  color: #e0e0e0;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.6rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.1s ease;
+}
+
+.phalanx-form__select:focus {
+  border-color: rgba(201, 168, 74, 0.5);
+  outline: none;
+}
+
+.phalanx-form__select--sm {
+  width: 6rem;
+}
+
+.phalanx-form__nested-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.phalanx-form__remove-btn {
+  background: transparent;
+  border: 1px solid #333;
+  border-radius: 0.2rem;
+  color: #888;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.15rem 0.45rem;
+  transition: color 0.1s ease;
+}
+
+.phalanx-form__remove-btn:hover {
+  color: #ee7070;
+  border-color: #ee7070;
+}
+
+.phalanx-form__checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.phalanx-form__checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: #d0d0d0;
+  cursor: pointer;
+}
+
+/* ─── YAML mode ───────────────────────────────────────────────────────── */
+
+.phalanx-yaml-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.phalanx-yaml-mode__status {
+  font-size: 0.75rem;
+  margin: 0;
+  padding: 0.25rem 0;
+}
+
+.phalanx-yaml-mode__status--validating {
+  color: #909090;
+}
+
+.phalanx-yaml-mode__status--valid {
+  color: #80c080;
+}
+
+.phalanx-yaml-mode__error {
+  background: rgba(220, 70, 70, 0.1);
+  border: 1px solid rgba(220, 70, 70, 0.35);
+  border-radius: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.phalanx-yaml-mode__error-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ee7070;
+}
+
+.phalanx-yaml-mode__error-body {
+  font-size: 0.75rem;
+  color: #e09090;
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: ui-monospace, monospace;
+}
