@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 /// constraints (length bounds, enum values, regex patterns, etc.) — the
 /// Rust types intentionally use plain strings + Vec to keep the layer
 /// thin; downstream consumers can rely on the validator's contract.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, specta::Type)]
 #[serde(deny_unknown_fields)]
 pub struct Methodology {
     pub schema_version: u64,
@@ -32,7 +32,7 @@ pub struct Methodology {
 
 /// One of the 11 frozen methodology families. Variant order matches the
 /// schema enum order — keep them in sync if you ever reshuffle.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, specta::Type)]
 #[serde(rename_all = "kebab-case")]
 pub enum Family {
     Smc,
@@ -54,7 +54,7 @@ pub enum Family {
 }
 
 /// MT4 timeframe whitelist. Schema enforces the same set; keep in lock-step.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, specta::Type)]
 #[serde(rename_all = "UPPERCASE")]
 pub enum Timeframe {
     M1,
@@ -70,7 +70,7 @@ pub enum Timeframe {
 
 /// One free parameter exposed to the generator + scorer. METHOD-04 caps
 /// the parameter count in Tournament mode.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, specta::Type)]
 #[serde(deny_unknown_fields)]
 pub struct Parameter {
     pub name: String,
@@ -89,7 +89,7 @@ pub struct Parameter {
     pub description: Option<String>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, specta::Type)]
 #[serde(rename_all = "lowercase")]
 pub enum ParameterKind {
     Int,
@@ -100,7 +100,7 @@ pub enum ParameterKind {
 
 /// Public-source citation. The HoF + Methodology Editor surface these
 /// so users (and Compliance) can audit where a methodology came from.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, specta::Type)]
 #[serde(deny_unknown_fields)]
 pub struct Citation {
     pub title: String,
@@ -111,7 +111,7 @@ pub struct Citation {
     pub kind: Option<CitationKind>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, specta::Type)]
 #[serde(rename_all = "lowercase")]
 pub enum CitationKind {
     Video,
@@ -124,7 +124,7 @@ pub enum CitationKind {
 /// Optional authored hints about expected risk profile. The scorer can
 /// flag a methodology that out-performs its expected_drawdown_pct as a
 /// potential overfit canary.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, specta::Type)]
 #[serde(deny_unknown_fields)]
 pub struct RiskHints {
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -133,7 +133,7 @@ pub struct RiskHints {
     pub expected_drawdown_pct: Option<DrawdownPct>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, specta::Type)]
 #[serde(deny_unknown_fields)]
 pub struct TradesPerMonth {
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -142,7 +142,7 @@ pub struct TradesPerMonth {
     pub max: Option<i64>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, specta::Type)]
 #[serde(deny_unknown_fields)]
 pub struct DrawdownPct {
     #[serde(default, skip_serializing_if = "Option::is_none")]

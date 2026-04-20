@@ -75,7 +75,11 @@ tauri-plugin-window-state = "2"
 # RESEARCH §11.6 ("verify API at scaffold-time"). Versions verified live
 # via `cargo info`: specta 2.0.0-rc.24, specta-typescript 0.0.11,
 # tauri-specta 2.0.0-rc.24 are the latest aligned trio.
-specta = { version = "=2.0.0-rc.24", features = ["derive", "chrono", "rust_decimal"] }
+# `serde_json` feature added by Plan 02-01: Methodology::parameters[].default
+# is `serde_json::Value` (free-form per the FROZEN schema), and we need
+# `Vec<serde_json::Value>` to cross IPC for the Methodology Editor's
+# Form-mode parameter inputs.
+specta = { version = "=2.0.0-rc.24", features = ["derive", "chrono", "rust_decimal", "serde_json"] }
 specta-typescript = "=0.0.11"
 tauri-specta = { version = "=2.0.0-rc.24", features = ["derive", "typescript"] }
 

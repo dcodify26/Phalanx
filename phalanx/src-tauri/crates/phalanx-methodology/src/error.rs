@@ -54,4 +54,26 @@ pub enum MethodologyError {
     /// migration helper).
     #[error("IO error: {0}")]
     Io(#[from] std::io::Error),
+
+    /// `save_methodology` called with a URL/route id that doesn't match
+    /// the `id:` field in the YAML body. Plan 02-01 surfaces this so the
+    /// editor can't accidentally overwrite a different methodology by
+    /// renaming `id:` in the YAML body. The `url_id` is the path
+    /// argument the caller passed (i.e. which file the registry expects
+    /// to write); `file_id` is what the YAML body declared.
+    #[error("Methodology id mismatch: route id '{url_id}' != yaml body id '{file_id}'")]
+    IdMismatch { url_id: String, file_id: String },
+
+    /// Two YAML files in the registry directory declared the same `id:`.
+    /// `MethodologyRegistry::load_from_dir` rejects this loudly so a
+    /// silent shadow of one methodology by another never ships.
+    #[error("Duplicate methodology id '{0}' detected in registry directory")]
+    DuplicateId(String),
+
+    /// `MethodologyRegistry::get` was asked for an id that isn't in the
+    /// registry. Plan 02-01's editor service surfaces this as a 404-ish
+    /// "no such methodology" — separate from a load-time validation
+    /// failure.
+    #[error("No methodology with id '{0}'")]
+    NotFound(String),
 }

@@ -15,10 +15,20 @@ serde_norway.workspace = true
 thiserror.workspace = true
 jsonschema.workspace = true
 tracing.workspace = true
+# Async runtime for the registry's RwLock + per-id save mutex.
+# We use `tokio::sync::RwLock` (NOT `std::sync::RwLock`) so the host's
+# Tokio runtime can `.await` on lock acquisition without blocking a
+# worker thread — RESEARCH §"Architecture Patterns" Pattern 1 + §Pitfall 7.
+tokio = { workspace = true }
+# specta::Type is required so the typed Methodology + Family + Parameter +
+# Citation + RiskHints + Timeframe types cross IPC into bindings.ts via
+# the host's tauri-specta builder. Workspace pin matches the host crate.
+specta = { workspace = true }
 
 [dev-dependencies]
 pretty_assertions = "1"
 tempfile = "3"
+tokio = { workspace = true }
 
 [lints]
 workspace = true

@@ -3179,8 +3179,10 @@ dependencies = [
  "serde",
  "serde_json",
  "serde_norway",
+ "specta",
  "tempfile",
  "thiserror 1.0.69",
+ "tokio",
  "tracing",
 ]
 
@@ -4723,6 +4725,7 @@ dependencies = [
  "paste",
  "rust_decimal",
  "rustc_version",
+ "serde_json",
  "specta-macros",
 ]
 

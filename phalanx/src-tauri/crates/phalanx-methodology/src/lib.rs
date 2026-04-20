@@ -16,15 +16,19 @@
 
 #![forbid(unsafe_code)]
 
+pub mod editor;
 pub mod error;
 pub mod migrate;
 pub mod model;
+pub mod registry;
 pub mod validator;
 
+pub use editor::save_atomic;
 pub use error::MethodologyError;
 pub use migrate::{migrate_to_current, rewrite_file};
 pub use model::{
     Citation, CitationKind, DrawdownPct, Family, Methodology, Parameter, ParameterKind, RiskHints,
     Timeframe, TradesPerMonth,
 };
+pub use registry::MethodologyRegistry;
 pub use validator::MethodologyValidator;
