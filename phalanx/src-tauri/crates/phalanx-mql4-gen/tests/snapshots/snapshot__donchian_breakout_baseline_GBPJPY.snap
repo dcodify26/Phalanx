@@ -1,0 +1,199 @@
+---
+source: crates/phalanx-mql4-gen/tests/snapshot.rs
+expression: rendered
+---
+// SYNTHETIC CURVE — This EA was generated from a methodology template. Backtest and forward-test results on real broker data will differ from any synthetic curves shown at generation time. Past performance is not indicative of future results.
+//#phalanx methodology_id: donchian-breakout-baseline
+//#phalanx methodology_version: 1
+//#phalanx trader_spec_fingerprint: a9d8711b140f05bd8945bf0933b7eaa18b49c3b46e3d2144e728c7f345b8ece9
+//#phalanx generator_version: 0.1.0
+//#phalanx scoring_formula_version: 1
+//#phalanx disclaimer_version: 1
+//#phalanx mt4_build_target: 1380
+//#phalanx generated_at: 2026-04-20T12:00:00Z
+//#phalanx magic_number: 8000001
+
+
+#property strict
+#property copyright "Phalanx EA Generator 0.1.0"
+#property link      "https://phalanx.dev"
+#property version   "1.00"
+
+//--- Parameters from methodology: Donchian Breakout (Baseline)
+extern int    channel_period = 20;  // Donchian channel lookback bars
+extern int    atr_period = 14;  // ATR period for position sizing and stop-loss
+extern double atr_mult = 2.0;  // ATR multiplier for stop-loss distance
+extern double risk_pct = 1.0;  // Risk % of free margin per trade
+extern int    entry_shift = 1;  // Bar shift for entry signal (1 = last closed bar; schema rejects < 1 to prevent look-ahead)
+
+
+//--- Risk management inputs (user-operational — not strategy knobs)
+extern int    Magic_Number       = 8000001;  // EA magic number (allocator-assigned)
+extern int    Broker_GMT_Offset  = 2;       // Broker server GMT offset in hours
+extern double MaxDailyDrawdown   = 3.0;    // Max daily drawdown % before halting
+extern double MaxTotalDrawdown   = 10.0;   // Max total drawdown % from initial balance
+extern string NewsBlackoutStart  = "00:00"; // News blackout window start (HH:MM)
+extern string NewsBlackoutEnd    = "00:00"; // News blackout window end (HH:MM)
+extern int    FridayCutoffHour   = 20;      // Stop trading on Fridays after this hour (GMT+offset)
+
+//--- Global state
+double InitialBalance = 0.0;
+datetime last_bar_time = 0;
+
+//--- Helper: parse HH:MM string to minute-of-day integer
+int HhmToMinutes(string hhmm) {
+    int hh = (int)StringToInteger(StringSubstr(hhmm, 0, 2));
+    int mm = (int)StringToInteger(StringSubstr(hhmm, 3, 2));
+    return hh * 60 + mm;
+}
+
+//--- Helper: check if a datetime (adjusted for broker GMT) falls in a news blackout window
+bool IsInNewsBlackout(datetime now_adjusted, string start_hhmm, string end_hhmm) {
+    int start_min = HhmToMinutes(start_hhmm);
+    int end_min   = HhmToMinutes(end_hhmm);
+    if (start_min == end_min) return false;  // No blackout configured
+    int now_min = TimeHour(now_adjusted) * 60 + TimeMinute(now_adjusted);
+    if (start_min < end_min) {
+        return (now_min >= start_min && now_min < end_min);
+    } else {
+        // Overnight window
+        return (now_min >= start_min || now_min < end_min);
+    }
+}
+
+//+------------------------------------------------------------------+
+//| Expert initialisation function                                    |
+//+------------------------------------------------------------------+
+int OnInit() {
+    InitialBalance = AccountBalance();
+    return INIT_SUCCEEDED;
+}
+
+//+------------------------------------------------------------------+
+//| Expert deinitialization function                                  |
+//+------------------------------------------------------------------+
+void OnDeinit(const int reason) {
+}
+
+//+------------------------------------------------------------------+
+//| Expert tick function                                              |
+//+------------------------------------------------------------------+
+void OnTick() {
+    //--- New-bar gate (signal on bar close, execute on next tick)
+    bool is_new_bar = (Time[0] != last_bar_time);
+    if (!is_new_bar) return;
+    last_bar_time = Time[0];
+
+//#phalanx risk-block-begin
+    //--- ATR-based position sizing (GEN-04 + GEN-06)
+    double atr_val   = iATR(NULL, 0, atr_period, 1);
+    double stop_pips = atr_val * atr_mult;
+    double risk_usd  = AccountFreeMargin() * risk_pct / 100.0;
+    double lot_size  = 0.01;
+    if (stop_pips > 0 && _Point > 0) {
+        lot_size = risk_usd / (stop_pips / _Point * MarketInfo(Symbol(), MODE_TICKVALUE));
+    }
+    lot_size = NormalizeDouble(lot_size, 2);
+    //--- Broker min/max lot clamp (GEN-06)
+    lot_size = MathMax(MarketInfo(Symbol(), MODE_MINLOT),
+               MathMin(MarketInfo(Symbol(), MODE_MAXLOT), lot_size));
+    //--- Max position cap (GEN-04)
+    if (OrdersTotal() >= max_positions) return;
+    //--- Daily drawdown halt (GEN-04)
+    if (AccountEquity() < AccountBalance() - AccountBalance() * MaxDailyDrawdown / 100.0) return;
+    //--- Total drawdown halt (GEN-04)
+    if (AccountEquity() < InitialBalance - InitialBalance * MaxTotalDrawdown / 100.0) return;
+    //--- Weekend close + Friday cutoff filter (GEN-07)
+    int dow = TimeDayOfWeek(TimeCurrent() + Broker_GMT_Offset * 3600);
+    if (dow == 0 || dow == 6) return;
+    if (dow == 5 && TimeHour(TimeCurrent() + Broker_GMT_Offset * 3600) >= FridayCutoffHour) return;
+    //--- News blackout window (GEN-07)
+    if (IsInNewsBlackout(TimeCurrent() + Broker_GMT_Offset * 3600, NewsBlackoutStart, NewsBlackoutEnd)) return;
+//#phalanx risk-block-end
+
+    //--- Donchian channel calculation (all shift >= 1 — confirmed closed bars)
+    int upper_bar      = iHighest(NULL, 0, MODE_HIGH, channel_period, 1);
+    int lower_bar      = iLowest(NULL, 0, MODE_LOW,  channel_period, 1);
+    double upper_ch    = High[upper_bar];
+    double lower_ch    = Low[lower_bar];
+    double last_close  = Close[1];
+
+    //--- Entry signals
+    bool long_signal  = (last_close > upper_ch);
+    bool short_signal = (last_close < lower_ch);
+
+    //--- Stop-loss and take-profit levels
+    //    Use MarketInfo(MODE_ASK/BID) not raw spread vars (lint: banned_tokens)
+    double current_ask = MarketInfo(Symbol(), MODE_ASK);
+    double current_bid = MarketInfo(Symbol(), MODE_BID);
+    double sl_buy  = current_ask - stop_pips;
+    double tp_buy  = current_ask + stop_pips * 2.0;
+    double sl_sell = current_bid + stop_pips;
+    double tp_sell = current_bid - stop_pips * 2.0;
+
+    //--- Count open positions for this EA
+    int open_buys  = 0;
+    int open_sells = 0;
+    for (int i = OrdersTotal() - 1; i >= 0; i--) {
+        if (!OrderSelect(i, SELECT_BY_POS, MODE_TRADES)) continue;
+        if (OrderMagicNumber() != Magic_Number) continue;
+        if (OrderSymbol() != Symbol()) continue;
+        if (OrderType() == OP_BUY)  open_buys++;
+        if (OrderType() == OP_SELL) open_sells++;
+    }
+
+    //--- Long entry
+    if (long_signal && open_buys == 0) {
+        int ticket_buy = OrderSend(
+            Symbol(),
+            OP_BUY,
+            lot_size,
+            current_ask,
+            3,
+            sl_buy,
+            tp_buy,
+            "Phalanx-Donchian",
+            Magic_Number,
+            0,
+            clrBlue
+        );
+        if (ticket_buy < 0) {
+            Print("OrderSend BUY failed: ", GetLastError());
+        }
+    }
+
+    //--- Short entry
+    if (short_signal && open_sells == 0) {
+        int ticket_sell = OrderSend(
+            Symbol(),
+            OP_SELL,
+            lot_size,
+            current_bid,
+            3,
+            sl_sell,
+            tp_sell,
+            "Phalanx-Donchian",
+            Magic_Number,
+            0,
+            clrRed
+        );
+        if (ticket_sell < 0) {
+            Print("OrderSend SELL failed: ", GetLastError());
+        }
+    }
+
+    //--- Exit: close buy if price touches lower channel
+    for (int j = OrdersTotal() - 1; j >= 0; j--) {
+        if (!OrderSelect(j, SELECT_BY_POS, MODE_TRADES)) continue;
+        if (OrderMagicNumber() != Magic_Number) continue;
+        if (OrderSymbol() != Symbol()) continue;
+        if (OrderType() == OP_BUY && last_close < lower_ch) {
+            bool closed = OrderClose(OrderTicket(), OrderLots(), current_bid, 3, clrYellow);
+            if (!closed) Print("OrderClose BUY failed: ", GetLastError());
+        }
+        if (OrderType() == OP_SELL && last_close > upper_ch) {
+            bool closed = OrderClose(OrderTicket(), OrderLots(), current_ask, 3, clrYellow);
+            if (!closed) Print("OrderClose SELL failed: ", GetLastError());
+        }
+    }
+}
