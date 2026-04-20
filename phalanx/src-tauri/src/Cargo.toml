@@ -30,6 +30,9 @@ tauri-build = { workspace = true }
 # Workspace member crates (FOUND-02: host depends on every leaf crate)
 phalanx-domain = { path = "../crates/phalanx-domain" }
 phalanx-methodology = { path = "../crates/phalanx-methodology" }
+# Plan 01-03: phalanx-mt4-parser is the load-bearing call inside
+# services::ingest::run. Was workspace-only before; now a direct
+# dependency so the host can `phalanx_mt4_parser::parse_report(&bytes)`.
 phalanx-mt4-parser = { path = "../crates/phalanx-mt4-parser" }
 phalanx-scoring = { path = "../crates/phalanx-scoring" }
 phalanx-tournament = { path = "../crates/phalanx-tournament" }

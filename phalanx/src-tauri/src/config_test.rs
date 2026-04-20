@@ -54,3 +54,34 @@ fn config_loader_env_beats_toml() {
         assert_eq!(cfg.logging.level, "debug", "env must beat TOML");
     });
 }
+
+/// Plan 01-03 (INGEST-10) — `tournament.modelling_quality_floor_pct`
+/// defaults to 90.0 and can be overridden via the canonical
+/// PHALANX__SECTION__FIELD env var path.
+#[test]
+#[serial]
+fn config_loader_tournament_floor_default_is_90() {
+    let dir = TempDir::new().unwrap();
+    temp_env::with_var(
+        "PHALANX__TOURNAMENT__MODELLING_QUALITY_FLOOR_PCT",
+        None::<&str>,
+        || {
+            let cfg = Config::load(dir.path()).expect("config load");
+            assert_eq!(cfg.tournament.modelling_quality_floor_pct, 90.0);
+        },
+    );
+}
+
+#[test]
+#[serial]
+fn config_loader_tournament_floor_env_override() {
+    let dir = TempDir::new().unwrap();
+    temp_env::with_var(
+        "PHALANX__TOURNAMENT__MODELLING_QUALITY_FLOOR_PCT",
+        Some("80"),
+        || {
+            let cfg = Config::load(dir.path()).expect("config load");
+            assert_eq!(cfg.tournament.modelling_quality_floor_pct, 80.0);
+        },
+    );
+}

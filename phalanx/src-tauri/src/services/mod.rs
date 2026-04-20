@@ -5,6 +5,7 @@
 //! FS-scope extension) and `sample_fixture` (one-click bundled .htm
 //! import for the populated-Lab-on-first-run UX).
 
+pub mod ingest;
 pub mod mt4_discovery;
 pub mod sample_fixture;
 pub mod storage_safety;

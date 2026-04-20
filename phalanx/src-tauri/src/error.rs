@@ -80,6 +80,37 @@ pub enum AppError {
     #[error("Methodology subsystem error: {0}")]
     Methodology(Box<phalanx_methodology::MethodologyError>),
 
+    /// MT4 .htm parser error — wraps phalanx-mt4-parser's stage-tagged
+    /// errors. Surfaces from Plan 01-03's `services::ingest::run`. The
+    /// inner `Display` impl includes which stage failed (encoding,
+    /// locale, header, trade row, trade-count mismatch, decimal parse,
+    /// optimization, suspicious, io) so the UI can render an actionable
+    /// message verbatim.
+    #[error("Parser error: {0}")]
+    Parser(#[from] phalanx_mt4_parser::ParserError),
+
+    /// Repository error from the backtest_runs / optimization_runs
+    /// writers. Categorically separate from `Db` (which carries a raw
+    /// `sqlx::Error`) and from `Migrate`. Stored as a `String` so the
+    /// existing `Serialize`/`specta::Type` impl (which renders every
+    /// `AppError` variant as the `Display` text) keeps working without
+    /// the inner `RepositoryError` having to implement `Serialize` /
+    /// `specta::Type`. The `From` impl below routes the structured
+    /// variants back to their canonical `AppError` siblings (Sqlx →
+    /// `Db`, Migrate → `Migrate`, Io → `Io`) so error-mapping callers
+    /// stay exhaustive.
+    #[error("Repository error: {0}")]
+    Repository(String),
+
+    /// Source already imported (dedup-by-source-hash short circuit).
+    /// Plan 01-03's `services::ingest::run` returns this as the success
+    /// path's `IngestOutcome::AlreadyImported` variant; if the dedup
+    /// race lost (UNIQUE constraint hit on insert) the Repository error
+    /// would translate here through the `From<RepositoryError>` impl.
+    /// `existing_id` is the row id the user can navigate to.
+    #[error("Source already imported (existing id: {existing_id})")]
+    AlreadyImported { existing_id: String },
+
     #[error("{0}")]
     Other(String),
 }
@@ -87,6 +118,29 @@ pub enum AppError {
 impl From<phalanx_methodology::MethodologyError> for AppError {
     fn from(e: phalanx_methodology::MethodologyError) -> Self {
         Self::Methodology(Box::new(e))
+    }
+}
+
+/// Routes the structured `RepositoryError` variants back to the
+/// canonical `AppError` siblings so callers don't have to write
+/// match-arms over the repository's error shape. The two variants
+/// without an `AppError` mirror (`InvalidStoragePath`, `Json`) collapse
+/// into the `Repository` string variant — these are programming-bug
+/// signals (e.g. data drift in a TEXT-stored Decimal column), not
+/// user-facing failure modes.
+impl From<phalanx_repository::RepositoryError> for AppError {
+    fn from(e: phalanx_repository::RepositoryError) -> Self {
+        match e {
+            phalanx_repository::RepositoryError::Sqlx(s) => AppError::Db(s),
+            phalanx_repository::RepositoryError::Migrate(m) => AppError::Migrate(m),
+            phalanx_repository::RepositoryError::Io(io) => AppError::Io(io),
+            phalanx_repository::RepositoryError::InvalidStoragePath(s) => {
+                AppError::Repository(s)
+            }
+            phalanx_repository::RepositoryError::Json(e) => {
+                AppError::Repository(format!("repository json error: {e}"))
+            }
+        }
     }
 }
 

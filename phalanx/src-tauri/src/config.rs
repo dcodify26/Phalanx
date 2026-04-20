@@ -31,6 +31,11 @@ pub struct Config {
     pub scoring: ScoringConfig,
     pub forward_test: ForwardTestConfig,
     pub logging: LoggingConfig,
+    /// Plan 01-03 (INGEST-10) — tournament-mode policy knobs surfaced
+    /// to the UI via `get_modelling_quality_floor`. Phase 2 will extend
+    /// this with more fields (penalty curves, OOS-degradation thresholds,
+    /// season cadence). Phase 1 ships only the modelling-quality floor.
+    pub tournament: TournamentConfig,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -96,6 +101,30 @@ impl Default for ForwardTestConfig {
             demo_only: true,
             poll_interval_secs: 60,
             statement_dir: None,
+        }
+    }
+}
+
+/// Tournament-mode configuration (INGEST-10 + Phase 2 scope).
+///
+/// `modelling_quality_floor_pct` is the value the Lab UI uses to
+/// badge ingested reports as "Lab-only" when their MT4 modelling
+/// quality is below the floor. Phase 2's tournament submission gate
+/// will reject below-floor reports; Phase 1 surfaces it as a UI hint
+/// only.
+///
+/// Default of `90.0` matches the Phase 0 lock from RESEARCH §4 + the
+/// `placeholder_runs.sql` migration's documented intent. Override via
+/// the env var `PHALANX__TOURNAMENT__MODELLING_QUALITY_FLOOR_PCT`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TournamentConfig {
+    pub modelling_quality_floor_pct: f64,
+}
+
+impl Default for TournamentConfig {
+    fn default() -> Self {
+        Self {
+            modelling_quality_floor_pct: 90.0,
         }
     }
 }
