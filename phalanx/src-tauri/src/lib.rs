@@ -49,6 +49,15 @@ pub fn build_specta_builder() -> Builder<tauri::Wry> {
         commands::get_disclaimer_text,
         commands::get_disclaimer_version,
         commands::inspect_mt4_path,
+        // ── Plan 01-03 (INGEST-09 / INGEST-10) ───────────────────────
+        commands::ingest_report,
+        commands::list_recent_runs,
+        commands::get_run,
+        commands::get_modelling_quality_floor,
+        // Type-marker so specta emits IngestProgress in bindings.ts —
+        // the event payload type the frontend listens for. Not invoked
+        // at runtime; documented in commands::_ingest_progress_type_marker.
+        commands::_ingest_progress_type_marker,
     ])
 }
 

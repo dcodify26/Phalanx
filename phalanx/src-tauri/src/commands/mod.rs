@@ -8,11 +8,13 @@
 //! drops the helpers and breaks compilation.
 
 pub mod disclaimer;
+pub mod ingest;
 pub mod mt4;
 pub mod onboarding;
 pub mod ping;
 
 pub use disclaimer::*;
+pub use ingest::*;
 pub use mt4::*;
 pub use onboarding::*;
 pub use ping::*;

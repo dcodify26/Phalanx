@@ -72,9 +72,122 @@ export const commands = {
 	 *  something other than an MT4 install.
 	 */
 	inspectMt4Path: (path: string) => typedError<Mt4InstallCandidate, string>(__TAURI_INVOKE("inspect_mt4_path", { path })),
+	/**
+	 *  IPC: parse + persist a Strategy Tester `.htm`. Emits
+	 *  `phalanx://ingest-progress` events at each stage transition. Returns
+	 *  the new row's ID (or the existing row's ID if dedup'd by source
+	 *  hash).
+	 */
+	ingestReport: (filePath: string) => typedError<IngestOutcome, string>(__TAURI_INVOKE("ingest_report", { filePath })),
+	/**
+	 *  IPC: list the N most recent backtest runs (excluding optimization
+	 *  runs and soft-deleted rows). `limit` defaults to 50, clamped to
+	 *  `[1, 500]`. Returns the slim summary shape; the UI fetches full
+	 *  detail via `get_run` on row click.
+	 */
+	listRecentRuns: (limit: number | null) => typedError<BacktestRunSummary[], string>(__TAURI_INVOKE("list_recent_runs", { limit })),
+	/**
+	 *  IPC: full detail for one backtest run by id. Returns `None` if the
+	 *  id is unknown OR the row was soft-deleted.
+	 */
+	getRun: (id: string) => typedError<{
+	summary: BacktestRunSummary,
+	locale: Locale,
+	mt4_build: number | null,
+	encoding: string,
+	period_start: string,
+	period_end: string,
+	// Decimal-as-string for JSON precision.
+	initial_deposit: string,
+	gross_profit: string,
+	gross_loss: string,
+	profit_factor: string | null,
+	expected_payoff: string | null,
+	absolute_drawdown: string,
+	maximal_drawdown_abs: string,
+	relative_drawdown_pct: number,
+	relative_drawdown_abs: string,
+	sharpe_ratio: string | null,
+	spread_label: string,
+	trades: Trade[],
+	equity_points: EquityPoint[],
+} | null, string>(__TAURI_INVOKE("get_run", { id })),
+	/**
+	 *  IPC: read the configured modelling-quality floor (per INGEST-10).
+	 *  The Lab UI uses this to render a "Lab-only" badge on rows with
+	 *  `modelling_quality_pct < floor`. Phase 2's Tournament-mode
+	 *  submission gate will reject below-floor reports outright.
+	 */
+	getModellingQualityFloor: () => typedError<number, string>(__TAURI_INVOKE("get_modelling_quality_floor")),
+	/**
+	 *  Type-marker carrier for the `phalanx://ingest-progress` event
+	 *  payload. specta only emits types that appear in a command's
+	 *  argument or return type; this command's return type forces
+	 *  `IngestProgress` into the generated `bindings.ts` so the frontend
+	 *  can `listen<IngestProgress>('phalanx://ingest-progress', ...)`
+	 *  without redefining the discriminated union.
+	 * 
+	 *  Implementation returns `None` — the actual progress payloads are
+	 *  emitted by `services::ingest::run` via `app.emit(...)`. The
+	 *  frontend should never call this command in production code; it
+	 *  exists purely for type binding generation.
+	 */
+	ingestProgressTypeMarker: () => typedError<{ stage: "reading"; file: string } | { stage: "hashing"; file: string; bytes: number } | { stage: "parsing"; file: string } | { stage: "persisting"; file: string } | { stage: "done"; file: string; id: string; kind: StoredKind } | { stage: "already_imported"; file: string; id: string; kind: StoredKind } | null, string>(__TAURI_INVOKE("_ingest_progress_type_marker")),
 };
 
 /* Types */
+/**
+ *  Full payload for the report-detail view (Plan 01-04). Carries the
+ *  summary fields used on the leaderboard PLUS the trade list +
+ *  reconstructed equity curve, both fully reconstructed from the
+ *  JSON-blob columns in `backtest_runs`.
+ */
+export type BacktestRunDetail = {
+	summary: BacktestRunSummary,
+	locale: Locale,
+	mt4_build: number | null,
+	encoding: string,
+	period_start: string,
+	period_end: string,
+	// Decimal-as-string for JSON precision.
+	initial_deposit: string,
+	gross_profit: string,
+	gross_loss: string,
+	profit_factor: string | null,
+	expected_payoff: string | null,
+	absolute_drawdown: string,
+	maximal_drawdown_abs: string,
+	relative_drawdown_pct: number,
+	relative_drawdown_abs: string,
+	sharpe_ratio: string | null,
+	spread_label: string,
+	trades: Trade[],
+	equity_points: EquityPoint[],
+};
+
+/**
+ *  Slim per-row payload for the Lab leaderboard (Plan 01-04). Decimal
+ *  fields are wire-serialised as strings (per the workspace
+ *  `rust_decimal/serde-str` feature) so JSON precision survives.
+ */
+export type BacktestRunSummary = {
+	id: string,
+	source_path: string,
+	broker_label: string,
+	symbol: string,
+	period_label: string,
+	modelling_quality_pct: number,
+	/**
+	 *  `Decimal` rendered via `Decimal::to_string()`. The frontend
+	 *  parses to a number for display formatting; precision math stays
+	 *  server-side.
+	 */
+	total_net_profit: string,
+	total_trades: number,
+	maximal_drawdown_pct: number,
+	created_at: string,
+};
+
 /**
  *  Typed payload for Plan 00-05's `confirm_demo_broker` Tauri command.
  * 
@@ -96,6 +209,55 @@ export type DemoBroker = {
 	 */
 	server: string,
 };
+
+/**
+ *  One sample on the reconstructed equity curve (INGEST-05).
+ * 
+ *  We reconstruct from the trade list rather than trusting the GIF
+ *  chart's resolution — Lightweight Charts will render whatever density
+ *  we feed it, and the full per-trade resolution is what downstream
+ *  scoring (Phase 2) wants for drawdown / Ulcer / monthly-consistency.
+ */
+export type EquityPoint = {
+	time: string,
+	balance: string,
+	kind: EquityPointKind,
+};
+
+// What kind of balance reading this point represents.
+export type EquityPointKind = 
+// The account state at the start of the test (one per report).
+"initial" | 
+// Balance immediately before applying a closed trade's profit.
+"pre_trade" | 
+// Balance immediately after applying a closed trade's profit.
+"post_trade";
+
+/**
+ *  Service-layer outcome — what the Tauri command returns to the UI.
+ * 
+ *  `Stored` is the happy path; `AlreadyImported` is the dedup short-
+ *  circuit. Plan 01-04's Lab UI navigates to the run-detail view in
+ *  both cases (the existing row already has the data the user wanted).
+ */
+export type IngestOutcome = { outcome: "stored"; id: string; kind: StoredKind } | { outcome: "already_imported"; id: string; kind: StoredKind };
+
+/**
+ *  One progress event payload. Emitted on `phalanx://ingest-progress`
+ *  at every stage transition. The `tag = "stage"` shape makes the TS
+ *  discriminated union ergonomic for the Lab UI's progress component
+ *  (Plan 01-04). Phase 4+ may upgrade this to a typed tauri-specta
+ *  event channel; for Phase 1 the payload type ships through the
+ *  command-side bindings (see `commands/ingest.rs`).
+ */
+export type IngestProgress = { stage: "reading"; file: string } | { stage: "hashing"; file: string; bytes: number } | { stage: "parsing"; file: string } | { stage: "persisting"; file: string } | { stage: "done"; file: string; id: string; kind: StoredKind } | { stage: "already_imported"; file: string; id: string; kind: StoredKind };
+
+// Decimal punctuation locale of an MT4 broker report.
+export type Locale = 
+// `1,234.56` — dot as decimal separator (US, UK, Australia, most of Asia).
+"dot" | 
+// `1.234,56` — comma as decimal separator (EU continent, parts of LATAM).
+"comma";
 
 /**
  *  One candidate MT4 install discovered by `scan_mt4_installs`.
@@ -182,6 +344,53 @@ export type OnboardingStep =
 "sample_fixture" | 
 // Onboarding finished — main app is reachable.
 "complete";
+
+// One row from the MT4 trade table.
+export type Operation = {
+	time: string,
+	kind: TradeKind,
+	order: number,
+	size: string,
+	price: string,
+	sl: string | null,
+	tp: string | null,
+	profit: string | null,
+	balance_after: string | null,
+};
+
+/**
+ *  Which table the row landed in. The UI may render different detail
+ *  affordances per kind (`Optimization` shows the parameter table,
+ *  `Single` shows trades + equity).
+ */
+export type StoredKind = "single" | "optimization";
+
+/**
+ *  A trade as the parser exposes it to downstream consumers.
+ * 
+ *  `RoundTrip` is the common case (one open + one close paired by
+ *  `Order`); `OpenAtEnd` covers positions still open when the test
+ *  ended; `BalanceEvent` covers account credits/debits.
+ */
+export type Trade = { type: "round_trip"; open: Operation; close: Operation } | { type: "open_at_end"; open: Operation } | { type: "balance_event"; time: string; kind: TradeKind; amount: string };
+
+/**
+ *  Operation kind from the MT4 trade table.
+ * 
+ *  MT4 emits one row per *operation*, not per *round-trip trade*. A
+ *  closed long position is two rows: a `Buy` (the open) and a
+ *  `TakeProfit` / `StopLoss` / `Close` (the close). The `Order` column
+ *  is what pairs them.
+ * 
+ *  `BalanceEvent`-shaped operations (`Deposit`, `Withdrawal`) are
+ *  account-level — they have no matching open row.
+ */
+export type TradeKind = { kind: "buy" } | { kind: "sell" } | { kind: "buy_limit" } | { kind: "sell_limit" } | { kind: "buy_stop" } | { kind: "sell_stop" } | { kind: "modify_tp" } | { kind: "modify_sl" } | { kind: "take_profit" } | { kind: "stop_loss" } | { kind: "close" } | { kind: "deposit" } | { kind: "withdrawal" } | 
+/**
+ *  Anything else (e.g. partial closes, broker-specific labels).
+ *  The original cell text is preserved verbatim.
+ */
+{ kind: "other"; label: string };
 
 /* Tauri Specta runtime */
 async function typedError<T, E>(result: Promise<T>): Promise<{ status: "ok"; data: T } | { status: "error"; error: E }> {

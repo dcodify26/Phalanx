@@ -123,10 +123,19 @@ pub async fn run(
 /// without a Tauri `AppHandle`. `pub` (rather than `pub(crate)`)
 /// because cargo treats `tests/*.rs` as separate test crates that
 /// only see the host crate's public API.
+///
+/// The closure's `Send` bound is load-bearing: the public `run`
+/// wrapper is called from a `#[tauri::command]` async fn, and
+/// `tauri::ipc::private::ResultFutureTag::future` requires the
+/// returned future to be `Send`. A bare `&mut dyn FnMut(...)` drops
+/// `Send`, and since the closure is held across an `.await`, the
+/// future inherits the non-Send-ness. The bound below makes the
+/// closure object explicitly `Send` so the captured-by-reference
+/// future is also `Send`.
 pub async fn run_inner(
     pool: &SqlitePool,
     path: &Path,
-    emit: &mut dyn FnMut(IngestProgress),
+    emit: &mut (dyn FnMut(IngestProgress) + Send),
 ) -> Result<IngestOutcome, AppError> {
     let file_str = path.display().to_string();
 
