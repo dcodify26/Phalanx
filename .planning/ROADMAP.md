@@ -50,7 +50,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. The Modelling Quality field is surfaced prominently on every imported report; reports below the configurable Tournament floor (default 90%) are clearly badged as Lab-only.
   5. Optimisation reports (multiple parameter sets) are detected and routed separately from single-run reports; embedded GIF charts are stripped without polluting parsed numeric fields.
 **Plans**: 4 plans in 4 waves
-- [ ] 01-01-PLAN.md — Bespoke Rust parser (`phalanx-mt4-parser` crate) + 5 broker fixtures + insta snapshot tests + property tests (INGEST-01..08)
+- [x] 01-01-PLAN.md — Bespoke Rust parser (`phalanx-mt4-parser` crate) + 5 broker fixtures + insta snapshot tests + property tests (INGEST-01..08) — landed 2026-04-19
 - [ ] 01-02-PLAN.md — Forward migration `20260420020000_backtest_runs.sql` (drops Phase-0 placeholder; creates `backtest_runs` + `optimization_runs`) + repository modules (no INGEST IDs land here — infrastructure for Plan 03)
 - [ ] 01-03-PLAN.md — Tauri ingest service + 4 commands (`ingest_report`, `list_recent_runs`, `get_run`, `get_modelling_quality_floor`) + `phalanx://ingest-progress` events + tauri-specta bindings (INGEST-09, INGEST-10)
 - [ ] 01-04-PLAN.md — Frontend Lab view (drop zone + leaderboard + report detail + virtualised trade list + Lightweight Charts equity curve + LTTB downsampler) replacing the Plan 00-05 MainAppShell placeholder (INGEST-09, INGEST-10)
@@ -124,8 +124,8 @@ Phases execute in numeric order: 0 → 1 → 2 → 3 → 4 → 5 → 6 (decimals
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 0. Foundation + Compliance Gates | 4/5 | Complete    | 2026-04-20 |
-| 1. MT4 `.htm` Ingestion Vertical Slice | 0/4 | Not started | - |
+| 0. Foundation + Compliance Gates | 5/5 | Complete    | 2026-04-19 |
+| 1. MT4 `.htm` Ingestion Vertical Slice | 1/4 | In progress | - |
 | 2. Methodology Registry + Tournament Scoring + WFO | 0/TBD | Not started | - |
 | 3. MQL4 EA Generator (with look-ahead lint) | 0/TBD | Not started | - |
 | 4. Batch Orchestration + Phalanx 100 Roster + UI Port | 0/TBD | Not started | - |
