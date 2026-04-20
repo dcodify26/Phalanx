@@ -6,12 +6,34 @@ rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
 
+# Bespoke MT4 Strategy Tester `.htm` parser.
+# Pure-domain crate — no I/O, no Tauri. Consumes bytes, produces typed
+# `ParsedReport`. The host's services::ingest layer handles file I/O +
+# event emission + repository writes (Plans 01-02 / 01-03).
+
 [dependencies]
 phalanx-domain = { path = "../phalanx-domain" }
 
 serde.workspace = true
+serde_json.workspace = true
 thiserror.workspace = true
 chrono.workspace = true
+tracing.workspace = true
+
+scraper = { workspace = true }
+encoding_rs = { workspace = true }
+rust_decimal = { workspace = true }
+
+[dev-dependencies]
+# Snapshot tests on parsed `ParsedReport` per broker fixture — the
+# Phase 1 exit gate. `json` feature serialises via serde_json::to_value
+# so structurally-equivalent reports diff cleanly.
+insta = { version = "1.40", features = ["json"] }
+# Property tests on locale round-trip + gif_strip idempotence + encoding
+# idempotence (default 256 cases per #[test]).
+proptest = "1"
+# Diff-friendly assertion failures inside the unit-test modules.
+pretty_assertions = "1"
 
 [lints]
 workspace = true

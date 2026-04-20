@@ -21,6 +21,10 @@ sqlx = { workspace = true }
 # referenced by tauri-specta-decorated commands and surface in the
 # generated TS bindings (Plan 00-04, COMPL-01 + COMPL-03).
 specta = { workspace = true }
+# Phase 1 backtest module — exact decimal money math (Plan 01-01).
+# `serde-with-str` enables `#[serde(with = "rust_decimal::serde::str")]`
+# so Decimal serialises as a string literal — JSON-safe + insta-stable.
+rust_decimal = { workspace = true }
 
 [dev-dependencies]
 # COMPL-03 audit-script integration test (tests/audit_script.rs) plants a

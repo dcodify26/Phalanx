@@ -75,9 +75,23 @@ tauri-plugin-window-state = "2"
 # RESEARCH §11.6 ("verify API at scaffold-time"). Versions verified live
 # via `cargo info`: specta 2.0.0-rc.24, specta-typescript 0.0.11,
 # tauri-specta 2.0.0-rc.24 are the latest aligned trio.
-specta = { version = "=2.0.0-rc.24", features = ["derive"] }
+specta = { version = "=2.0.0-rc.24", features = ["derive", "chrono", "rust_decimal"] }
 specta-typescript = "=0.0.11"
 tauri-specta = { version = "=2.0.0-rc.24", features = ["derive", "typescript"] }
+
+# Phase 1 INGEST — bespoke MT4 .htm parser stack.
+# scraper wraps html5ever for permissive parsing of MT4's loose markup.
+# encoding_rs handles UTF-8 / Windows-1252 / Windows-1251 / others
+# (Mozilla's gecko-derived detector + decoder).
+# rust_decimal avoids f64 precision drift on accumulating equity curves.
+# `serde-str` makes Decimal serialise/deserialise as a string literal
+# by default — JSON-safe + insta-snapshot-stable. (`serde-str` implies
+# `serde-with-str`, so the `with =` attribute path also works if we
+# ever need to mix.) Option<Decimal> then round-trips via standard
+# serde Option handling, which JSON-null-aware out of the box.
+scraper = "0.20"
+encoding_rs = "0.8"
+rust_decimal = { version = "1.36", features = ["serde-str"] }
 
 [profile.release]
 opt-level = 3

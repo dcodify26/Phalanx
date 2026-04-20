@@ -9,9 +9,18 @@
 #![forbid(unsafe_code)]
 
 pub mod account;
+pub mod backtest;
 pub mod disclaimer;
 pub mod onboarding;
 
 pub use account::{AccountKind, DemoBroker};
 pub use disclaimer::{requires_re_acknowledgement, DISCLAIMER_TEXT, DISCLAIMER_VERSION};
 pub use onboarding::{Mt4InstallCandidate, OnboardingState, OnboardingStep};
+
+// Phase 1 backtest-domain types — shared between phalanx-mt4-parser
+// (producer), phalanx-repository (persistence), and the Tauri host's
+// IPC layer (Plan 01-03).
+pub use backtest::{
+    BrokerLabel, EquityPoint, EquityPointKind, Locale, Mt4Build, Operation, SummaryMetrics,
+    Trade, TradeKind,
+};
