@@ -79,6 +79,9 @@ pub async fn import_bundled(
         phalanx_repository::RepositoryError::Migrate(m) => AppError::Migrate(m),
         phalanx_repository::RepositoryError::Io(io) => AppError::Io(io),
         phalanx_repository::RepositoryError::InvalidStoragePath(s) => AppError::Other(s),
+        phalanx_repository::RepositoryError::Json(e) => {
+            AppError::Other(format!("repository json error: {e}"))
+        }
     })?;
 
     tracing::info!(

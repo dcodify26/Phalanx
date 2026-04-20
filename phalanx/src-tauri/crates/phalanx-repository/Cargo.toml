@@ -17,10 +17,14 @@ tokio.workspace = true
 chrono.workspace = true
 uuid.workspace = true
 tracing.workspace = true
+# Plan 01-02: backtest_runs + optimization_runs need rust_decimal to
+# round-trip TEXT money columns into Decimal during get_by_id.
+rust_decimal.workspace = true
 
 [dev-dependencies]
 tempfile = "3"
 tokio = { workspace = true }
+pretty_assertions = "1"
 
 [lints]
 workspace = true

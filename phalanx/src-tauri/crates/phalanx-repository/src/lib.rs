@@ -31,8 +31,10 @@ use std::path::Path;
 use sqlx::sqlite::{SqliteConnectOptions, SqlitePoolOptions};
 use sqlx::{ConnectOptions, SqlitePool};
 
+pub mod backtest_runs;
 pub mod compliance_log;
 pub mod migrate;
+pub mod optimization_runs;
 pub mod placeholder_backtest_runs;
 pub mod settings;
 
@@ -48,6 +50,10 @@ pub enum RepositoryError {
     Io(#[from] std::io::Error),
     #[error("invalid storage path: {0}")]
     InvalidStoragePath(String),
+    /// JSON encode/decode failure for the trades_json + equity_points_json
+    /// + parameter_sets_json columns introduced in Plan 01-02.
+    #[error("json error: {0}")]
+    Json(#[from] serde_json::Error),
 }
 
 /// Open the Phalanx SQLite store at `<storage_dir>/phalanx.db`,

@@ -3219,6 +3219,8 @@ version = "0.1.0"
 dependencies = [
  "chrono",
  "phalanx-domain",
+ "pretty_assertions",
+ "rust_decimal",
  "serde",
  "serde_json",
  "sqlx",
