@@ -143,7 +143,7 @@ pub async fn list_seasons(pool: &SqlitePool) -> Result<Vec<SeasonRow>, Repositor
     .fetch_all(pool)
     .await?
     .iter()
-    .map(|r| row_to_season(r))
+    .map(row_to_season)
     .collect();
 
     Ok(rows)

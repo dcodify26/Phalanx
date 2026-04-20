@@ -106,7 +106,7 @@ pub async fn list_for_season(
     .fetch_all(pool)
     .await?
     .iter()
-    .map(|r| row_to_transition(r))
+    .map(row_to_transition)
     .collect();
 
     Ok(rows)

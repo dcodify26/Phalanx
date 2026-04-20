@@ -3237,9 +3237,14 @@ dependencies = [
 name = "phalanx-scoring"
 version = "0.1.0"
 dependencies = [
+ "chrono",
+ "insta",
  "phalanx-domain",
  "proptest",
+ "rust_decimal",
  "serde",
+ "serde_json",
+ "specta",
  "thiserror 1.0.69",
 ]
 
@@ -3249,7 +3254,14 @@ version = "0.1.0"
 dependencies = [
  "chrono",
  "phalanx-domain",
+ "phalanx-methodology",
+ "phalanx-scoring",
+ "pretty_assertions",
+ "proptest",
+ "rust_decimal",
  "serde",
+ "serde_json",
+ "specta",
  "thiserror 1.0.69",
 ]
 
