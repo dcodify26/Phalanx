@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-04-19)
 ## Current Position
 
 Phase: 3 of 6 (MQL4 EA Generator)
-Plan: 3 of 4 complete — Phase 3 Wave 2B landed (Plan 03-03: magic-number allocator + ea_files + pre-scan)
-Status: Phase 3 Wave 2 COMPLETE — 03-02 (generator engine) + 03-03 (magic allocator) both COMPLETE. Wave 3 (03-04 generate command) can now execute.
-Last activity: 2026-04-20 — Plan 03-03 landed (3 atomic commits: 1868f81 Task 1 — migration + MagicAllocator; 37e4752 Task 2 — ea_files module; c7b3183 Task 3 — hardened pre-scan + RepositoryError match coverage).
+Plan: 4 of 4 complete — Phase 3 Wave 3 landed (Plan 03-04: host commands + generate UI + Monaco MQL4 grammar + confirm modal)
+Status: Phase 3 ALL PLANS COMPLETE (4/4). Awaiting orchestrator verify_phase_goal step before Phase 3.1 or Phase 4.
+Last activity: 2026-04-20 — Plan 03-04 landed (commits: 79721de Task 1 — host services + AppState; 5dcd735 Task 2 — /generate route + Monaco grammar + confirm modal; checkpoint closed on user test-level approval).
 
-Progress: [██████░░░░] 75% (3/4 Phase 3 plans)
+Progress: [████████░░] 100% (4/4 Phase 3 plans)
 
 ## Performance Metrics
 
@@ -165,10 +165,17 @@ Recent decisions affecting current work:
 - 03-03: schema_versions version numbering is workspace-global (sequential across all plans); version 4 was claimed by Plan 02-03 (tournament), generator migration uses version 5.
 - 03-03: regex promoted to workspace dep — phalanx-mql4-lint, phalanx-app (magic pre-scan) both use regex.workspace = true; avoids duplicate instantiation.
 - 03-03: Never-reclaim + MAX(magic)+1 strategy: revoked rows stay in table; MAX()+1 always advances past them; gap-finding is unnecessary when never-reclaim is invariant.
+- 03-04: GEN-09 SUPERSEDED — Phalanx never invokes metaeditor.exe; user compiles via their own Python pipeline. Module doc comment at services/generate.rs cross-references .planning/compliance/metaeditor-eula-review.md (status: N/A — SUPERSEDED). EULA exposure sidestepped entirely.
+- 03-04: Monaco MQL4 Monarch grammar ported as ~200-line custom grammar (mql4-monarch.ts) — keyword/type/constant/preprocessor token classes for readable MQL4 syntax highlighting in preview pane. Reusable by any future MQL4 editor surface.
+- 03-04: ESC → Cancel revokes magic number: ConfirmGenerateModal's focus-trap ESC handler calls generate_cancel before unmount — prevents orphaned magic allocations. Magic allocation lifecycle locked: allocate (generate_preview) → present in modal → revoke on cancel/ESC/failure → consume on confirm.
+- 03-04: Path-traversal guard shape: fs::canonicalize(dest_path).starts_with(experts_dir) — explicit canonicalise-then-prefix-assert defeats symlink attacks on the MT4/Experts/ write path.
+- 03-04: React.lazy for Monaco bundle deferral: /generate route lazy-loads GenerateView so ~1MB Monaco chunk only fetches on first navigation to Generate tab — preserves Lab startup performance.
+- 03-04: Tauri command triad for atomic async operations generalised: *_preview (reserve + render + validate), *_confirm (write + consume reservation), *_cancel (release reservation). Reusable for any two-phase commit in Phase 4+.
+- 03-04: Checkpoint closed on test-level evidence (option B): 6/6 Rust generate tests + 9/9 magic allocator tests + 10/10 Vitest generate tests accepted as sufficient by user. Full pnpm tauri dev manual walkthrough deferred; Phase 3 completion status unaffected.
 
 ### Pending Todos
 
-- COMPL-05 EULA review awaiting Compliance + Legal sign-off at `.planning/compliance/metaeditor-eula-review.md` — must close before Phase 3 GEN-09 ships.
+- COMPL-05 EULA review: N/A — SUPERSEDED. GEN-09 rescoped so Phalanx never invokes metaeditor.exe; see .planning/compliance/metaeditor-eula-review.md.
 - Disclaimer copy in `phalanx/resources/disclaimer/v1.md` is a placeholder; final wording awaits Compliance review at Phase 0 sign-off.
 - Phase 1.x quality-of-life: swap synthesised broker fixtures for real demo-broker exports per `phalanx-mt4-parser/tests/fixtures/README.md` acquisition guide.
 - Phase 1.x quality-of-life: add header-table i18n label dictionary so a real Exness export with Cyrillic header labels (e.g. "Начальный депозит") parses without further header.rs work.
@@ -182,5 +189,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-04-20
-Stopped at: Plan 03-03 complete (Wave 2B of Phase 3). Phase 3 now 3/4 complete. Wave 2 fully done (03-02 + 03-03 parallel). Next: Plan 03-04 (generate command + UI — Wave 3) depends on both; ready to execute. Key commits: 03-03 [1868f81 Task 1, 37e4752 Task 2, c7b3183 Task 3].
+Stopped at: Plan 03-04 complete (Wave 3 of Phase 3). Phase 3 now 4/4 complete. All waves done. Awaiting orchestrator verify_phase_goal for Phase 3 before Phase 3.1 or Phase 4. Key commits: 03-04 [79721de Task 1 — host services, 5dcd735 Task 2 — /generate UI].
 Resume file: None
