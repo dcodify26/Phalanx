@@ -1,0 +1,2776 @@
+---
+source: crates/phalanx-mt4-parser/tests/snapshot.rs
+expression: parsed
+---
+{
+  "type": "single",
+  "encoding": "windows-1251",
+  "locale": "dot",
+  "build": {
+    "kind": "known",
+    "build": 1310
+  },
+  "broker": {
+    "raw": "Exness-MT4Real4 (Демо) (Build 1310)"
+  },
+  "header": {
+    "initial_deposit": "10000.00",
+    "total_net_profit": "189.34",
+    "gross_profit": "692.65",
+    "gross_loss": "-503.31",
+    "profit_factor": "1.38",
+    "expected_payoff": "2.70",
+    "absolute_drawdown": "0.00",
+    "maximal_drawdown_abs": "96.07",
+    "maximal_drawdown_pct": 0.94,
+    "relative_drawdown_pct": 0.94,
+    "relative_drawdown_abs": "96.07",
+    "sharpe_ratio": null,
+    "total_trades": 70,
+    "modelling_quality_pct": 99.5,
+    "symbol": "XAUUSD",
+    "period_label": "1 Hour (H1)",
+    "period_start": "2024-01-01T00:00:00",
+    "period_end": "2024-06-30T23:59:00",
+    "spread_label": "Current (12)"
+  },
+  "trades": [
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-02T08:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 1,
+        "size": "0.10",
+        "price": "2026.65",
+        "sl": "2016.52",
+        "tp": "2036.78",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-02T15:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 1,
+        "size": "0.10",
+        "price": "2028.19",
+        "sl": "2016.52",
+        "tp": "2036.78",
+        "profit": "15.39",
+        "balance_after": "10015.39"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-03T02:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 2,
+        "size": "0.10",
+        "price": "2042.19",
+        "sl": "2052.40",
+        "tp": "2031.98",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-03T08:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 2,
+        "size": "0.10",
+        "price": "2044.17",
+        "sl": "2052.40",
+        "tp": "2031.98",
+        "profit": "-19.82",
+        "balance_after": "9995.57"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-03T18:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 3,
+        "size": "0.10",
+        "price": "2022.56",
+        "sl": "2032.68",
+        "tp": "2012.45",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-03T23:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 3,
+        "size": "0.10",
+        "price": "2024.12",
+        "sl": "2032.68",
+        "tp": "2012.45",
+        "profit": "-15.59",
+        "balance_after": "9979.98"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-04T09:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 4,
+        "size": "0.10",
+        "price": "2082.70",
+        "sl": "2072.28",
+        "tp": "2093.11",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-04T15:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 4,
+        "size": "0.10",
+        "price": "2087.08",
+        "sl": "2072.28",
+        "tp": "2093.11",
+        "profit": "43.87",
+        "balance_after": "10023.85"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-04T19:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 5,
+        "size": "0.10",
+        "price": "2044.73",
+        "sl": "2034.51",
+        "tp": "2054.96",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-05T00:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 5,
+        "size": "0.10",
+        "price": "2043.49",
+        "sl": "2034.51",
+        "tp": "2054.96",
+        "profit": "-12.39",
+        "balance_after": "10011.46"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-05T04:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 6,
+        "size": "0.10",
+        "price": "2114.22",
+        "sl": "2124.79",
+        "tp": "2103.65",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-05T09:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 6,
+        "size": "0.10",
+        "price": "2116.31",
+        "sl": "2124.79",
+        "tp": "2103.65",
+        "profit": "-20.92",
+        "balance_after": "9990.54"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-05T11:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 7,
+        "size": "0.10",
+        "price": "2070.84",
+        "sl": "2081.19",
+        "tp": "2060.48",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-05T18:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 7,
+        "size": "0.10",
+        "price": "2073.68",
+        "sl": "2081.19",
+        "tp": "2060.48",
+        "profit": "-28.47",
+        "balance_after": "9962.07"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-06T09:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 8,
+        "size": "0.10",
+        "price": "2036.13",
+        "sl": "2025.95",
+        "tp": "2046.31",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-06T14:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 8,
+        "size": "0.10",
+        "price": "2035.48",
+        "sl": "2025.95",
+        "tp": "2046.31",
+        "profit": "-6.54",
+        "balance_after": "9955.53"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-07T00:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 9,
+        "size": "0.10",
+        "price": "2048.04",
+        "sl": "2037.80",
+        "tp": "2058.28",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-07T08:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 9,
+        "size": "0.10",
+        "price": "2045.27",
+        "sl": "2037.80",
+        "tp": "2058.28",
+        "profit": "-27.75",
+        "balance_after": "9927.78"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-07T20:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 10,
+        "size": "0.10",
+        "price": "2026.64",
+        "sl": "2036.78",
+        "tp": "2016.51",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-08T00:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 10,
+        "size": "0.10",
+        "price": "2024.24",
+        "sl": "2036.78",
+        "tp": "2016.51",
+        "profit": "24.03",
+        "balance_after": "9951.81"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-08T16:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 11,
+        "size": "0.10",
+        "price": "2075.85",
+        "sl": "2065.47",
+        "tp": "2086.23",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-08T22:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 11,
+        "size": "0.10",
+        "price": "2077.84",
+        "sl": "2065.47",
+        "tp": "2086.23",
+        "profit": "19.83",
+        "balance_after": "9971.64"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-09T03:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 12,
+        "size": "0.10",
+        "price": "2047.75",
+        "sl": "2057.99",
+        "tp": "2037.51",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-09T07:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 12,
+        "size": "0.10",
+        "price": "2048.74",
+        "sl": "2057.99",
+        "tp": "2037.51",
+        "profit": "-9.97",
+        "balance_after": "9961.67"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-09T12:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 13,
+        "size": "0.10",
+        "price": "2089.73",
+        "sl": "2079.28",
+        "tp": "2100.18",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-09T17:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 13,
+        "size": "0.10",
+        "price": "2091.44",
+        "sl": "2079.28",
+        "tp": "2100.18",
+        "profit": "17.14",
+        "balance_after": "9978.81"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-10T05:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 14,
+        "size": "0.10",
+        "price": "2116.60",
+        "sl": "2106.02",
+        "tp": "2127.18",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-10T12:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 14,
+        "size": "0.10",
+        "price": "2118.68",
+        "sl": "2106.02",
+        "tp": "2127.18",
+        "profit": "20.75",
+        "balance_after": "9999.56"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-10T16:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 15,
+        "size": "0.10",
+        "price": "2058.16",
+        "sl": "2047.87",
+        "tp": "2068.45",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-10T19:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 15,
+        "size": "0.10",
+        "price": "2059.65",
+        "sl": "2047.87",
+        "tp": "2068.45",
+        "profit": "14.91",
+        "balance_after": "10014.48"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-11T07:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 16,
+        "size": "0.10",
+        "price": "2065.48",
+        "sl": "2055.15",
+        "tp": "2075.81",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-11T13:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 16,
+        "size": "0.10",
+        "price": "2063.63",
+        "sl": "2055.15",
+        "tp": "2075.81",
+        "profit": "-18.49",
+        "balance_after": "9995.99"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-12T02:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 17,
+        "size": "0.10",
+        "price": "2111.65",
+        "sl": "2122.21",
+        "tp": "2101.09",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-12T04:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 17,
+        "size": "0.10",
+        "price": "2112.85",
+        "sl": "2122.21",
+        "tp": "2101.09",
+        "profit": "-11.94",
+        "balance_after": "9984.05"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-12T07:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 18,
+        "size": "0.10",
+        "price": "2079.55",
+        "sl": "2089.95",
+        "tp": "2069.16",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-12T10:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 18,
+        "size": "0.10",
+        "price": "2077.30",
+        "sl": "2089.95",
+        "tp": "2069.16",
+        "profit": "22.54",
+        "balance_after": "10006.58"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-12T13:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 19,
+        "size": "0.10",
+        "price": "2103.49",
+        "sl": "2114.00",
+        "tp": "2092.97",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-12T18:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 19,
+        "size": "0.10",
+        "price": "2105.09",
+        "sl": "2114.00",
+        "tp": "2092.97",
+        "profit": "-16.07",
+        "balance_after": "9990.52"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-13T09:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 20,
+        "size": "0.10",
+        "price": "2040.18",
+        "sl": "2029.98",
+        "tp": "2050.38",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-13T17:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 20,
+        "size": "0.10",
+        "price": "2038.28",
+        "sl": "2029.98",
+        "tp": "2050.38",
+        "profit": "-18.94",
+        "balance_after": "9971.58"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-14T08:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 21,
+        "size": "0.10",
+        "price": "2062.78",
+        "sl": "2052.47",
+        "tp": "2073.10",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-14T12:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 21,
+        "size": "0.10",
+        "price": "2063.43",
+        "sl": "2052.47",
+        "tp": "2073.10",
+        "profit": "6.46",
+        "balance_after": "9978.04"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-15T05:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 22,
+        "size": "0.10",
+        "price": "2045.34",
+        "sl": "2035.11",
+        "tp": "2055.57",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-15T09:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 22,
+        "size": "0.10",
+        "price": "2047.84",
+        "sl": "2035.11",
+        "tp": "2055.57",
+        "profit": "25.02",
+        "balance_after": "10003.06"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-15T18:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 23,
+        "size": "0.10",
+        "price": "2051.45",
+        "sl": "2041.19",
+        "tp": "2061.71",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-15T20:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 23,
+        "size": "0.10",
+        "price": "2052.50",
+        "sl": "2041.19",
+        "tp": "2061.71",
+        "profit": "10.44",
+        "balance_after": "10013.50"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-16T10:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 24,
+        "size": "0.10",
+        "price": "2107.09",
+        "sl": "2117.63",
+        "tp": "2096.55",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-16T11:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 24,
+        "size": "0.10",
+        "price": "2110.29",
+        "sl": "2117.63",
+        "tp": "2096.55",
+        "profit": "-32.01",
+        "balance_after": "9981.49"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-17T04:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 25,
+        "size": "0.10",
+        "price": "2114.41",
+        "sl": "2103.84",
+        "tp": "2124.99",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-17T07:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 25,
+        "size": "0.10",
+        "price": "2117.59",
+        "sl": "2103.84",
+        "tp": "2124.99",
+        "profit": "31.79",
+        "balance_after": "10013.28"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-17T19:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 26,
+        "size": "0.10",
+        "price": "2110.07",
+        "sl": "2099.52",
+        "tp": "2120.62",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-18T01:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 26,
+        "size": "0.10",
+        "price": "2111.51",
+        "sl": "2099.52",
+        "tp": "2120.62",
+        "profit": "14.45",
+        "balance_after": "10027.72"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-18T16:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 27,
+        "size": "0.10",
+        "price": "2112.28",
+        "sl": "2122.84",
+        "tp": "2101.72",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-19T00:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 27,
+        "size": "0.10",
+        "price": "2110.59",
+        "sl": "2122.84",
+        "tp": "2101.72",
+        "profit": "16.90",
+        "balance_after": "10044.63"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-19T04:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 28,
+        "size": "0.10",
+        "price": "2082.79",
+        "sl": "2072.37",
+        "tp": "2093.20",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-19T08:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 28,
+        "size": "0.10",
+        "price": "2081.67",
+        "sl": "2072.37",
+        "tp": "2093.20",
+        "profit": "-11.18",
+        "balance_after": "10033.45"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-19T11:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 29,
+        "size": "0.10",
+        "price": "2105.63",
+        "sl": "2116.16",
+        "tp": "2095.10",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-19T14:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 29,
+        "size": "0.10",
+        "price": "2103.55",
+        "sl": "2116.16",
+        "tp": "2095.10",
+        "profit": "20.84",
+        "balance_after": "10054.28"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-20T06:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 30,
+        "size": "0.10",
+        "price": "2112.75",
+        "sl": "2123.31",
+        "tp": "2102.18",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-20T10:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 30,
+        "size": "0.10",
+        "price": "2113.82",
+        "sl": "2123.31",
+        "tp": "2102.18",
+        "profit": "-10.70",
+        "balance_after": "10043.59"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-20T12:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 31,
+        "size": "0.10",
+        "price": "2059.58",
+        "sl": "2049.28",
+        "tp": "2069.88",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-20T19:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 31,
+        "size": "0.10",
+        "price": "2060.98",
+        "sl": "2049.28",
+        "tp": "2069.88",
+        "profit": "14.06",
+        "balance_after": "10057.64"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-21T04:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 32,
+        "size": "0.10",
+        "price": "2040.17",
+        "sl": "2050.37",
+        "tp": "2029.97",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-21T10:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 32,
+        "size": "0.10",
+        "price": "2041.47",
+        "sl": "2050.37",
+        "tp": "2029.97",
+        "profit": "-13.07",
+        "balance_after": "10044.58"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-22T03:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 33,
+        "size": "0.10",
+        "price": "2031.29",
+        "sl": "2021.14",
+        "tp": "2041.45",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-22T08:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 33,
+        "size": "0.10",
+        "price": "2028.51",
+        "sl": "2021.14",
+        "tp": "2041.45",
+        "profit": "-27.85",
+        "balance_after": "10016.73"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-22T14:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 34,
+        "size": "0.10",
+        "price": "2107.91",
+        "sl": "2097.37",
+        "tp": "2118.45",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-22T15:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 34,
+        "size": "0.10",
+        "price": "2110.64",
+        "sl": "2097.37",
+        "tp": "2118.45",
+        "profit": "27.34",
+        "balance_after": "10044.07"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-23T02:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 35,
+        "size": "0.10",
+        "price": "2058.12",
+        "sl": "2068.41",
+        "tp": "2047.83",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-23T07:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 35,
+        "size": "0.10",
+        "price": "2060.68",
+        "sl": "2068.41",
+        "tp": "2047.83",
+        "profit": "-25.62",
+        "balance_after": "10018.46"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-23T21:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 36,
+        "size": "0.10",
+        "price": "2116.63",
+        "sl": "2106.04",
+        "tp": "2127.21",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-23T23:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 36,
+        "size": "0.10",
+        "price": "2119.27",
+        "sl": "2106.04",
+        "tp": "2127.21",
+        "profit": "26.38",
+        "balance_after": "10044.84"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-24T03:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 37,
+        "size": "0.10",
+        "price": "2063.40",
+        "sl": "2073.71",
+        "tp": "2053.08",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-24T11:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 37,
+        "size": "0.10",
+        "price": "2060.49",
+        "sl": "2073.71",
+        "tp": "2053.08",
+        "profit": "29.01",
+        "balance_after": "10073.85"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-24T15:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 38,
+        "size": "0.10",
+        "price": "2083.69",
+        "sl": "2094.11",
+        "tp": "2073.28",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-24T23:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 38,
+        "size": "0.10",
+        "price": "2084.76",
+        "sl": "2094.11",
+        "tp": "2073.28",
+        "profit": "-10.67",
+        "balance_after": "10063.17"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-25T14:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 39,
+        "size": "0.10",
+        "price": "2090.67",
+        "sl": "2101.13",
+        "tp": "2080.22",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-25T20:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 39,
+        "size": "0.10",
+        "price": "2089.08",
+        "sl": "2101.13",
+        "tp": "2080.22",
+        "profit": "15.88",
+        "balance_after": "10079.05"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-26T13:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 40,
+        "size": "0.10",
+        "price": "2117.38",
+        "sl": "2106.79",
+        "tp": "2127.96",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-26T14:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 40,
+        "size": "0.10",
+        "price": "2115.33",
+        "sl": "2106.79",
+        "tp": "2127.96",
+        "profit": "-20.44",
+        "balance_after": "10058.60"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-26T21:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 41,
+        "size": "0.10",
+        "price": "2091.56",
+        "sl": "2081.10",
+        "tp": "2102.02",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-27T05:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 41,
+        "size": "0.10",
+        "price": "2092.45",
+        "sl": "2081.10",
+        "tp": "2102.02",
+        "profit": "8.91",
+        "balance_after": "10067.52"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-27T23:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 42,
+        "size": "0.10",
+        "price": "2104.76",
+        "sl": "2094.23",
+        "tp": "2115.28",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-28T05:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 42,
+        "size": "0.10",
+        "price": "2106.44",
+        "sl": "2094.23",
+        "tp": "2115.28",
+        "profit": "16.78",
+        "balance_after": "10084.30"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-28T14:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 43,
+        "size": "0.10",
+        "price": "2080.95",
+        "sl": "2091.36",
+        "tp": "2070.55",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-28T20:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 43,
+        "size": "0.10",
+        "price": "2081.81",
+        "sl": "2091.36",
+        "tp": "2070.55",
+        "profit": "-8.59",
+        "balance_after": "10075.71"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-29T12:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 44,
+        "size": "0.10",
+        "price": "2113.67",
+        "sl": "2124.24",
+        "tp": "2103.11",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-29T20:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 44,
+        "size": "0.10",
+        "price": "2114.51",
+        "sl": "2124.24",
+        "tp": "2103.11",
+        "profit": "-8.41",
+        "balance_after": "10067.30"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-30T12:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 45,
+        "size": "0.10",
+        "price": "2054.00",
+        "sl": "2043.73",
+        "tp": "2064.27",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-30T19:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 45,
+        "size": "0.10",
+        "price": "2054.40",
+        "sl": "2043.73",
+        "tp": "2064.27",
+        "profit": "3.93",
+        "balance_after": "10071.23"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-30T23:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 46,
+        "size": "0.10",
+        "price": "2082.21",
+        "sl": "2092.62",
+        "tp": "2071.80",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-31T04:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 46,
+        "size": "0.10",
+        "price": "2082.57",
+        "sl": "2092.62",
+        "tp": "2071.80",
+        "profit": "-3.62",
+        "balance_after": "10067.61"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-01-31T17:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 47,
+        "size": "0.10",
+        "price": "2027.71",
+        "sl": "2037.84",
+        "tp": "2017.57",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-01-31T20:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 47,
+        "size": "0.10",
+        "price": "2026.65",
+        "sl": "2037.84",
+        "tp": "2017.57",
+        "profit": "10.59",
+        "balance_after": "10078.20"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-01T08:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 48,
+        "size": "0.10",
+        "price": "2050.06",
+        "sl": "2039.81",
+        "tp": "2060.31",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-01T09:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 48,
+        "size": "0.10",
+        "price": "2049.84",
+        "sl": "2039.81",
+        "tp": "2060.31",
+        "profit": "-2.23",
+        "balance_after": "10075.97"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-01T11:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 49,
+        "size": "0.10",
+        "price": "2101.29",
+        "sl": "2111.80",
+        "tp": "2090.78",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-01T13:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 49,
+        "size": "0.10",
+        "price": "2098.49",
+        "sl": "2111.80",
+        "tp": "2090.78",
+        "profit": "28.00",
+        "balance_after": "10103.97"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-01T20:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 50,
+        "size": "0.10",
+        "price": "2086.10",
+        "sl": "2096.53",
+        "tp": "2075.67",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-01T22:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 50,
+        "size": "0.10",
+        "price": "2083.60",
+        "sl": "2096.53",
+        "tp": "2075.67",
+        "profit": "24.99",
+        "balance_after": "10128.96"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-02T03:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 51,
+        "size": "0.10",
+        "price": "2098.67",
+        "sl": "2088.17",
+        "tp": "2109.16",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-02T08:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 51,
+        "size": "0.10",
+        "price": "2101.20",
+        "sl": "2088.17",
+        "tp": "2109.16",
+        "profit": "25.36",
+        "balance_after": "10154.32"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-02T22:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 52,
+        "size": "0.10",
+        "price": "2068.98",
+        "sl": "2058.64",
+        "tp": "2079.33",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-03T02:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 52,
+        "size": "0.10",
+        "price": "2067.66",
+        "sl": "2058.64",
+        "tp": "2079.33",
+        "profit": "-13.29",
+        "balance_after": "10141.03"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-03T13:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 53,
+        "size": "0.10",
+        "price": "2065.19",
+        "sl": "2075.51",
+        "tp": "2054.86",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-03T20:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 53,
+        "size": "0.10",
+        "price": "2064.38",
+        "sl": "2075.51",
+        "tp": "2054.86",
+        "profit": "8.05",
+        "balance_after": "10149.08"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-04T14:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 54,
+        "size": "0.10",
+        "price": "2048.38",
+        "sl": "2058.62",
+        "tp": "2038.14",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-04T21:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 54,
+        "size": "0.10",
+        "price": "2046.66",
+        "sl": "2058.62",
+        "tp": "2038.14",
+        "profit": "17.15",
+        "balance_after": "10166.23"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-04T23:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 55,
+        "size": "0.10",
+        "price": "2102.60",
+        "sl": "2113.11",
+        "tp": "2092.09",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-05T06:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 55,
+        "size": "0.10",
+        "price": "2101.84",
+        "sl": "2113.11",
+        "tp": "2092.09",
+        "profit": "7.60",
+        "balance_after": "10173.83"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-05T20:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 56,
+        "size": "0.10",
+        "price": "2026.77",
+        "sl": "2016.64",
+        "tp": "2036.91",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-06T02:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 56,
+        "size": "0.10",
+        "price": "2024.81",
+        "sl": "2016.64",
+        "tp": "2036.91",
+        "profit": "-19.64",
+        "balance_after": "10154.19"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-06T13:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 57,
+        "size": "0.10",
+        "price": "2067.68",
+        "sl": "2078.02",
+        "tp": "2057.35",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-06T15:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 57,
+        "size": "0.10",
+        "price": "2068.25",
+        "sl": "2078.02",
+        "tp": "2057.35",
+        "profit": "-5.63",
+        "balance_after": "10148.56"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-06T21:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 58,
+        "size": "0.10",
+        "price": "2033.26",
+        "sl": "2023.10",
+        "tp": "2043.43",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-06T22:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 58,
+        "size": "0.10",
+        "price": "2031.45",
+        "sl": "2023.10",
+        "tp": "2043.43",
+        "profit": "-18.19",
+        "balance_after": "10130.37"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-07T05:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 59,
+        "size": "0.10",
+        "price": "2073.85",
+        "sl": "2084.22",
+        "tp": "2063.48",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-07T06:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 59,
+        "size": "0.10",
+        "price": "2073.00",
+        "sl": "2084.22",
+        "tp": "2063.48",
+        "profit": "8.53",
+        "balance_after": "10138.90"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-08T00:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 60,
+        "size": "0.10",
+        "price": "2040.55",
+        "sl": "2050.75",
+        "tp": "2030.35",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-08T06:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 60,
+        "size": "0.10",
+        "price": "2039.64",
+        "sl": "2050.75",
+        "tp": "2030.35",
+        "profit": "9.13",
+        "balance_after": "10148.04"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-08T10:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 61,
+        "size": "0.10",
+        "price": "2109.02",
+        "sl": "2098.48",
+        "tp": "2119.57",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-08T13:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 61,
+        "size": "0.10",
+        "price": "2111.85",
+        "sl": "2098.48",
+        "tp": "2119.57",
+        "profit": "28.25",
+        "balance_after": "10176.29"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-08T19:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 62,
+        "size": "0.10",
+        "price": "2107.85",
+        "sl": "2118.39",
+        "tp": "2097.31",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-08T21:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 62,
+        "size": "0.10",
+        "price": "2109.52",
+        "sl": "2118.39",
+        "tp": "2097.31",
+        "profit": "-16.69",
+        "balance_after": "10159.60"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-09T10:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 63,
+        "size": "0.10",
+        "price": "2035.42",
+        "sl": "2045.60",
+        "tp": "2025.24",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-09T15:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 63,
+        "size": "0.10",
+        "price": "2036.23",
+        "sl": "2045.60",
+        "tp": "2025.24",
+        "profit": "-8.05",
+        "balance_after": "10151.54"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-10T08:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 64,
+        "size": "0.10",
+        "price": "2036.34",
+        "sl": "2026.16",
+        "tp": "2046.52",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-10T13:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 64,
+        "size": "0.10",
+        "price": "2037.96",
+        "sl": "2026.16",
+        "tp": "2046.52",
+        "profit": "16.18",
+        "balance_after": "10167.73"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-11T07:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 65,
+        "size": "0.10",
+        "price": "2058.68",
+        "sl": "2068.97",
+        "tp": "2048.39",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-11T14:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 65,
+        "size": "0.10",
+        "price": "2056.10",
+        "sl": "2068.97",
+        "tp": "2048.39",
+        "profit": "25.76",
+        "balance_after": "10193.48"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-11T16:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 66,
+        "size": "0.10",
+        "price": "2050.40",
+        "sl": "2060.65",
+        "tp": "2040.15",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-11T19:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 66,
+        "size": "0.10",
+        "price": "2049.08",
+        "sl": "2060.65",
+        "tp": "2040.15",
+        "profit": "13.18",
+        "balance_after": "10206.66"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-11T23:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 67,
+        "size": "0.10",
+        "price": "2075.35",
+        "sl": "2085.73",
+        "tp": "2064.98",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-12T07:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 67,
+        "size": "0.10",
+        "price": "2073.03",
+        "sl": "2085.73",
+        "tp": "2064.98",
+        "profit": "23.23",
+        "balance_after": "10229.90"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-12T14:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 68,
+        "size": "0.10",
+        "price": "2093.17",
+        "sl": "2082.70",
+        "tp": "2103.64",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-12T21:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 68,
+        "size": "0.10",
+        "price": "2091.99",
+        "sl": "2082.70",
+        "tp": "2103.64",
+        "profit": "-11.79",
+        "balance_after": "10218.10"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-13T09:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 69,
+        "size": "0.10",
+        "price": "2081.92",
+        "sl": "2092.33",
+        "tp": "2071.52",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-13T15:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 69,
+        "size": "0.10",
+        "price": "2083.30",
+        "sl": "2092.33",
+        "tp": "2071.52",
+        "profit": "-13.75",
+        "balance_after": "10204.35"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2024-02-14T02:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 70,
+        "size": "0.10",
+        "price": "2061.34",
+        "sl": "2071.65",
+        "tp": "2051.03",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2024-02-14T03:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 70,
+        "size": "0.10",
+        "price": "2062.84",
+        "sl": "2071.65",
+        "tp": "2051.03",
+        "profit": "-15.02",
+        "balance_after": "10189.34"
+      }
+    }
+  ],
+  "equity": [
+    {
+      "time": "2024-01-01T00:00:00",
+      "balance": "10000.00",
+      "kind": "initial"
+    },
+    {
+      "time": "2024-01-02T15:00:00",
+      "balance": "10000.00",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-02T15:00:00",
+      "balance": "10015.39",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-03T08:00:00",
+      "balance": "10015.39",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-03T08:00:00",
+      "balance": "9995.57",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-03T23:00:00",
+      "balance": "9995.57",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-03T23:00:00",
+      "balance": "9979.98",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-04T15:00:00",
+      "balance": "9979.98",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-04T15:00:00",
+      "balance": "10023.85",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-05T00:00:00",
+      "balance": "10023.85",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-05T00:00:00",
+      "balance": "10011.46",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-05T09:00:00",
+      "balance": "10011.46",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-05T09:00:00",
+      "balance": "9990.54",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-05T18:00:00",
+      "balance": "9990.54",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-05T18:00:00",
+      "balance": "9962.07",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-06T14:00:00",
+      "balance": "9962.07",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-06T14:00:00",
+      "balance": "9955.53",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-07T08:00:00",
+      "balance": "9955.53",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-07T08:00:00",
+      "balance": "9927.78",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-08T00:00:00",
+      "balance": "9927.78",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-08T00:00:00",
+      "balance": "9951.81",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-08T22:00:00",
+      "balance": "9951.81",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-08T22:00:00",
+      "balance": "9971.64",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-09T07:00:00",
+      "balance": "9971.64",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-09T07:00:00",
+      "balance": "9961.67",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-09T17:00:00",
+      "balance": "9961.67",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-09T17:00:00",
+      "balance": "9978.81",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-10T12:00:00",
+      "balance": "9978.81",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-10T12:00:00",
+      "balance": "9999.56",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-10T19:00:00",
+      "balance": "9999.56",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-10T19:00:00",
+      "balance": "10014.47",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-11T13:00:00",
+      "balance": "10014.47",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-11T13:00:00",
+      "balance": "9995.98",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-12T04:00:00",
+      "balance": "9995.98",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-12T04:00:00",
+      "balance": "9984.04",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-12T10:00:00",
+      "balance": "9984.04",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-12T10:00:00",
+      "balance": "10006.58",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-12T18:00:00",
+      "balance": "10006.58",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-12T18:00:00",
+      "balance": "9990.51",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-13T17:00:00",
+      "balance": "9990.51",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-13T17:00:00",
+      "balance": "9971.57",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-14T12:00:00",
+      "balance": "9971.57",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-14T12:00:00",
+      "balance": "9978.03",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-15T09:00:00",
+      "balance": "9978.03",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-15T09:00:00",
+      "balance": "10003.05",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-15T20:00:00",
+      "balance": "10003.05",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-15T20:00:00",
+      "balance": "10013.49",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-16T11:00:00",
+      "balance": "10013.49",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-16T11:00:00",
+      "balance": "9981.48",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-17T07:00:00",
+      "balance": "9981.48",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-17T07:00:00",
+      "balance": "10013.27",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-18T01:00:00",
+      "balance": "10013.27",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-18T01:00:00",
+      "balance": "10027.72",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-19T00:00:00",
+      "balance": "10027.72",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-19T00:00:00",
+      "balance": "10044.62",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-19T08:00:00",
+      "balance": "10044.62",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-19T08:00:00",
+      "balance": "10033.44",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-19T14:00:00",
+      "balance": "10033.44",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-19T14:00:00",
+      "balance": "10054.28",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-20T10:00:00",
+      "balance": "10054.28",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-20T10:00:00",
+      "balance": "10043.58",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-20T19:00:00",
+      "balance": "10043.58",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-20T19:00:00",
+      "balance": "10057.64",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-21T10:00:00",
+      "balance": "10057.64",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-21T10:00:00",
+      "balance": "10044.57",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-22T08:00:00",
+      "balance": "10044.57",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-22T08:00:00",
+      "balance": "10016.72",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-22T15:00:00",
+      "balance": "10016.72",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-22T15:00:00",
+      "balance": "10044.06",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-23T07:00:00",
+      "balance": "10044.06",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-23T07:00:00",
+      "balance": "10018.44",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-23T23:00:00",
+      "balance": "10018.44",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-23T23:00:00",
+      "balance": "10044.82",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-24T11:00:00",
+      "balance": "10044.82",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-24T11:00:00",
+      "balance": "10073.83",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-24T23:00:00",
+      "balance": "10073.83",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-24T23:00:00",
+      "balance": "10063.16",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-25T20:00:00",
+      "balance": "10063.16",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-25T20:00:00",
+      "balance": "10079.04",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-26T14:00:00",
+      "balance": "10079.04",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-26T14:00:00",
+      "balance": "10058.60",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-27T05:00:00",
+      "balance": "10058.60",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-27T05:00:00",
+      "balance": "10067.51",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-28T05:00:00",
+      "balance": "10067.51",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-28T05:00:00",
+      "balance": "10084.29",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-28T20:00:00",
+      "balance": "10084.29",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-28T20:00:00",
+      "balance": "10075.70",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-29T20:00:00",
+      "balance": "10075.70",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-29T20:00:00",
+      "balance": "10067.29",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-30T19:00:00",
+      "balance": "10067.29",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-30T19:00:00",
+      "balance": "10071.22",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-31T04:00:00",
+      "balance": "10071.22",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-31T04:00:00",
+      "balance": "10067.60",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-01-31T20:00:00",
+      "balance": "10067.60",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-01-31T20:00:00",
+      "balance": "10078.19",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-01T09:00:00",
+      "balance": "10078.19",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-01T09:00:00",
+      "balance": "10075.96",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-01T13:00:00",
+      "balance": "10075.96",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-01T13:00:00",
+      "balance": "10103.96",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-01T22:00:00",
+      "balance": "10103.96",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-01T22:00:00",
+      "balance": "10128.95",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-02T08:00:00",
+      "balance": "10128.95",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-02T08:00:00",
+      "balance": "10154.31",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-03T02:00:00",
+      "balance": "10154.31",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-03T02:00:00",
+      "balance": "10141.02",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-03T20:00:00",
+      "balance": "10141.02",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-03T20:00:00",
+      "balance": "10149.07",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-04T21:00:00",
+      "balance": "10149.07",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-04T21:00:00",
+      "balance": "10166.22",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-05T06:00:00",
+      "balance": "10166.22",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-05T06:00:00",
+      "balance": "10173.82",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-06T02:00:00",
+      "balance": "10173.82",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-06T02:00:00",
+      "balance": "10154.18",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-06T15:00:00",
+      "balance": "10154.18",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-06T15:00:00",
+      "balance": "10148.55",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-06T22:00:00",
+      "balance": "10148.55",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-06T22:00:00",
+      "balance": "10130.36",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-07T06:00:00",
+      "balance": "10130.36",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-07T06:00:00",
+      "balance": "10138.89",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-08T06:00:00",
+      "balance": "10138.89",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-08T06:00:00",
+      "balance": "10148.02",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-08T13:00:00",
+      "balance": "10148.02",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-08T13:00:00",
+      "balance": "10176.27",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-08T21:00:00",
+      "balance": "10176.27",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-08T21:00:00",
+      "balance": "10159.58",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-09T15:00:00",
+      "balance": "10159.58",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-09T15:00:00",
+      "balance": "10151.53",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-10T13:00:00",
+      "balance": "10151.53",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-10T13:00:00",
+      "balance": "10167.71",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-11T14:00:00",
+      "balance": "10167.71",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-11T14:00:00",
+      "balance": "10193.47",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-11T19:00:00",
+      "balance": "10193.47",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-11T19:00:00",
+      "balance": "10206.65",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-12T07:00:00",
+      "balance": "10206.65",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-12T07:00:00",
+      "balance": "10229.88",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-12T21:00:00",
+      "balance": "10229.88",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-12T21:00:00",
+      "balance": "10218.09",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-13T15:00:00",
+      "balance": "10218.09",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-13T15:00:00",
+      "balance": "10204.34",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2024-02-14T03:00:00",
+      "balance": "10204.34",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2024-02-14T03:00:00",
+      "balance": "10189.32",
+      "kind": "post_trade"
+    }
+  ]
+}

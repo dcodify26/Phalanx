@@ -1,0 +1,2386 @@
+---
+source: crates/phalanx-mt4-parser/tests/snapshot.rs
+expression: parsed
+---
+{
+  "type": "single",
+  "encoding": "utf-8",
+  "locale": "comma",
+  "build": {
+    "kind": "known",
+    "build": 1431
+  },
+  "broker": {
+    "raw": "Pepperstone-Demo01 (Build 1431)"
+  },
+  "header": {
+    "initial_deposit": "5000.00",
+    "total_net_profit": "13.89",
+    "gross_profit": "218.79",
+    "gross_loss": "-204.90",
+    "profit_factor": "1.07",
+    "expected_payoff": "0.23",
+    "absolute_drawdown": "0.00",
+    "maximal_drawdown_abs": "82.60",
+    "maximal_drawdown_pct": 1.65,
+    "relative_drawdown_pct": 1.65,
+    "relative_drawdown_abs": "82.60",
+    "sharpe_ratio": null,
+    "total_trades": 60,
+    "modelling_quality_pct": 99.1,
+    "symbol": "EURUSD",
+    "period_label": "4 Hour (H4)",
+    "period_start": "2023-07-01T00:00:00",
+    "period_end": "2023-12-31T23:59:00",
+    "spread_label": "Current (10)"
+  },
+  "trades": [
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-03T08:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 1,
+        "size": "0.05",
+        "price": "1.09171",
+        "sl": "1.09717",
+        "tp": "1.08625",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-03T13:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 1,
+        "size": "0.05",
+        "price": "2.70442",
+        "sl": "1.09717",
+        "tp": "1.08625",
+        "profit": "-8.06",
+        "balance_after": "4991.94"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-03T23:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 2,
+        "size": "0.05",
+        "price": "1.08662",
+        "sl": "1.09206",
+        "tp": "1.08119",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-04T02:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 2,
+        "size": "0.05",
+        "price": "2.54040",
+        "sl": "1.09206",
+        "tp": "1.08119",
+        "profit": "-7.27",
+        "balance_after": "4984.67"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-04T17:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 3,
+        "size": "0.05",
+        "price": "1.08244",
+        "sl": "1.08785",
+        "tp": "1.07703",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-05T01:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 3,
+        "size": "0.05",
+        "price": "2.92997",
+        "sl": "1.08785",
+        "tp": "1.07703",
+        "profit": "-9.24",
+        "balance_after": "4975.43"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-05T19:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 4,
+        "size": "0.05",
+        "price": "1.07555",
+        "sl": "1.07017",
+        "tp": "1.08093",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-06T03:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 4,
+        "size": "0.05",
+        "price": "1.94120",
+        "sl": "1.07017",
+        "tp": "1.08093",
+        "profit": "4.33",
+        "balance_after": "4979.76"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-06T15:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 5,
+        "size": "0.05",
+        "price": "1.07855",
+        "sl": "1.07316",
+        "tp": "1.08394",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-06T19:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 5,
+        "size": "0.05",
+        "price": "-0.56777",
+        "sl": "1.07316",
+        "tp": "1.08394",
+        "profit": "-8.23",
+        "balance_after": "4971.53"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-06T21:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 6,
+        "size": "0.05",
+        "price": "1.08520",
+        "sl": "1.07978",
+        "tp": "1.09063",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-07T03:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 6,
+        "size": "0.05",
+        "price": "2.36592",
+        "sl": "1.07978",
+        "tp": "1.09063",
+        "profit": "6.40",
+        "balance_after": "4977.93"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-07T21:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 7,
+        "size": "0.05",
+        "price": "1.08969",
+        "sl": "1.08424",
+        "tp": "1.09514",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-08T03:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 7,
+        "size": "0.05",
+        "price": "-1.16674",
+        "sl": "1.08424",
+        "tp": "1.09514",
+        "profit": "-11.28",
+        "balance_after": "4966.65"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-08T16:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 8,
+        "size": "0.05",
+        "price": "1.08392",
+        "sl": "1.08933",
+        "tp": "1.07850",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-08T23:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 8,
+        "size": "0.05",
+        "price": "0.36931",
+        "sl": "1.08933",
+        "tp": "1.07850",
+        "profit": "3.57",
+        "balance_after": "4970.22"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-09T15:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 9,
+        "size": "0.05",
+        "price": "1.08531",
+        "sl": "1.07988",
+        "tp": "1.09073",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-09T21:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 9,
+        "size": "0.05",
+        "price": "-0.13805",
+        "sl": "1.07988",
+        "tp": "1.09073",
+        "profit": "-6.12",
+        "balance_after": "4964.10"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-10T13:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 10,
+        "size": "0.05",
+        "price": "1.08635",
+        "sl": "1.08092",
+        "tp": "1.09179",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-10T21:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 10,
+        "size": "0.05",
+        "price": "-1.01256",
+        "sl": "1.08092",
+        "tp": "1.09179",
+        "profit": "-10.49",
+        "balance_after": "4953.61"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-11T14:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 11,
+        "size": "0.05",
+        "price": "1.09253",
+        "sl": "1.09800",
+        "tp": "1.08707",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-11T19:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 11,
+        "size": "0.05",
+        "price": "2.93284",
+        "sl": "1.09800",
+        "tp": "1.08707",
+        "profit": "-9.20",
+        "balance_after": "4944.41"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-12T12:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 12,
+        "size": "0.05",
+        "price": "1.08912",
+        "sl": "1.09457",
+        "tp": "1.08368",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-12T19:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 12,
+        "size": "0.05",
+        "price": "0.88414",
+        "sl": "1.09457",
+        "tp": "1.08368",
+        "profit": "1.02",
+        "balance_after": "4945.43"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-13T06:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 13,
+        "size": "0.05",
+        "price": "1.09264",
+        "sl": "1.08718",
+        "tp": "1.09810",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-13T12:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 13,
+        "size": "0.05",
+        "price": "0.38257",
+        "sl": "1.08718",
+        "tp": "1.09810",
+        "profit": "-3.55",
+        "balance_after": "4941.88"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-13T14:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 14,
+        "size": "0.05",
+        "price": "1.08990",
+        "sl": "1.08445",
+        "tp": "1.09535",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-13T15:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 14,
+        "size": "0.05",
+        "price": "-0.99255",
+        "sl": "1.08445",
+        "tp": "1.09535",
+        "profit": "-10.41",
+        "balance_after": "4931.47"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-13T18:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 15,
+        "size": "0.05",
+        "price": "1.08545",
+        "sl": "1.08002",
+        "tp": "1.09087",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-13T23:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 15,
+        "size": "0.05",
+        "price": "2.95442",
+        "sl": "1.08002",
+        "tp": "1.09087",
+        "profit": "9.34",
+        "balance_after": "4940.82"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-14T08:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 16,
+        "size": "0.05",
+        "price": "1.07621",
+        "sl": "1.08159",
+        "tp": "1.07083",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-14T09:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 16,
+        "size": "0.05",
+        "price": "2.22235",
+        "sl": "1.08159",
+        "tp": "1.07083",
+        "profit": "-5.73",
+        "balance_after": "4935.08"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-14T12:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 17,
+        "size": "0.05",
+        "price": "1.09409",
+        "sl": "1.08862",
+        "tp": "1.09956",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-14T13:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 17,
+        "size": "0.05",
+        "price": "2.53884",
+        "sl": "1.08862",
+        "tp": "1.09956",
+        "profit": "7.22",
+        "balance_after": "4942.31"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-14T16:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 18,
+        "size": "0.05",
+        "price": "1.08011",
+        "sl": "1.07471",
+        "tp": "1.08551",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-14T19:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 18,
+        "size": "0.05",
+        "price": "-0.04437",
+        "sl": "1.07471",
+        "tp": "1.08551",
+        "profit": "-5.62",
+        "balance_after": "4936.69"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-15T02:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 19,
+        "size": "0.05",
+        "price": "1.07996",
+        "sl": "1.07456",
+        "tp": "1.08536",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-15T03:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 19,
+        "size": "0.05",
+        "price": "1.47640",
+        "sl": "1.07456",
+        "tp": "1.08536",
+        "profit": "1.98",
+        "balance_after": "4938.67"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-15T05:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 20,
+        "size": "0.05",
+        "price": "1.08985",
+        "sl": "1.09530",
+        "tp": "1.08440",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-15T07:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 20,
+        "size": "0.05",
+        "price": "0.24792",
+        "sl": "1.09530",
+        "tp": "1.08440",
+        "profit": "4.21",
+        "balance_after": "4942.88"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-15T18:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 21,
+        "size": "0.05",
+        "price": "1.08980",
+        "sl": "1.08435",
+        "tp": "1.09525",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-15T23:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 21,
+        "size": "0.05",
+        "price": "1.39671",
+        "sl": "1.08435",
+        "tp": "1.09525",
+        "profit": "1.53",
+        "balance_after": "4944.41"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-16T13:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 22,
+        "size": "0.05",
+        "price": "1.08446",
+        "sl": "1.08988",
+        "tp": "1.07903",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-16T17:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 22,
+        "size": "0.05",
+        "price": "2.79028",
+        "sl": "1.08988",
+        "tp": "1.07903",
+        "profit": "-8.53",
+        "balance_after": "4935.88"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-16T21:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 23,
+        "size": "0.05",
+        "price": "1.09250",
+        "sl": "1.08703",
+        "tp": "1.09796",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-17T00:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 23,
+        "size": "0.05",
+        "price": "-0.82647",
+        "sl": "1.08703",
+        "tp": "1.09796",
+        "profit": "-9.59",
+        "balance_after": "4926.29"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-17T18:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 24,
+        "size": "0.05",
+        "price": "1.08530",
+        "sl": "1.07987",
+        "tp": "1.09072",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-17T21:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 24,
+        "size": "0.05",
+        "price": "-0.69192",
+        "sl": "1.07987",
+        "tp": "1.09072",
+        "profit": "-8.89",
+        "balance_after": "4917.40"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-18T09:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 25,
+        "size": "0.05",
+        "price": "1.08616",
+        "sl": "1.09159",
+        "tp": "1.08073",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-18T12:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 25,
+        "size": "0.05",
+        "price": "-0.38021",
+        "sl": "1.09159",
+        "tp": "1.08073",
+        "profit": "7.33",
+        "balance_after": "4924.73"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-18T15:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 26,
+        "size": "0.05",
+        "price": "1.07841",
+        "sl": "1.07302",
+        "tp": "1.08381",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-18T23:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 26,
+        "size": "0.05",
+        "price": "2.75215",
+        "sl": "1.07302",
+        "tp": "1.08381",
+        "profit": "8.37",
+        "balance_after": "4933.10"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-19T08:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 27,
+        "size": "0.05",
+        "price": "1.07965",
+        "sl": "1.08505",
+        "tp": "1.07425",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-19T16:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 27,
+        "size": "0.05",
+        "price": "-2.88418",
+        "sl": "1.08505",
+        "tp": "1.07425",
+        "profit": "19.82",
+        "balance_after": "4952.92"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-19T20:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 28,
+        "size": "0.05",
+        "price": "1.08748",
+        "sl": "1.09292",
+        "tp": "1.08205",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-20T02:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 28,
+        "size": "0.05",
+        "price": "0.52578",
+        "sl": "1.09292",
+        "tp": "1.08205",
+        "profit": "2.81",
+        "balance_after": "4955.73"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-20T12:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 29,
+        "size": "0.05",
+        "price": "1.08270",
+        "sl": "1.07728",
+        "tp": "1.08811",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-20T15:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 29,
+        "size": "0.05",
+        "price": "-0.27887",
+        "sl": "1.07728",
+        "tp": "1.08811",
+        "profit": "-6.81",
+        "balance_after": "4948.92"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-20T20:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 30,
+        "size": "0.05",
+        "price": "1.07704",
+        "sl": "1.07165",
+        "tp": "1.08242",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-20T21:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 30,
+        "size": "0.05",
+        "price": "2.21911",
+        "sl": "1.07165",
+        "tp": "1.08242",
+        "profit": "5.71",
+        "balance_after": "4954.63"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-21T04:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 31,
+        "size": "0.05",
+        "price": "1.08408",
+        "sl": "1.07866",
+        "tp": "1.08950",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-21T11:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 31,
+        "size": "0.05",
+        "price": "-1.21706",
+        "sl": "1.07866",
+        "tp": "1.08950",
+        "profit": "-11.51",
+        "balance_after": "4943.13"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-21T19:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 32,
+        "size": "0.05",
+        "price": "1.07920",
+        "sl": "1.08460",
+        "tp": "1.07381",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-22T02:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 32,
+        "size": "0.05",
+        "price": "2.58487",
+        "sl": "1.08460",
+        "tp": "1.07381",
+        "profit": "-7.53",
+        "balance_after": "4935.60"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-22T17:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 33,
+        "size": "0.05",
+        "price": "1.08550",
+        "sl": "1.09093",
+        "tp": "1.08007",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-22T20:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 33,
+        "size": "0.05",
+        "price": "-1.30413",
+        "sl": "1.09093",
+        "tp": "1.08007",
+        "profit": "11.95",
+        "balance_after": "4947.55"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-23T01:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 34,
+        "size": "0.05",
+        "price": "1.07539",
+        "sl": "1.07001",
+        "tp": "1.08077",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-23T03:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 34,
+        "size": "0.05",
+        "price": "-0.49530",
+        "sl": "1.07001",
+        "tp": "1.08077",
+        "profit": "-7.85",
+        "balance_after": "4939.69"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-23T16:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 35,
+        "size": "0.05",
+        "price": "1.08871",
+        "sl": "1.09415",
+        "tp": "1.08326",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-23T18:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 35,
+        "size": "0.05",
+        "price": "-0.40228",
+        "sl": "1.09415",
+        "tp": "1.08326",
+        "profit": "7.45",
+        "balance_after": "4947.15"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-23T23:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 36,
+        "size": "0.05",
+        "price": "1.08845",
+        "sl": "1.09389",
+        "tp": "1.08301",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-24T00:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 36,
+        "size": "0.05",
+        "price": "-0.62443",
+        "sl": "1.09389",
+        "tp": "1.08301",
+        "profit": "8.56",
+        "balance_after": "4955.71"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-24T16:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 37,
+        "size": "0.05",
+        "price": "1.08727",
+        "sl": "1.09271",
+        "tp": "1.08183",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-24T17:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 37,
+        "size": "0.05",
+        "price": "1.05234",
+        "sl": "1.09271",
+        "tp": "1.08183",
+        "profit": "0.17",
+        "balance_after": "4955.89"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-25T04:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 38,
+        "size": "0.05",
+        "price": "1.08947",
+        "sl": "1.08402",
+        "tp": "1.09492",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-25T08:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 38,
+        "size": "0.05",
+        "price": "3.07287",
+        "sl": "1.08402",
+        "tp": "1.09492",
+        "profit": "9.92",
+        "balance_after": "4965.80"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-26T01:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 39,
+        "size": "0.05",
+        "price": "1.09007",
+        "sl": "1.09552",
+        "tp": "1.08462",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-26T08:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 39,
+        "size": "0.05",
+        "price": "0.18400",
+        "sl": "1.09552",
+        "tp": "1.08462",
+        "profit": "4.53",
+        "balance_after": "4970.34"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-26T13:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 40,
+        "size": "0.05",
+        "price": "1.08733",
+        "sl": "1.08189",
+        "tp": "1.09277",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-26T19:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 40,
+        "size": "0.05",
+        "price": "3.24844",
+        "sl": "1.08189",
+        "tp": "1.09277",
+        "profit": "10.81",
+        "balance_after": "4981.14"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-27T09:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 41,
+        "size": "0.05",
+        "price": "1.09054",
+        "sl": "1.09600",
+        "tp": "1.08509",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-27T17:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 41,
+        "size": "0.05",
+        "price": "3.37830",
+        "sl": "1.09600",
+        "tp": "1.08509",
+        "profit": "-11.44",
+        "balance_after": "4969.70"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-28T04:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 42,
+        "size": "0.05",
+        "price": "1.09097",
+        "sl": "1.08552",
+        "tp": "1.09643",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-28T09:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 42,
+        "size": "0.05",
+        "price": "2.87218",
+        "sl": "1.08552",
+        "tp": "1.09643",
+        "profit": "8.91",
+        "balance_after": "4978.61"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-29T02:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 43,
+        "size": "0.05",
+        "price": "1.09364",
+        "sl": "1.08817",
+        "tp": "1.09911",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-29T07:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 43,
+        "size": "0.05",
+        "price": "4.08056",
+        "sl": "1.08817",
+        "tp": "1.09911",
+        "profit": "14.93",
+        "balance_after": "4993.54"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-29T21:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 44,
+        "size": "0.05",
+        "price": "1.08019",
+        "sl": "1.07479",
+        "tp": "1.08559",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-30T04:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 44,
+        "size": "0.05",
+        "price": "2.27438",
+        "sl": "1.07479",
+        "tp": "1.08559",
+        "profit": "5.97",
+        "balance_after": "4999.51"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-30T08:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 45,
+        "size": "0.05",
+        "price": "1.09495",
+        "sl": "1.10043",
+        "tp": "1.08948",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-30T11:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 45,
+        "size": "0.05",
+        "price": "2.94958",
+        "sl": "1.10043",
+        "tp": "1.08948",
+        "profit": "-9.27",
+        "balance_after": "4990.24"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-31T02:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 46,
+        "size": "0.05",
+        "price": "1.09323",
+        "sl": "1.09869",
+        "tp": "1.08776",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-31T03:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 46,
+        "size": "0.05",
+        "price": "2.79369",
+        "sl": "1.09869",
+        "tp": "1.08776",
+        "profit": "-8.50",
+        "balance_after": "4981.74"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-07-31T09:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 47,
+        "size": "0.05",
+        "price": "1.08159",
+        "sl": "1.07618",
+        "tp": "1.08700",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-07-31T12:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 47,
+        "size": "0.05",
+        "price": "0.06564",
+        "sl": "1.07618",
+        "tp": "1.08700",
+        "profit": "-5.08",
+        "balance_after": "4976.66"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-08-01T06:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 48,
+        "size": "0.05",
+        "price": "1.09473",
+        "sl": "1.08926",
+        "tp": "1.10021",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-08-01T13:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 48,
+        "size": "0.05",
+        "price": "1.10259",
+        "sl": "1.08926",
+        "tp": "1.10021",
+        "profit": "0.04",
+        "balance_after": "4976.70"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-08-01T18:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 49,
+        "size": "0.05",
+        "price": "1.07815",
+        "sl": "1.07276",
+        "tp": "1.08354",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-08-01T22:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 49,
+        "size": "0.05",
+        "price": "2.19240",
+        "sl": "1.07276",
+        "tp": "1.08354",
+        "profit": "5.57",
+        "balance_after": "4982.27"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-08-02T12:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 50,
+        "size": "0.05",
+        "price": "1.09029",
+        "sl": "1.08484",
+        "tp": "1.09574",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-08-02T15:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 50,
+        "size": "0.05",
+        "price": "-0.23503",
+        "sl": "1.08484",
+        "tp": "1.09574",
+        "profit": "-6.63",
+        "balance_after": "4975.64"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-08-03T07:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 51,
+        "size": "0.05",
+        "price": "1.07861",
+        "sl": "1.07322",
+        "tp": "1.08400",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-08-03T08:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 51,
+        "size": "0.05",
+        "price": "1.31214",
+        "sl": "1.07322",
+        "tp": "1.08400",
+        "profit": "1.17",
+        "balance_after": "4976.81"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-08-04T01:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 52,
+        "size": "0.05",
+        "price": "1.08962",
+        "sl": "1.08418",
+        "tp": "1.09507",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-08-04T08:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 52,
+        "size": "0.05",
+        "price": "1.75891",
+        "sl": "1.08418",
+        "tp": "1.09507",
+        "profit": "3.35",
+        "balance_after": "4980.16"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-08-05T01:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 53,
+        "size": "0.05",
+        "price": "1.07663",
+        "sl": "1.08201",
+        "tp": "1.07125",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-08-05T05:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 53,
+        "size": "0.05",
+        "price": "-0.11984",
+        "sl": "1.08201",
+        "tp": "1.07125",
+        "profit": "5.98",
+        "balance_after": "4986.14"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-08-05T13:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 54,
+        "size": "0.05",
+        "price": "1.09454",
+        "sl": "1.10002",
+        "tp": "1.08907",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-08-05T14:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 54,
+        "size": "0.05",
+        "price": "0.97767",
+        "sl": "1.10002",
+        "tp": "1.08907",
+        "profit": "0.58",
+        "balance_after": "4986.72"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-08-06T02:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 55,
+        "size": "0.05",
+        "price": "1.09132",
+        "sl": "1.09678",
+        "tp": "1.08586",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-08-06T03:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 55,
+        "size": "0.05",
+        "price": "-1.36969",
+        "sl": "1.09678",
+        "tp": "1.08586",
+        "profit": "12.31",
+        "balance_after": "4999.03"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-08-06T17:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 56,
+        "size": "0.05",
+        "price": "1.08713",
+        "sl": "1.09256",
+        "tp": "1.08169",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-08-06T21:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 56,
+        "size": "0.05",
+        "price": "1.82604",
+        "sl": "1.09256",
+        "tp": "1.08169",
+        "profit": "-3.69",
+        "balance_after": "4995.33"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-08-07T02:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 57,
+        "size": "0.05",
+        "price": "1.09343",
+        "sl": "1.09889",
+        "tp": "1.08796",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-08-07T06:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 57,
+        "size": "0.05",
+        "price": "-0.71067",
+        "sl": "1.09889",
+        "tp": "1.08796",
+        "profit": "9.02",
+        "balance_after": "5004.35"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-08-07T23:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 58,
+        "size": "0.05",
+        "price": "1.08725",
+        "sl": "1.08181",
+        "tp": "1.09268",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-08-08T06:00:00",
+        "kind": {
+          "kind": "modify_sl"
+        },
+        "order": 58,
+        "size": "0.05",
+        "price": "0.21316",
+        "sl": "1.08181",
+        "tp": "1.09268",
+        "profit": "-4.37",
+        "balance_after": "4999.98"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-08-08T23:00:00",
+        "kind": {
+          "kind": "sell"
+        },
+        "order": 59,
+        "size": "0.05",
+        "price": "1.09434",
+        "sl": "1.09981",
+        "tp": "1.08886",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-08-09T01:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 59,
+        "size": "0.05",
+        "price": "0.02468",
+        "sl": "1.09981",
+        "tp": "1.08886",
+        "profit": "5.35",
+        "balance_after": "5005.33"
+      }
+    },
+    {
+      "type": "round_trip",
+      "open": {
+        "time": "2023-08-09T14:00:00",
+        "kind": {
+          "kind": "buy"
+        },
+        "order": 60,
+        "size": "0.05",
+        "price": "1.09174",
+        "sl": "1.08629",
+        "tp": "1.09720",
+        "profit": null,
+        "balance_after": null
+      },
+      "close": {
+        "time": "2023-08-09T16:00:00",
+        "kind": {
+          "kind": "modify_tp"
+        },
+        "order": 60,
+        "size": "0.05",
+        "price": "2.80301",
+        "sl": "1.08629",
+        "tp": "1.09720",
+        "profit": "8.56",
+        "balance_after": "5013.89"
+      }
+    }
+  ],
+  "equity": [
+    {
+      "time": "2023-07-01T00:00:00",
+      "balance": "5000.00",
+      "kind": "initial"
+    },
+    {
+      "time": "2023-07-03T13:00:00",
+      "balance": "5000.00",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-03T13:00:00",
+      "balance": "4991.94",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-04T02:00:00",
+      "balance": "4991.94",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-04T02:00:00",
+      "balance": "4984.67",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-05T01:00:00",
+      "balance": "4984.67",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-05T01:00:00",
+      "balance": "4975.43",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-06T03:00:00",
+      "balance": "4975.43",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-06T03:00:00",
+      "balance": "4979.76",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-06T19:00:00",
+      "balance": "4979.76",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-06T19:00:00",
+      "balance": "4971.53",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-07T03:00:00",
+      "balance": "4971.53",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-07T03:00:00",
+      "balance": "4977.93",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-08T03:00:00",
+      "balance": "4977.93",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-08T03:00:00",
+      "balance": "4966.65",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-08T23:00:00",
+      "balance": "4966.65",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-08T23:00:00",
+      "balance": "4970.22",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-09T21:00:00",
+      "balance": "4970.22",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-09T21:00:00",
+      "balance": "4964.10",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-10T21:00:00",
+      "balance": "4964.10",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-10T21:00:00",
+      "balance": "4953.61",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-11T19:00:00",
+      "balance": "4953.61",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-11T19:00:00",
+      "balance": "4944.41",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-12T19:00:00",
+      "balance": "4944.41",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-12T19:00:00",
+      "balance": "4945.43",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-13T12:00:00",
+      "balance": "4945.43",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-13T12:00:00",
+      "balance": "4941.88",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-13T15:00:00",
+      "balance": "4941.88",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-13T15:00:00",
+      "balance": "4931.47",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-13T23:00:00",
+      "balance": "4931.47",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-13T23:00:00",
+      "balance": "4940.81",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-14T09:00:00",
+      "balance": "4940.81",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-14T09:00:00",
+      "balance": "4935.08",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-14T13:00:00",
+      "balance": "4935.08",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-14T13:00:00",
+      "balance": "4942.30",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-14T19:00:00",
+      "balance": "4942.30",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-14T19:00:00",
+      "balance": "4936.68",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-15T03:00:00",
+      "balance": "4936.68",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-15T03:00:00",
+      "balance": "4938.66",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-15T07:00:00",
+      "balance": "4938.66",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-15T07:00:00",
+      "balance": "4942.87",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-15T23:00:00",
+      "balance": "4942.87",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-15T23:00:00",
+      "balance": "4944.40",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-16T17:00:00",
+      "balance": "4944.40",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-16T17:00:00",
+      "balance": "4935.87",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-17T00:00:00",
+      "balance": "4935.87",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-17T00:00:00",
+      "balance": "4926.28",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-17T21:00:00",
+      "balance": "4926.28",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-17T21:00:00",
+      "balance": "4917.39",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-18T12:00:00",
+      "balance": "4917.39",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-18T12:00:00",
+      "balance": "4924.72",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-18T23:00:00",
+      "balance": "4924.72",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-18T23:00:00",
+      "balance": "4933.09",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-19T16:00:00",
+      "balance": "4933.09",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-19T16:00:00",
+      "balance": "4952.91",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-20T02:00:00",
+      "balance": "4952.91",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-20T02:00:00",
+      "balance": "4955.72",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-20T15:00:00",
+      "balance": "4955.72",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-20T15:00:00",
+      "balance": "4948.91",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-20T21:00:00",
+      "balance": "4948.91",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-20T21:00:00",
+      "balance": "4954.62",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-21T11:00:00",
+      "balance": "4954.62",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-21T11:00:00",
+      "balance": "4943.11",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-22T02:00:00",
+      "balance": "4943.11",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-22T02:00:00",
+      "balance": "4935.58",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-22T20:00:00",
+      "balance": "4935.58",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-22T20:00:00",
+      "balance": "4947.53",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-23T03:00:00",
+      "balance": "4947.53",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-23T03:00:00",
+      "balance": "4939.68",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-23T18:00:00",
+      "balance": "4939.68",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-23T18:00:00",
+      "balance": "4947.13",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-24T00:00:00",
+      "balance": "4947.13",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-24T00:00:00",
+      "balance": "4955.69",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-24T17:00:00",
+      "balance": "4955.69",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-24T17:00:00",
+      "balance": "4955.86",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-25T08:00:00",
+      "balance": "4955.86",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-25T08:00:00",
+      "balance": "4965.78",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-26T08:00:00",
+      "balance": "4965.78",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-26T08:00:00",
+      "balance": "4970.31",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-26T19:00:00",
+      "balance": "4970.31",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-26T19:00:00",
+      "balance": "4981.12",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-27T17:00:00",
+      "balance": "4981.12",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-27T17:00:00",
+      "balance": "4969.68",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-28T09:00:00",
+      "balance": "4969.68",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-28T09:00:00",
+      "balance": "4978.59",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-29T07:00:00",
+      "balance": "4978.59",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-29T07:00:00",
+      "balance": "4993.52",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-30T04:00:00",
+      "balance": "4993.52",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-30T04:00:00",
+      "balance": "4999.49",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-30T11:00:00",
+      "balance": "4999.49",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-30T11:00:00",
+      "balance": "4990.22",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-31T03:00:00",
+      "balance": "4990.22",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-31T03:00:00",
+      "balance": "4981.72",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-07-31T12:00:00",
+      "balance": "4981.72",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-07-31T12:00:00",
+      "balance": "4976.64",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-08-01T13:00:00",
+      "balance": "4976.64",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-08-01T13:00:00",
+      "balance": "4976.68",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-08-01T22:00:00",
+      "balance": "4976.68",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-08-01T22:00:00",
+      "balance": "4982.25",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-08-02T15:00:00",
+      "balance": "4982.25",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-08-02T15:00:00",
+      "balance": "4975.62",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-08-03T08:00:00",
+      "balance": "4975.62",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-08-03T08:00:00",
+      "balance": "4976.79",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-08-04T08:00:00",
+      "balance": "4976.79",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-08-04T08:00:00",
+      "balance": "4980.14",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-08-05T05:00:00",
+      "balance": "4980.14",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-08-05T05:00:00",
+      "balance": "4986.12",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-08-05T14:00:00",
+      "balance": "4986.12",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-08-05T14:00:00",
+      "balance": "4986.70",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-08-06T03:00:00",
+      "balance": "4986.70",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-08-06T03:00:00",
+      "balance": "4999.01",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-08-06T21:00:00",
+      "balance": "4999.01",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-08-06T21:00:00",
+      "balance": "4995.32",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-08-07T06:00:00",
+      "balance": "4995.32",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-08-07T06:00:00",
+      "balance": "5004.34",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-08-08T06:00:00",
+      "balance": "5004.34",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-08-08T06:00:00",
+      "balance": "4999.97",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-08-09T01:00:00",
+      "balance": "4999.97",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-08-09T01:00:00",
+      "balance": "5005.32",
+      "kind": "post_trade"
+    },
+    {
+      "time": "2023-08-09T16:00:00",
+      "balance": "5005.32",
+      "kind": "pre_trade"
+    },
+    {
+      "time": "2023-08-09T16:00:00",
+      "balance": "5013.88",
+      "kind": "post_trade"
+    }
+  ]
+}
