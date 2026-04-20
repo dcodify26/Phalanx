@@ -84,6 +84,28 @@ vi.mock("@tauri-apps/api/core", () => ({
         return "submissions";
       case "submit_to_tournament":
         return { outcome: "rejected", rejections: [] };
+      // Plan 03-04 generate commands.
+      case "generate_preview":
+        return {
+          absolute_write_path: "C:\\MT4\\Experts\\EA_Alice_donchian-breakout-baseline.mq4",
+          magic_number: 8000000,
+          write_size_bytes: 4096,
+          rendered_mql4: "// Phalanx EA preview",
+          fingerprint: "abc123",
+        };
+      case "generate_confirm":
+        return "mock-ea-file-id";
+      case "generate_cancel":
+        return null;
+      case "run_magic_pre_scan":
+        return {
+          files_scanned: 0,
+          files_skipped_too_large: 0,
+          files_skipped_malformed: 0,
+          files_skipped_timeout: 0,
+          magics_found: [],
+          magics_reserved: 0,
+        };
       default:
         throw new Error(`unmocked tauri command: ${cmd}`);
     }

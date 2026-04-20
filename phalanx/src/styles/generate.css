@@ -1,0 +1,315 @@
+/* Plan 03-04 — Generate EA route visual identity (Phalanx brand).
+   Serif-italic display + austere dark palette + gold accents.
+   Reuses tokens from app.css / methodology.css. */
+
+/* ─── Root ────────────────────────────────────────────────────────────── */
+
+.generate-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-phalanx-ink, #0a0a0a);
+  color: #e5e5e5;
+}
+
+/* ─── Breadcrumb ─────────────────────────────────────────────────────── */
+
+.generate-breadcrumb {
+  padding: 0.5rem 1.25rem;
+  border-bottom: 1px solid rgba(201, 168, 74, 0.12);
+  font-size: 0.75rem;
+  color: #606060;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.generate-breadcrumb__item {
+  color: #c9a84a;
+  font-style: italic;
+}
+
+/* ─── Banners ─────────────────────────────────────────────────────────── */
+
+.generate-success-banner {
+  padding: 0.6rem 1.25rem;
+  background: rgba(34, 197, 94, 0.12);
+  border-bottom: 1px solid rgba(34, 197, 94, 0.3);
+  color: #86efac;
+  font-size: 0.83rem;
+}
+
+.generate-lint-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.6rem 0.75rem;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 4px;
+  font-size: 0.82rem;
+  color: #fca5a5;
+}
+
+.generate-lint-banner strong {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.generate-error-banner {
+  padding: 0.5rem 0.75rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 4px;
+  font-size: 0.82rem;
+  color: #fca5a5;
+}
+
+/* ─── Two-pane layout ─────────────────────────────────────────────────── */
+
+.generate-two-pane {
+  display: grid;
+  grid-template-columns: 22rem 1fr;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 860px) {
+  .generate-two-pane {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+}
+
+.generate-left-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-right: 1px solid rgba(201, 168, 74, 0.12);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.generate-right-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Monaco fills the right pane */
+.generate-right-pane > * {
+  flex: 1 1 auto;
+  height: 100%;
+}
+
+/* ─── Form sections ────────────────────────────────────────────────────── */
+
+.generate-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.generate-field-label {
+  font-size: 0.75rem;
+  color: #888;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.generate-select,
+.generate-input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(201, 168, 74, 0.18);
+  border-radius: 3px;
+  color: #e5e5e5;
+  font-size: 0.88rem;
+  padding: 0.4rem 0.6rem;
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+
+.generate-select:focus,
+.generate-input:focus {
+  border-color: rgba(201, 168, 74, 0.6);
+  box-shadow: 0 0 0 2px rgba(201, 168, 74, 0.15);
+}
+
+.generate-select option {
+  background: #141414;
+}
+
+/* ─── Param form ──────────────────────────────────────────────────────── */
+
+.generate-param-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.generate-param-row {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.generate-param-label {
+  font-size: 0.8rem;
+  color: #aaa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: help;
+}
+
+.generate-param-input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(201, 168, 74, 0.15);
+  border-radius: 3px;
+  color: #e5e5e5;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.45rem;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+
+.generate-param-input:focus {
+  border-color: rgba(201, 168, 74, 0.5);
+}
+
+/* ─── Buttons ─────────────────────────────────────────────────────────── */
+
+.generate-btn {
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 1.2rem;
+  transition: background 0.15s, opacity 0.15s;
+  letter-spacing: 0.03em;
+}
+
+.generate-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.generate-btn--primary {
+  background: #c9a84a;
+  color: #0a0a0a;
+}
+
+.generate-btn--primary:hover:not(:disabled) {
+  background: #dabb5e;
+}
+
+.generate-btn--secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e5e5e5;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.generate-btn--secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.generate-btn--full {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* ─── Loading state ───────────────────────────────────────────────────── */
+
+.generate-loading {
+  color: #666;
+  font-size: 0.82rem;
+  font-style: italic;
+  padding: 0.25rem 0;
+}
+
+/* ─── Confirm modal ────────────────────────────────────────────────────── */
+
+.generate-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.generate-modal-dialog {
+  background: #141414;
+  border: 1px solid rgba(201, 168, 74, 0.25);
+  border-radius: 6px;
+  padding: 1.5rem 1.75rem;
+  width: min(520px, calc(100vw - 2rem));
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.generate-modal-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #c9a84a;
+  font-style: italic;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.generate-modal-meta {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  row-gap: 0.6rem;
+  column-gap: 0.75rem;
+  margin: 0;
+}
+
+.generate-modal-meta__label {
+  font-size: 0.75rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  align-self: start;
+  padding-top: 0.1rem;
+}
+
+.generate-modal-meta__value {
+  font-size: 0.88rem;
+  color: #e5e5e5;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  word-break: break-all;
+  margin: 0;
+}
+
+.generate-modal-meta__path {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.generate-modal-error {
+  padding: 0.5rem 0.75rem;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 4px;
+  font-size: 0.82rem;
+  color: #fca5a5;
+}
+
+.generate-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}

@@ -1,27 +1,35 @@
 /**
- * Plan 02-04 — MainAppShell with 3-tab navigation.
+ * Plan 03-04 — MainAppShell with 4-tab navigation.
  *
- * Adds a top tab bar above the view area: Lab | Methodology | Tournament.
- * Default tab = "lab" — preserves Plan 01-04 behaviour.
- * StartTournamentButton stays in the footer bar (Plan 01-04 + Plan 00-05
- * chokepoint preserved — Phase 4 wires the real Tournament action).
+ * Adds a 4th Generate tab to the existing Lab | Methodology | Tournament
+ * tablist. Default tab stays "lab" — preserves Plan 01-04 + 02-04 behaviour.
+ * StartTournamentButton stays in the footer bar (ONBOARD-04 chokepoint).
+ *
+ * GenerateView is lazy-loaded via React.lazy + Suspense to avoid paying
+ * Monaco's ~900 KB bundle cost on every app start.
  *
  * Renders ONLY after `enter_main_app` resolves Ok — the OnboardingRouter
  * is the gate; this component never decides on its own whether the user
  * is allowed in.
  */
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { LabView } from "../lab/LabView";
 import { MethodologyView } from "../methodology/MethodologyView";
 import { TournamentView } from "../tournament/TournamentView";
 import { StartTournamentButton } from "./TickDataWizardModal";
 
-type Tab = "lab" | "methodology" | "tournament";
+// Lazy-load GenerateView — Monaco is ~900 KB; defer until the tab is first clicked.
+const GenerateView = lazy(() =>
+  import("../generate/GenerateView").then((m) => ({ default: m.GenerateView }))
+);
+
+type Tab = "lab" | "methodology" | "tournament" | "generate";
 
 const TAB_LABELS: Record<Tab, string> = {
   lab: "Lab",
   methodology: "Methodology",
   tournament: "Tournament",
+  generate: "Generate",
 };
 
 export function MainAppShell() {
@@ -37,14 +45,14 @@ export function MainAppShell() {
       className="flex min-h-0 flex-1 flex-col"
       data-testid="main-app-shell"
     >
-      {/* Top tab bar — Lab | Methodology | Tournament */}
+      {/* Top tab bar — Lab | Methodology | Tournament | Generate */}
       <nav
         className="flex items-center gap-0 border-b border-neutral-800 bg-neutral-950/70 px-3"
         role="tablist"
         aria-label="Main navigation"
         data-testid="main-tab-bar"
       >
-        {(["lab", "methodology", "tournament"] as Tab[]).map((tab) => (
+        {(["lab", "methodology", "tournament", "generate"] as Tab[]).map((tab) => (
           <button
             key={tab}
             type="button"
@@ -76,6 +84,11 @@ export function MainAppShell() {
         {activeTab === "lab" && <LabView />}
         {activeTab === "methodology" && <MethodologyView />}
         {activeTab === "tournament" && <TournamentView />}
+        {activeTab === "generate" && (
+          <Suspense fallback={<div className="generate-loading" style={{ padding: "1rem" }}>Loading generator…</div>}>
+            <GenerateView />
+          </Suspense>
+        )}
       </div>
 
       <footer
