@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-04-19)
 ## Current Position
 
 Phase: 0 of 6 (Foundation + Compliance Gates)
-Plan: 4 of 5 complete (00-01 + 00-02 + 00-03 + 00-04 landed; 00-05 pending)
-Status: Wave 2 complete — all three compliance gates landed (COMPL-01 backend half + COMPL-03 compile-time-absent demo-only invariant + COMPL-05 EULA review template). Wave 3 (00-05 onboarding) unblocked.
-Last activity: 2026-04-19 — Plan 00-04 landed (3 atomic commits: disclaimer infrastructure + AccountKind { Demo } + trybuild + audit script + EULA template; 46/46 workspace tests + 2 ignored, +12 from baseline 34)
+Plan: 5 of 5 complete (00-01 + 00-02 + 00-03 + 00-04 + 00-05 landed; awaiting gsd-verifier)
+Status: Wave 3 complete — Phase 0 EXECUTION-COMPLETE. Strict server-authoritative onboarding wizard composing all four prior plans landed; ONBOARD-01..05 satisfied; enter_main_app chokepoint refuses MainAppShell unless disclaimer + demo-broker columns are non-null; router.test.tsx (3 tests) is the gate proof. Phase 0 ready for gsd-verifier sign-off.
+Last activity: 2026-04-19 — Plan 00-05 landed (2 atomic commits: backend onboarding state machine + Tauri commands; frontend OnboardingRouter + 5 wizard screens + chokepoint test; 69/69 workspace tests + 2 ignored, +23 from Plan 04's 46; 6/6 Vitest tests + 3 router chokepoint, +3 from baseline 3; bundled sample fixture + new placeholder_backtest_runs migration)
 
-Progress: [████░░░░░░] 40%
+Progress: [█████░░░░░] 50%
 
 ## Performance Metrics
 
@@ -67,6 +67,13 @@ Recent decisions affecting current work:
 - 00-04: trybuild `.stderr` snapshot committed at `tests/compile_fail/no_live_kind.stderr`. Without it trybuild fails on first run with "successfully created new stderr files"; with it CI matches the exact rustc E0599 error verbatim.
 - 00-04: EULA review template path is `.planning/compliance/metaeditor-eula-review.md` at the REPO ROOT (the project's `.planning/` lives at the repo root, not inside `phalanx/` as the plan listed).
 - 00-04: Pre-existing `result_large_err` (6) + `derivable_impls` (2) clippy warnings in `phalanx-app` are now CI-blocking under `cargo clippy --all-targets -- -D warnings`. Predate Plan 04 — visible at commit 0c51b5f under clippy 1.95. Out of scope for COMPL-03; should be cleaned up before Plan 05 lands.
+- 00-05: Server-authoritative chokepoint design — `enter_main_app` Rust command is the only door to MainAppShell. Frontend CompleteGate awaits it on mount; on rejection, refetches + falls back to disclaimer. Vitest router.test.tsx (3 tests) is the gate proof. ONBOARD-01..05 satisfied; ONBOARD-04 phase-split honoured (Phase 0 stub + Phase 4 Tournament-mode enforcement gate).
+- 00-05: AppError specta::Type via String deferral (`<String as specta::Type>::definition`) — opaque error types cross IPC as `string` in TS without manual primitive declaration; pattern reusable for any future error enum that crosses Tauri.
+- 00-05: DEMO_DICT pub const at commands::onboarding (`['demo','Demo','DEMO','TEST','Practice','Sandbox','-DEMO-']`) — Phase 5 extends with ACCOUNT_TRADE_MODE via file bridge + broker-name dictionary. UI honestly displays the three-source plan today; only #1 (Server= substring) fires in Phase 0.
+- 00-05: Forward-only migration discipline preserved — new `migrations/20260420010000_placeholder_runs.sql` carries `Phase-0-temporary` header. Phase 1 INGEST migrates rows + drops table in its own forward migration. Migration file STAYS in repo even after drop (sqlx requires re-applicability).
+- 00-05: FS-scope extension API confirmed — `app.fs_scope().allow_directory(P, recursive: bool) -> tauri::Result<()>` per tauri-plugin-fs 2.5.0 source. RESEARCH §4.4 caveat resolved.
+- 00-05: Window-state Pitfall F mitigated — lib.rs setup hook reads get_onboarding_step + forces 1600x1000 if not Complete (via tauri::async_runtime::block_on against cloned pool); window-state plugin's normal restoration resumes once Complete.
+- 00-05: Onboarding tests live at `src-tauri/src/tests/onboarding.rs` (mirrors Plan 04's trybuild placement — host crate's manifest is at `src-tauri/src/Cargo.toml`).
 
 ### Pending Todos
 
@@ -84,5 +91,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-04-19
-Stopped at: Plan 00-04 landed (Wave 2 closed — three compliance gates satisfied). 46/46 workspace tests green + 2 ignored (was 34; +12 from baseline). Three atomic commits: 94d5f08 (Task 1: COMPL-01 disclaimer constant + text + helper) + 0f17158 (Task 2: COMPL-03 AccountKind { Demo } + trybuild + audit script + CI) + e34e608 (Task 3: COMPL-05 EULA template). COMPL-01 (backend half) + COMPL-03 (compile-time invariant) + COMPL-05 (template ready for sign-off) all satisfied. Plan 00-05 (onboarding wizard) is fully unblocked.
+Stopped at: Plan 00-05 landed (Wave 3 closed — Phase 0 EXECUTION-COMPLETE). 69/69 workspace tests green + 2 ignored (was 46; +23 across compliance_log + placeholder_backtest_runs + mt4_discovery + onboarding integration). 6/6 Vitest tests green (was 3; +3 router chokepoint). Two atomic commits: f8b47ff (Task 1: server-authoritative onboarding state machine + Tauri commands; 22 files) + 366e867 (Task 2: OnboardingRouter + 5 wizard screens + chokepoint test + Playwright; 14 files). ONBOARD-01..05 satisfied end-to-end (ONBOARD-04 phase-split honoured: Phase 0 stub + Phase 4 enforcement gate). Phase 0 ready for gsd-verifier sign-off.
 Resume file: None
