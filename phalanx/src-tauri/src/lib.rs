@@ -79,6 +79,11 @@ pub fn build_specta_builder() -> Builder<tauri::Wry> {
         commands::get_season_state,
         commands::advance_season,
         commands::submit_to_tournament,
+        // ── Phase 03 (Plan 03-04: GEN-08, GEN-11) ───────────────────
+        commands::generate_preview,
+        commands::generate_confirm,
+        commands::generate_cancel,
+        commands::run_magic_pre_scan,
     ])
 }
 
@@ -190,6 +195,52 @@ pub fn run() {
                 return Err(Box::new(e));
             }
 
+            // ─── Phase 03 bringup: pre-scan MT4/Experts/ for external magic numbers ───
+            // Run hardened pre-scan on bringup so any externally-authored EAs are
+            // reserved in the magic_numbers table before the first generate attempt.
+            // IO errors (missing dir, permission denied) are warnings — they must
+            // NOT block app startup (user may not have MT4 installed yet at all).
+            {
+                let state = app.state::<AppState>();
+                let allocator = state.magic_allocator.clone();
+                let db = state.db.clone();
+                tauri::async_runtime::spawn(async move {
+                    // Load experts_dir from persisted settings.
+                    let experts_dir_opt =
+                        phalanx_repository::settings::load(&db)
+                            .await
+                            .ok()
+                            .and_then(|s| s.mt4_experts_dir);
+
+                    if let Some(experts_dir_str) = experts_dir_opt {
+                        let experts_dir = std::path::PathBuf::from(&experts_dir_str);
+                        match services::magic_pre_scan::pre_scan_external_magics(
+                            &experts_dir,
+                            &allocator,
+                        )
+                        .await
+                        {
+                            Ok(report) => {
+                                tracing::info!(
+                                    scanned = report.files_scanned,
+                                    reserved = report.magics_reserved,
+                                    "bringup pre-scan of MT4/Experts/ complete"
+                                );
+                            }
+                            Err(e) => {
+                                tracing::warn!(
+                                    error = %e,
+                                    experts_dir = %experts_dir_str,
+                                    "bringup pre-scan of MT4/Experts/ failed (non-fatal)"
+                                );
+                            }
+                        }
+                    } else {
+                        tracing::debug!("bringup pre-scan skipped — mt4_experts_dir not yet set");
+                    }
+                });
+            }
+
             // ─── Window-state gating (Plan 05 / Pitfall F) ───
             // tauri-plugin-window-state restored a previously-maximised
             // size before our setup hook ran; if the user is still in
@@ -283,7 +334,25 @@ fn bringup(app: &tauri::AppHandle) -> Result<AppState, AppError> {
         .block_on(async { phalanx_methodology::MethodologyRegistry::load_from_dir(methodologies_dir).await })?;
     let registry_count = runtime.block_on(async { registry.list().await }).len();
 
-    // 6. Single highest-signal startup line — captures the locations
+    // 6. Build the Tera instance from bundled templates. Fail loud if any
+    // template fails to parse — this is a compile-time-equivalent check
+    // against bundled-resource drift. Same fail-loud pattern as
+    // methodology_smoke_check.
+    let templates_dir = app
+        .path()
+        .resolve("templates/mql4", BaseDirectory::Resource)?;
+    let tera = runtime
+        .block_on(async {
+            // phalanx_mql4_gen::build_tera is synchronous but we're in an
+            // async block for the runtime — just call it directly.
+            std::future::ready(phalanx_mql4_gen::build_tera(&templates_dir)).await
+        })
+        .map_err(|e| AppError::Generator(format!("tera template load failed: {e}")))?;
+
+    // 7. Build magic allocator wrapping the same pool.
+    let magic_allocator = phalanx_repository::MagicAllocator::new(db.clone());
+
+    // 8. Single highest-signal startup line — captures the locations
     // ops will need when something goes sideways at boot.
     tracing::info!(
         storage_dir = %storage_dir.display(),
@@ -298,6 +367,8 @@ fn bringup(app: &tauri::AppHandle) -> Result<AppState, AppError> {
         db,
         config,
         registry: Arc::new(registry),
+        magic_allocator: Arc::new(magic_allocator),
+        tera: Arc::new(tera),
         scoring_semaphore: Arc::new(tokio::sync::Semaphore::new(4)),
         _log_guard: log_guard,
     })

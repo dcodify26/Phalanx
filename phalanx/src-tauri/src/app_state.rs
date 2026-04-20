@@ -16,7 +16,9 @@
 use std::sync::Arc;
 
 use phalanx_methodology::MethodologyRegistry;
+use phalanx_repository::MagicAllocator;
 use sqlx::SqlitePool;
+use tera::Tera;
 use tokio::sync::Semaphore;
 use tracing_appender::non_blocking::WorkerGuard;
 
@@ -38,6 +40,16 @@ pub struct AppState {
     /// CPU threads. Wrapped in `Arc` so `spawn_score_after_ingest` can
     /// clone without cloning the whole AppState.
     pub scoring_semaphore: Arc<Semaphore>,
+    // ── Phase 03 (Plan 03-04) ─────────────────────────────────────────
+    /// Magic-number allocator backed by the `magic_numbers` SQLite table.
+    /// Wrapped in `Arc` so it can be cloned into fire-and-forget revoke
+    /// tasks (`tokio::spawn`) without holding AppState alive. Plan 03-04.
+    pub magic_allocator: Arc<MagicAllocator>,
+    /// Tera instance loaded from bundled `templates/mql4/*.tera` files.
+    /// Built once at startup via `phalanx_mql4_gen::build_tera`. Wrapped
+    /// in `Arc` for cheap cloning into async tasks. Plan 03-04.
+    pub tera: Arc<Tera>,
+    // ─────────────────────────────────────────────────────────────────────
     /// Lives for the app's lifetime so the non-blocking log writer
     /// can flush. Never read; never drop early.
     pub _log_guard: WorkerGuard,

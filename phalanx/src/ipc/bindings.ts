@@ -250,6 +250,38 @@ export const commands = {
 	 *  gate failures collected (not first-fail).
 	 */
 	submitToTournament: (runId: string, seasonId: string, methodologyId: string, freeParameterOverride: boolean) => typedError<TournamentSubmissionOutcome, string>(__TAURI_INVOKE("submit_to_tournament", { runId, seasonId, methodologyId, freeParameterOverride })),
+	/**
+	 *  IPC: render an MQL4 preview and pre-allocate a magic number.
+	 * 
+	 *  Returns a `GeneratePreview` with the absolute target path, magic number,
+	 *  write size in bytes, and the full rendered MQL4 source. The confirm modal
+	 *  displays these before the user clicks Write.
+	 * 
+	 *  **No file is written at this stage.**
+	 */
+	generatePreview: (traderId: string, traderName: string, methodologyId: string, paramValuesJson: string) => typedError<GeneratePreview, string>(__TAURI_INVOKE("generate_preview", { traderId, traderName, methodologyId, paramValuesJson })),
+	/**
+	 *  IPC: atomically write the pre-rendered EA to MT4/Experts/ and insert
+	 *  an `ea_files` audit row. Returns the new row id (UUIDv7 string).
+	 */
+	generateConfirm: (preview: GeneratePreview, traderId: string, methodologyId: string, eaFilename: string) => typedError<string, string>(__TAURI_INVOKE("generate_confirm", { preview, traderId, methodologyId, eaFilename })),
+	/**
+	 *  IPC: revoke a pre-allocated magic number (Cancel path). The cancelled
+	 *  magic slot is soft-deleted and never reused — the next generate attempt
+	 *  allocates MAX(magic)+1.
+	 */
+	generateCancel: (magic: number) => typedError<null, string>(__TAURI_INVOKE("generate_cancel", { magic })),
+	/**
+	 *  IPC: on-demand re-scan of MT4/Experts/ for externally-authored EAs.
+	 * 
+	 *  Extracts `magic = N` literals from every `.mq4` in the configured
+	 *  MT4/Experts/ directory (hardened: 2 MiB limit, 500 ms timeout, symlink
+	 *  refusal, malformed-tolerant) and reserves found values in the
+	 *  `magic_numbers` table so the Phalanx allocator skips them.
+	 * 
+	 *  Returns a `PreScanReport` summary. Idempotent — safe to call multiple times.
+	 */
+	runMagicPreScan: () => typedError<PreScanReport, string>(__TAURI_INVOKE("run_magic_pre_scan")),
 };
 
 /* Types */
@@ -421,6 +453,24 @@ export type EquityPointKind =
 export type Family = "smc" | "ict" | "snr-mtf-tl" | "wyckoff" | "donchian" | "bollinger-mr" | "ema-ribbon" | "harmonic" | "stat-arb" | "engulfing" | "gap-go";
 
 /**
+ *  Preview result returned by `generate_preview` and passed to the confirm
+ *  modal. The magic is already allocated; the user either confirms (write)
+ *  or cancels (revoke).
+ */
+export type GeneratePreview = {
+	// Absolute, canonicalised target path (e.g. `C:\...\MT4\Experts\EA_Alice_donchian-breakout-baseline.mq4`).
+	absolute_write_path: string,
+	// Pre-allocated magic number. Shown in the confirm modal.
+	magic_number: number,
+	// Byte count of `rendered_mql4`. Shown in the confirm modal.
+	write_size_bytes: number,
+	// Full rendered MQL4 source, including the Compliance metadata header.
+	rendered_mql4: string,
+	// SHA-256 fingerprint of the `TraderSpec`.
+	fingerprint: string,
+};
+
+/**
  *  Service-layer outcome — what the Tauri command returns to the UI.
  * 
  *  `Stored` is the happy path; `AlreadyImported` is the dedup short-
@@ -585,7 +635,43 @@ export type Parameter = {
 	description?: string | null,
 };
 
-export type ParameterKind = "int" | "float" | "bool" | "enum";
+export type ParameterKind = "int" | "float" | "bool" | "enum" | 
+/**
+ *  A variable that flows into an MQL4 `shift` position. The methodology
+ *  JSON Schema enforces `integer-only + min >= 1` at validation time,
+ *  preventing Tera template authors from piping a free-form string or
+ *  float into a shift slot. v1 ADD-ONLY extension per CONTEXT.md
+ *  §Decisions (Phase 0 FROZEN-schema contract preserved — schema_version
+ *  stays at 1). Defined in Plan 03-01 Task 1.
+ */
+"shift_literal";
+
+/**
+ *  Outcome summary from one pre-scan run.
+ * 
+ *  Derives `Serialize` + `specta::Type` so it can be returned from the
+ *  `run_magic_pre_scan` Tauri command via the IPC boundary.
+ */
+export type PreScanReport = {
+	// Number of `.mq4` files successfully read + parsed.
+	files_scanned: number,
+	// Number of files skipped because they exceeded `MAX_FILE_BYTES`.
+	files_skipped_too_large: number,
+	// Number of files skipped due to malformed UTF-8 or read error.
+	files_skipped_malformed: number,
+	// Number of files skipped because they exceeded `PER_FILE_TIMEOUT_MS`.
+	files_skipped_timeout: number,
+	/**
+	 *  All numeric magic literals found across all parsed files (before
+	 *  namespace filtering).
+	 */
+	magics_found: number[],
+	/**
+	 *  Number of rows actually inserted into `magic_numbers` (after
+	 *  namespace + duplicate filtering by `reserve_external`).
+	 */
+	magics_reserved: number,
+};
 
 /**
  *  Optional authored hints about expected risk profile. The scorer can

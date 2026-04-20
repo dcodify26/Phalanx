@@ -88,7 +88,7 @@ pub enum RepositoryError {
 
 // ── Phase 03 re-exports ───────────────────────────────────────────────────────
 pub use magic_numbers::{MagicAllocator, EXHAUSTION_WARN_THRESHOLD, NAMESPACE_MAX, NAMESPACE_MIN};
-pub use ea_files::{EaFileInput, EaFileRow, get_ea_file, insert_ea_file, list_ea_files_for_trader, soft_delete_ea_file};
+pub use ea_files::{EaFileInput, EaFileRow, get_ea_file, insert_ea_file, list_ea_files_for_trader, soft_delete_ea_file, soft_delete_ea_file_by_path};
 
 /// Open the Phalanx SQLite store at `<storage_dir>/phalanx.db`,
 /// applying init pragmas + migrations. Idempotent — re-running on an

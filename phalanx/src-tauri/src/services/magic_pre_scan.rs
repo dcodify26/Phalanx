@@ -45,7 +45,10 @@ fn magic_regex() -> &'static Regex {
 }
 
 /// Outcome summary from one pre-scan run.
-#[derive(Debug, Default)]
+///
+/// Derives `Serialize` + `specta::Type` so it can be returned from the
+/// `run_magic_pre_scan` Tauri command via the IPC boundary.
+#[derive(Debug, Default, serde::Serialize, serde::Deserialize, specta::Type)]
 pub struct PreScanReport {
     /// Number of `.mq4` files successfully read + parsed.
     pub files_scanned: usize,

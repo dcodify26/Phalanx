@@ -214,3 +214,27 @@ pub async fn soft_delete_ea_file(pool: &SqlitePool, id: &str) -> Result<(), Repo
 
     Ok(())
 }
+
+/// Soft-delete any active (non-deleted) EA file row by its write_path.
+///
+/// Used before a `generate_confirm` overwrite so the partial UNIQUE index
+/// `ix_ea_files_active_path` (WHERE deleted_at IS NULL) doesn't block the
+/// new insert. The old row is preserved as a soft-deleted history record.
+///
+/// Safe to call even if no active row exists for this path — 0 rows affected,
+/// no error returned.
+pub async fn soft_delete_ea_file_by_path(
+    pool: &SqlitePool,
+    write_path: &str,
+) -> Result<(), RepositoryError> {
+    sqlx::query(
+        "UPDATE ea_files \
+         SET deleted_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') \
+         WHERE write_path = ? AND deleted_at IS NULL",
+    )
+    .bind(write_path)
+    .execute(pool)
+    .await?;
+
+    Ok(())
+}

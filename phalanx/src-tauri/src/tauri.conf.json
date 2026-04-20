@@ -49,6 +49,7 @@
       "../../methodologies/bollinger-mean-reversion.v1.yaml",
       "../../methodologies/ema-ribbon-trend.v1.yaml",
       "../../methodologies/harmonic-bat-pattern.v1.yaml",
+      "../../templates/mql4/_macros.tera",
       "../../templates/mql4/donchian-breakout-baseline.v1.tera",
       "../../templates/mql4/smc-order-blocks.v1.tera",
       "../../templates/mql4/ict-silver-bullet.v1.tera",
