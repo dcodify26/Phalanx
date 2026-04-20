@@ -239,3 +239,135 @@ fn assert_template_exists_err_for_missing_file() {
         other => panic!("expected TemplateMissing, got: {other:?}"),
     }
 }
+
+// ─── Plan 02-01 Task 2: per-starter-methodology validation ─────────────
+//
+// Defense in depth — every starter methodology must validate against the
+// FROZEN schema at build time. If a future schema author drifts the
+// schema OR a methodology author drifts a YAML field, this catches the
+// mismatch before the runtime smoke check fires. Same `include_str!`
+// pattern as `sample_validates`.
+
+const SMC_ORDER_BLOCKS: &str =
+    include_str!("../../../../methodologies/smc-order-blocks.v1.yaml");
+const ICT_SILVER_BULLET: &str =
+    include_str!("../../../../methodologies/ict-silver-bullet.v1.yaml");
+const MALAYSIAN_SNR_MTF_TL: &str =
+    include_str!("../../../../methodologies/malaysian-snr-mtf-tl.v1.yaml");
+const WYCKOFF_SPRING_UPTHRUST: &str =
+    include_str!("../../../../methodologies/wyckoff-spring-upthrust.v1.yaml");
+const BOLLINGER_MEAN_REVERSION: &str =
+    include_str!("../../../../methodologies/bollinger-mean-reversion.v1.yaml");
+const EMA_RIBBON_TREND: &str =
+    include_str!("../../../../methodologies/ema-ribbon-trend.v1.yaml");
+const HARMONIC_BAT_PATTERN: &str =
+    include_str!("../../../../methodologies/harmonic-bat-pattern.v1.yaml");
+
+fn templates_dir() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("..")
+        .join("..")
+        .join("..")
+        .join("templates")
+        .join("mql4")
+}
+
+fn assert_starter_methodology_valid(
+    yaml: &str,
+    expected_id: &str,
+    expected_template: &str,
+    expected_family: Family,
+) {
+    let v = validator();
+    let m = v
+        .validate(yaml)
+        .unwrap_or_else(|e| panic!("starter '{expected_id}' must validate: {e}"));
+    assert_eq!(m.id, expected_id);
+    assert_eq!(m.template, expected_template);
+    assert_eq!(m.family, expected_family);
+    assert_eq!(m.schema_version, 1);
+    // Free-parameter cap (TOURN-08 default — methodologies must keep ≤5
+    // parameters without an override flag; starters all stay under).
+    assert!(
+        m.parameters.len() <= 5,
+        "starter '{expected_id}' has {} parameters, max 5 without override",
+        m.parameters.len()
+    );
+    assert!(
+        !m.citations.is_empty(),
+        "starter '{expected_id}' must have at least one citation",
+    );
+    // Template existence — Phase 3 generator depends on this.
+    v.assert_template_exists(&m, &templates_dir())
+        .unwrap_or_else(|e| panic!("starter '{expected_id}' .tera missing: {e}"));
+}
+
+#[test]
+fn smc_order_blocks_validates() {
+    assert_starter_methodology_valid(
+        SMC_ORDER_BLOCKS,
+        "smc-order-blocks",
+        "smc-order-blocks.v1.tera",
+        Family::Smc,
+    );
+}
+
+#[test]
+fn ict_silver_bullet_validates() {
+    assert_starter_methodology_valid(
+        ICT_SILVER_BULLET,
+        "ict-silver-bullet",
+        "ict-silver-bullet.v1.tera",
+        Family::Ict,
+    );
+}
+
+#[test]
+fn malaysian_snr_mtf_tl_validates() {
+    assert_starter_methodology_valid(
+        MALAYSIAN_SNR_MTF_TL,
+        "malaysian-snr-mtf-tl",
+        "malaysian-snr-mtf-tl.v1.tera",
+        Family::SnrMtfTl,
+    );
+}
+
+#[test]
+fn wyckoff_spring_upthrust_validates() {
+    assert_starter_methodology_valid(
+        WYCKOFF_SPRING_UPTHRUST,
+        "wyckoff-spring-upthrust",
+        "wyckoff-spring-upthrust.v1.tera",
+        Family::Wyckoff,
+    );
+}
+
+#[test]
+fn bollinger_mean_reversion_validates() {
+    assert_starter_methodology_valid(
+        BOLLINGER_MEAN_REVERSION,
+        "bollinger-mean-reversion",
+        "bollinger-mean-reversion.v1.tera",
+        Family::BollingerMr,
+    );
+}
+
+#[test]
+fn ema_ribbon_trend_validates() {
+    assert_starter_methodology_valid(
+        EMA_RIBBON_TREND,
+        "ema-ribbon-trend",
+        "ema-ribbon-trend.v1.tera",
+        Family::EmaRibbon,
+    );
+}
+
+#[test]
+fn harmonic_bat_pattern_validates() {
+    assert_starter_methodology_valid(
+        HARMONIC_BAT_PATTERN,
+        "harmonic-bat-pattern",
+        "harmonic-bat-pattern.v1.tera",
+        Family::Harmonic,
+    );
+}

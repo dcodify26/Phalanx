@@ -254,48 +254,85 @@ fn bringup(app: &tauri::AppHandle) -> Result<AppState, AppError> {
 }
 
 /// Resource-resolved methodology smoke check (Plan 00-03 / METHOD-00 /
-/// Pitfall G).
+/// Pitfall G; expanded by Plan 02-01 Task 2 to iterate every bundled
+/// methodology).
 ///
 /// Proves three things at startup:
 ///   1. The bundled `_schema.v1.json` compiles as a valid Draft 2020-12
 ///      JSON Schema (already proven by `MethodologyValidator::from_embedded`,
 ///      but cheap to re-run here so a corrupt installer fails on launch).
-///   2. The bundled sample YAML still validates against the bundled
-///      schema. Defense in depth on top of the build-time `include_str!`
-///      test in `phalanx-methodology` — the bundle resource could be
+///   2. EVERY bundled `*.v1.yaml` validates against the bundled schema.
+///      Defense in depth on top of the build-time `include_str!`
+///      tests in `phalanx-methodology` — the bundle resources could be
 ///      replaced post-build without recompiling.
-///   3. The methodology's declared `template:` file exists in the
-///      bundled `templates/mql4/` directory (1:1 binding shape).
+///   3. Every methodology's declared `template:` file exists in the
+///      bundled `templates/mql4/` directory (1:1 binding shape per
+///      Plan 00-03).
 ///
-/// Resolves both via `app.path().resolve(.., BaseDirectory::Resource)`
-/// per Pitfall G — never construct paths by string, so dev vs production
+/// Resolves via `app.path().resolve(.., BaseDirectory::Resource)` per
+/// Pitfall G — never construct paths by string, so dev vs production
 /// resolution stays consistent.
+///
+/// Note: Plan 02-01 Task 3 wires the `MethodologyRegistry` into AppState
+/// and the registry's own load + reload pass already validates every
+/// YAML — but this smoke check stays in place because it runs BEFORE
+/// AppState is constructed (per the bringup ordering) AND it's a single
+/// fail-loud sentinel against a bundled-resource regression.
 fn methodology_smoke_check(app: &tauri::AppHandle) -> Result<(), AppError> {
     use tauri::path::BaseDirectory;
 
     let validator = phalanx_methodology::MethodologyValidator::from_embedded()?;
 
-    // Resolve the bundled sample YAML.
-    let sample_path = app
+    // Resolve the bundled methodologies/ + templates/mql4/ directories.
+    let methodologies_dir = app
         .path()
-        .resolve("methodologies/donchian-breakout-baseline.v1.yaml", BaseDirectory::Resource)?;
-
-    let yaml_text = std::fs::read_to_string(&sample_path)?;
-    let methodology = validator.validate(&yaml_text)?;
-
-    // Resolve the bundled .tera templates directory and assert the
-    // methodology's declared template lives there.
+        .resolve("methodologies", BaseDirectory::Resource)?;
     let templates_dir = app
         .path()
         .resolve("templates/mql4", BaseDirectory::Resource)?;
 
-    validator.assert_template_exists(&methodology, &templates_dir)?;
+    let mut count: u32 = 0;
+    for entry in std::fs::read_dir(&methodologies_dir)? {
+        let entry = entry?;
+        let path = entry.path();
+        if !path.is_file() {
+            continue;
+        }
+        let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
+            continue;
+        };
+        // Skip the schema sibling and any non-methodology asset.
+        if !name.ends_with(".v1.yaml") {
+            continue;
+        }
+        let yaml_text = std::fs::read_to_string(&path)?;
+        let methodology = validator.validate(&yaml_text).map_err(|e| {
+            tracing::error!(
+                file = %path.display(),
+                error = %e,
+                "bundled methodology failed schema validation",
+            );
+            e
+        })?;
+        validator
+            .assert_template_exists(&methodology, &templates_dir)
+            .map_err(|e| {
+                tracing::error!(
+                    file = %path.display(),
+                    template = %methodology.template,
+                    error = %e,
+                    "bundled methodology template missing",
+                );
+                e
+            })?;
+        count += 1;
+    }
 
     tracing::info!(
-        sample_path = %sample_path.display(),
+        methodologies_dir = %methodologies_dir.display(),
         templates_dir = %templates_dir.display(),
-        methodology_id = %methodology.id,
-        "methodology schema validated, sample loaded",
+        count,
+        "methodology smoke check passed for {count} bundled methodologies",
     );
 
     Ok(())

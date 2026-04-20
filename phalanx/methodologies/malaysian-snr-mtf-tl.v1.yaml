@@ -1,0 +1,29 @@
+schema_version: 1
+id: malaysian-snr-mtf-tl
+name: Malaysian SNR + MTF Trendline
+family: snr-mtf-tl
+description: |
+  Multi-timeframe support/resistance with trendline confluence. Anchor a
+  pivot lookback on the higher timeframe; require a wick-rejection
+  confirmation on the lower timeframe at the SNR + trendline confluence
+  point before entry. Inspired by the Malaysian retail trading community's
+  public materials (Diera Almira and similar educators); Phase 2 starter
+  methodology, MQL4 body filled in Phase 3.
+symbols: [XAUUSD, GBPJPY]
+timeframes: [H4, D1]
+parameters:
+  - { name: pivot_lookback, kind: int, default: 20, min: 5, max: 50, description: "Higher-timeframe bars scanned to anchor SNR pivots." }
+  - { name: confirmation_tf_step, kind: int, default: 2, min: 1, max: 3, description: "Number of timeframe steps DOWN from the anchor for entry confirmation (e.g. D1 anchor + step=2 = H1 confirm)." }
+  - { name: wick_rejection_pips, kind: float, default: 10.0, min: 5.0, max: 30.0, description: "Minimum wick-to-body ratio (in pips) at SNR for the rejection signal." }
+  - { name: risk_pct, kind: float, default: 1.0, min: 0.5, max: 1.5, description: "Risk percent of equity per trade." }
+template: malaysian-snr-mtf-tl.v1.tera
+citations:
+  - title: "Support and Resistance — Investopedia explainer"
+    url: "https://www.investopedia.com/trading/support-and-resistance-basics/"
+    kind: article
+  - title: "Multi-Timeframe Analysis — BabyPips primer"
+    url: "https://www.babypips.com/learn/forex/multiple-time-frame-analysis"
+    kind: article
+risk_hints:
+  expected_trades_per_month: { min: 4, max: 12 }
+  expected_drawdown_pct: { max: 22 }

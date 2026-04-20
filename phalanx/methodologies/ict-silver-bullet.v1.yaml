@@ -1,0 +1,27 @@
+schema_version: 1
+id: ict-silver-bullet
+name: ICT Silver Bullet
+family: ict
+description: |
+  ICT Silver Bullet session-based reversal — confine entries to a fixed
+  session window (typically the 10:00 NY open or 14:00 NY PM session)
+  and look for displacement followed by a fair-value-gap retracement.
+  Phase 2 starter methodology; MQL4 body filled in Phase 3.
+symbols: [EURUSD, GBPUSD, XAUUSD]
+timeframes: [M5, M15]
+parameters:
+  - { name: session_start_hour_utc, kind: int, default: 14, min: 13, max: 19, description: "UTC hour when the Silver Bullet window opens (14 = 10:00 NY DST, 18 = 14:00 NY DST)." }
+  - { name: session_len_min, kind: int, default: 60, min: 60, max: 90, description: "Length of the active session in minutes." }
+  - { name: fvg_min_pips, kind: float, default: 3.0, min: 1.0, max: 15.0, description: "Minimum fair-value-gap size to qualify the entry zone." }
+  - { name: risk_pct, kind: float, default: 0.5, min: 0.25, max: 1.0, description: "Risk percent of equity per trade." }
+template: ict-silver-bullet.v1.tera
+citations:
+  - title: "The Inner Circle Trader (ICT) — official YouTube channel"
+    url: "https://www.youtube.com/@InnerCircleTrader"
+    kind: video
+  - title: "Fair Value Gap — Investopedia explainer"
+    url: "https://www.investopedia.com/fair-value-gap-7494841"
+    kind: article
+risk_hints:
+  expected_trades_per_month: { min: 8, max: 20 }
+  expected_drawdown_pct: { max: 18 }

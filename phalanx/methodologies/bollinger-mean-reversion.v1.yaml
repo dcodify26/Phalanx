@@ -1,0 +1,28 @@
+schema_version: 1
+id: bollinger-mean-reversion
+name: Bollinger Band Mean Reversion
+family: bollinger-mr
+description: |
+  Classic mean-reversion: enter long when price pierces the lower
+  Bollinger band, short when it pierces the upper. Exit on a return to
+  the midline (SMA). Works best on range-bound symbols with stable
+  volatility regimes. Phase 2 starter methodology; MQL4 body filled
+  in Phase 3.
+symbols: [EURUSD, GBPUSD]
+timeframes: [M15, H1]
+parameters:
+  - { name: bb_period, kind: int, default: 20, min: 10, max: 50, description: "Bollinger Band period (SMA length)." }
+  - { name: bb_std_dev, kind: float, default: 2.0, min: 1.5, max: 3.0, description: "Standard deviations for the band offset." }
+  - { name: exit_at_midline, kind: bool, default: true, description: "Exit on touch of the midline (true) or opposite band (false)." }
+  - { name: risk_pct, kind: float, default: 1.0, min: 0.5, max: 1.5, description: "Risk percent of equity per trade." }
+template: bollinger-mean-reversion.v1.tera
+citations:
+  - title: "Bollinger Bands — official site by John Bollinger"
+    url: "https://www.bollingerbands.com/"
+    kind: article
+  - title: "Bollinger Bands — Investopedia explainer"
+    url: "https://www.investopedia.com/terms/b/bollingerbands.asp"
+    kind: article
+risk_hints:
+  expected_trades_per_month: { min: 8, max: 25 }
+  expected_drawdown_pct: { max: 18 }

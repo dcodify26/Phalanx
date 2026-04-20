@@ -1,0 +1,28 @@
+schema_version: 1
+id: ema-ribbon-trend
+name: EMA Ribbon Trend Following
+family: ema-ribbon
+description: |
+  Trade in the direction of an aligned exponential moving average ribbon
+  — a stack of EMAs from fast to slow that all slope the same direction
+  for a configurable confirmation window. Entry on pullback to the fast
+  EMA after alignment; exit on ribbon flip. Phase 2 starter methodology;
+  MQL4 body filled in Phase 3.
+symbols: [GBPJPY, XAUUSD]
+timeframes: [M30, H1, H4]
+parameters:
+  - { name: ema_fast, kind: int, default: 8, min: 5, max: 20, description: "Fast EMA period (entry trigger)." }
+  - { name: ema_slow, kind: int, default: 55, min: 20, max: 100, description: "Slow EMA period (trend filter)." }
+  - { name: ribbon_alignment_bars, kind: int, default: 3, min: 1, max: 10, description: "Consecutive bars all EMAs must hold the same slope direction." }
+  - { name: risk_pct, kind: float, default: 1.0, min: 0.5, max: 1.5, description: "Risk percent of equity per trade." }
+template: ema-ribbon-trend.v1.tera
+citations:
+  - title: "Exponential Moving Average (EMA) — Investopedia explainer"
+    url: "https://www.investopedia.com/terms/e/ema.asp"
+    kind: article
+  - title: "Moving Average Ribbon — Investopedia explainer"
+    url: "https://www.investopedia.com/terms/m/movingaverageribbon.asp"
+    kind: article
+risk_hints:
+  expected_trades_per_month: { min: 4, max: 15 }
+  expected_drawdown_pct: { max: 25 }

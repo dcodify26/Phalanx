@@ -1,0 +1,28 @@
+schema_version: 1
+id: wyckoff-spring-upthrust
+name: Wyckoff Spring / Upthrust
+family: wyckoff
+description: |
+  Trade Wyckoff accumulation/distribution range failure tests — a
+  spring (false breakdown of accumulation support followed by reversal)
+  goes long; an upthrust (false breakout of distribution resistance
+  followed by reversal) goes short. Volume confirmation optional.
+  Phase 2 starter methodology; MQL4 body filled in Phase 3.
+symbols: [EURUSD, GBPUSD, XAUUSD]
+timeframes: [H1, H4, D1]
+parameters:
+  - { name: range_min_bars, kind: int, default: 40, min: 20, max: 100, description: "Minimum bars in the trading range before a spring/upthrust qualifies." }
+  - { name: spring_threshold_pips, kind: float, default: 20.0, min: 5.0, max: 50.0, description: "Maximum penetration depth (in pips) before reversal must commit." }
+  - { name: volume_confirmation, kind: bool, default: true, description: "Require volume to spike on the spring/upthrust bar." }
+  - { name: risk_pct, kind: float, default: 1.0, min: 0.5, max: 1.5, description: "Risk percent of equity per trade." }
+template: wyckoff-spring-upthrust.v1.tera
+citations:
+  - title: "Wyckoff Method — Wikipedia overview"
+    url: "https://en.wikipedia.org/wiki/Richard_Wyckoff"
+    kind: article
+  - title: "Wyckoff Spring & Upthrust — Investopedia explainer"
+    url: "https://www.investopedia.com/articles/active-trading/070815/four-clues-find-winning-trades-wyckoff-method.asp"
+    kind: article
+risk_hints:
+  expected_trades_per_month: { min: 3, max: 10 }
+  expected_drawdown_pct: { max: 22 }

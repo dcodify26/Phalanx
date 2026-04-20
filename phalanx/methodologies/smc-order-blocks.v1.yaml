@@ -1,0 +1,29 @@
+schema_version: 1
+id: smc-order-blocks
+name: SMC Order Blocks
+family: smc
+description: |
+  Smart Money Concepts order-block entries. Identify the last bullish
+  (or bearish) candle before a displacement move that breaks structure;
+  enter on retest of the resulting order block, with stop beyond the
+  block boundary. Inspired by the Inner Circle Trader / SMC public
+  literature; bundled as a Phase 2 starter methodology, MQL4 body
+  filled in Phase 3.
+symbols: [XAUUSD, EURUSD, GBPUSD]
+timeframes: [M15, H1, H4]
+parameters:
+  - { name: order_block_lookback, kind: int, default: 30, min: 10, max: 100, description: "Bars scanned for the last opposite-color candle before displacement." }
+  - { name: displacement_pips, kind: float, default: 15.0, min: 5.0, max: 50.0, description: "Minimum displacement (in pips) required to qualify the candle as an order block." }
+  - { name: risk_pct, kind: float, default: 1.0, min: 0.5, max: 2.0, description: "Risk percent of equity per trade." }
+  - { name: max_concurrent, kind: int, default: 1, min: 1, max: 3, description: "Maximum simultaneously open positions." }
+template: smc-order-blocks.v1.tera
+citations:
+  - title: "Order Block — Investopedia explainer"
+    url: "https://www.investopedia.com/order-block-definition-7494842"
+    kind: article
+  - title: "The Inner Circle Trader (ICT) — official YouTube channel"
+    url: "https://www.youtube.com/@InnerCircleTrader"
+    kind: video
+risk_hints:
+  expected_trades_per_month: { min: 6, max: 20 }
+  expected_drawdown_pct: { max: 20 }
