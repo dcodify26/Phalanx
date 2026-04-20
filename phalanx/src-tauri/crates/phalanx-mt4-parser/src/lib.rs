@@ -151,3 +151,97 @@ pub fn parse_report(bytes: &[u8]) -> Result<ParsedReport, ParserError> {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Minimal end-to-end smoke: a 2-round-trip fixture exercises every
+    /// stage in `parse_report` and asserts ParsedReport::Single is the
+    /// returned variant. The full broker-fixture matrix lives in
+    /// `tests/snapshot.rs` (Task 3).
+    #[test]
+    fn parse_report_end_to_end_minimal_fixture() {
+        let html = r#"<html><head><meta charset="utf-8"></head><body>
+        <table>
+          <tr><td colspan="6"><b>Strategy Tester Report</b></td></tr>
+          <tr><td colspan="6">Phalanx Sample EA</td></tr>
+          <tr><td colspan="6">Test Broker-Demo (Build 1380)</td></tr>
+          <tr><td>Symbol</td><td colspan="5">EURUSD (Euro vs US Dollar)</td></tr>
+          <tr><td>Period</td><td colspan="5">1 Hour (H1) 2024.01.01 00:00 - 2024.06.30 23:59</td></tr>
+          <tr><td>Bars in test</td><td>1000</td><td>Ticks modelled</td><td>1000</td><td>Modelling quality</td><td>99.00%</td></tr>
+          <tr><td>Initial deposit</td><td colspan="5">10000.00</td></tr>
+          <tr><td>Spread</td><td colspan="5">Current</td></tr>
+          <tr><td>Total net profit</td><td>50.00</td><td>Gross profit</td><td>150.00</td><td>Gross loss</td><td>-100.00</td></tr>
+          <tr><td>Profit factor</td><td>1.50</td><td>Expected payoff</td><td>25.00</td></tr>
+          <tr><td>Absolute drawdown</td><td>0.00</td><td>Maximal drawdown</td><td>100.00 (1.00%)</td><td>Relative drawdown</td><td>1.00% (100.00)</td></tr>
+          <tr><td>Total trades</td><td>2</td><td>Short positions (won %)</td><td>0 (0.00%)</td><td>Long positions (won %)</td><td>2 (50.00%)</td></tr>
+        </table>
+        <table>
+          <tr><th>#</th><th>Time</th><th>Type</th><th>Order</th><th>Size</th><th>Price</th><th>S/L</th><th>T/P</th><th>Profit</th><th>Balance</th></tr>
+          <tr><td>1</td><td>2024.01.02 09:00</td><td>buy</td><td>1</td><td>0.10</td><td>1.0850</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td>2024.01.02 14:00</td><td>t/p</td><td>1</td><td>0.10</td><td>1.0900</td><td></td><td></td><td>150.00</td><td>10150.00</td></tr>
+          <tr><td>3</td><td>2024.01.03 09:00</td><td>buy</td><td>2</td><td>0.10</td><td>1.0900</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>4</td><td>2024.01.03 15:00</td><td>s/l</td><td>2</td><td>0.10</td><td>1.0800</td><td></td><td></td><td>-100.00</td><td>10050.00</td></tr>
+        </table>
+        </body></html>"#;
+        let parsed = parse_report(html.as_bytes()).expect("parse");
+        match parsed {
+            ParsedReport::Single(s) => {
+                assert_eq!(s.locale, Locale::Dot);
+                assert_eq!(s.header.symbol, "EURUSD");
+                assert_eq!(s.header.total_trades, 2);
+                assert_eq!(s.trades.len(), 2);
+                assert!(matches!(s.build, Mt4Build::Known { build: 1380 }));
+                assert!(s.broker.raw.contains("Test Broker-Demo"));
+                // Initial + 2*PreTrade + 2*PostTrade = 5
+                assert_eq!(s.equity.len(), 5);
+            }
+            other => panic!("expected Single, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn parse_report_routes_optimization_variant() {
+        let html = r#"<html><head><title>Optimisation Report</title></head>
+        <body>
+          <table>
+            <tr><th>Pass</th><th>Profit</th><th>Total trades</th><th>Risk</th><th>ATRPeriod</th></tr>
+            <tr><td>1</td><td>123.45</td><td>50</td><td>1.0</td><td>14</td></tr>
+            <tr><td>2</td><td>234.56</td><td>40</td><td>2.0</td><td>21</td></tr>
+          </table>
+        </body></html>"#;
+        let parsed = parse_report(html.as_bytes()).expect("parse");
+        match parsed {
+            ParsedReport::Optimization(o) => {
+                assert!(o.summary.parameter_set_count >= 2);
+            }
+            other => panic!("expected Optimization, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn parse_report_fires_trade_count_mismatch() {
+        // header.total_trades = 10 but only 2 trade rows present.
+        let html = r#"<html><body>
+        <table>
+          <tr><td>Symbol</td><td colspan="5">EURUSD</td></tr>
+          <tr><td>Period</td><td colspan="5">H1 2024.01.01 00:00 - 2024.06.30 23:59</td></tr>
+          <tr><td>Bars in test</td><td>1000</td><td>Ticks modelled</td><td>1000</td><td>Modelling quality</td><td>99.00%</td></tr>
+          <tr><td>Initial deposit</td><td colspan="5">10000.00</td></tr>
+          <tr><td>Spread</td><td colspan="5">Current</td></tr>
+          <tr><td>Total net profit</td><td>50.00</td><td>Gross profit</td><td>150.00</td><td>Gross loss</td><td>-100.00</td></tr>
+          <tr><td>Profit factor</td><td>1.50</td><td>Expected payoff</td><td>25.00</td></tr>
+          <tr><td>Absolute drawdown</td><td>0.00</td><td>Maximal drawdown</td><td>100.00 (1.00%)</td><td>Relative drawdown</td><td>1.00% (100.00)</td></tr>
+          <tr><td>Total trades</td><td>10</td></tr>
+        </table>
+        <table>
+          <tr><th>#</th><th>Time</th><th>Type</th><th>Order</th><th>Size</th><th>Price</th><th>S/L</th><th>T/P</th><th>Profit</th><th>Balance</th></tr>
+          <tr><td>1</td><td>2024.01.02 09:00</td><td>buy</td><td>1</td><td>0.10</td><td>1.0850</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td>2024.01.02 14:00</td><td>t/p</td><td>1</td><td>0.10</td><td>1.0900</td><td></td><td></td><td>50.00</td><td>10050.00</td></tr>
+        </table>
+        </body></html>"#;
+        let err = parse_report(html.as_bytes()).expect_err("expected mismatch");
+        assert!(matches!(err, ParserError::TradeCountMismatch { .. }), "{err:?}");
+    }
+}
