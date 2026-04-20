@@ -9,6 +9,7 @@ import type { BacktestRunDetail } from "@/ipc/bindings";
 import { useState } from "react";
 import { EquityCurveChart } from "./EquityCurveChart";
 import { ModellingQualityBadge } from "./ModellingQualityBadge";
+import { ScoreBreakdownPanel } from "./ScoreBreakdownPanel";
 import { TradeList } from "./TradeList";
 
 export interface ReportDetailProps {
@@ -111,6 +112,11 @@ export function ReportDetail({ detail, floor }: ReportDetailProps) {
         <SummaryCard detail={detail} />
         <EquityCurveChart points={detail.equity_points} fullScreen={fullScreen} />
       </section>
+      {/* Plan 02-04: Score Breakdown panel embedded below the equity chart. */}
+      <section className="phalanx-report-detail__score">
+        <ScoreBreakdownPanel runId={summary.id} />
+      </section>
+
       {!fullScreen && (
         <section className="phalanx-report-detail__bottom">
           <TradeList trades={detail.trades} />

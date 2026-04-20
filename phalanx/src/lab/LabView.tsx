@@ -12,14 +12,16 @@
  * so the user lands in the detail view immediately.
  */
 import { commands } from "@/ipc/bindings";
-import { useQuery } from "@tanstack/react-query";
-import { useCallback, useState } from "react";
+import type { ScoreCompletePayload } from "@/ipc/bindings";
+import { listen } from "@tauri-apps/api/event";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useEffect, useState } from "react";
 import { DropZone } from "./DropZone";
 import { Leaderboard } from "./Leaderboard";
 import { ModellingQualityBadge } from "./ModellingQualityBadge";
 import { ProgressIndicator } from "./ProgressIndicator";
 import { ReportDetail } from "./ReportDetail";
-import { classifyIngestError } from "./types";
+import { SCORE_COMPLETE_EVENT, classifyIngestError } from "./types";
 import { useImportedReports } from "./useImportedReports";
 import { useIngestReport } from "./useIngestReport";
 import { useReportDetail } from "./useReportDetail";
@@ -30,6 +32,27 @@ export function LabView() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const reports = useImportedReports();
   const detail = useReportDetail(selectedId);
+  const queryClient = useQueryClient();
+
+  // Singleton score-complete listener. When eager scoring finishes for
+  // any run, invalidate both the breakdown query and the imports list
+  // so the leaderboard score column updates without polling.
+  useEffect(() => {
+    let unlisten: (() => void) | null = null;
+
+    listen<ScoreCompletePayload>(SCORE_COMPLETE_EVENT, (event) => {
+      const payload = event.payload;
+      queryClient.invalidateQueries({ queryKey: ["score-breakdown", payload.run_id] });
+      queryClient.invalidateQueries({ queryKey: ["imported-reports"] });
+    }).then((fn) => {
+      unlisten = fn;
+    });
+
+    return () => {
+      unlisten?.();
+    };
+  }, [queryClient]);
+
   const floorQ = useQuery<number, Error>({
     queryKey: ["mq-floor"],
     queryFn: async () => {

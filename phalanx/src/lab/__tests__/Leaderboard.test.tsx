@@ -1,4 +1,9 @@
+/**
+ * Plan 01-04 — Leaderboard tests.
+ * Plan 02-04 — wrapped in QueryClientProvider because ScoreCell now uses useQuery.
+ */
 import type { BacktestRunSummary } from "@/ipc/bindings";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
@@ -21,17 +26,26 @@ function makeRow(overrides: Partial<BacktestRunSummary> = {}): BacktestRunSummar
   };
 }
 
+function makeClient() {
+  return new QueryClient({
+    defaultOptions: { queries: { retry: false, staleTime: 0 } },
+  });
+}
+
+function renderLeaderboard(
+  props: Omit<React.ComponentProps<typeof Leaderboard>, "BadgeComponent">,
+) {
+  const client = makeClient();
+  return render(
+    <QueryClientProvider client={client}>
+      <Leaderboard {...props} BadgeComponent={ModellingQualityBadge} />
+    </QueryClientProvider>,
+  );
+}
+
 describe("Leaderboard — single-row-per-report table", () => {
   test("empty array renders the empty-state pitch", () => {
-    render(
-      <Leaderboard
-        rows={[]}
-        floor={90}
-        selectedId={null}
-        onSelect={() => {}}
-        BadgeComponent={ModellingQualityBadge}
-      />,
-    );
+    renderLeaderboard({ rows: [], floor: 90, selectedId: null, onSelect: () => {} });
     expect(screen.getByTestId("leaderboard-empty")).toHaveTextContent(
       /No reports imported yet/,
     );
@@ -43,15 +57,7 @@ describe("Leaderboard — single-row-per-report table", () => {
       makeRow({ id: "r2", broker_label: "Pepperstone-Demo", modelling_quality_pct: 50 }),
       makeRow({ id: "r3", broker_label: "Exness-Demo", modelling_quality_pct: 15 }),
     ];
-    render(
-      <Leaderboard
-        rows={rows}
-        floor={90}
-        selectedId={null}
-        onSelect={() => {}}
-        BadgeComponent={ModellingQualityBadge}
-      />,
-    );
+    renderLeaderboard({ rows, floor: 90, selectedId: null, onSelect: () => {} });
     const renderedRows = screen.getAllByTestId("leaderboard-row");
     expect(renderedRows).toHaveLength(3);
     const badges = screen.getAllByTestId("modelling-quality-badge");
@@ -68,15 +74,7 @@ describe("Leaderboard — single-row-per-report table", () => {
       makeRow({ id: "row-b" }),
       makeRow({ id: "row-c" }),
     ];
-    render(
-      <Leaderboard
-        rows={rows}
-        floor={90}
-        selectedId={null}
-        onSelect={onSelect}
-        BadgeComponent={ModellingQualityBadge}
-      />,
-    );
+    renderLeaderboard({ rows, floor: 90, selectedId: null, onSelect });
     const renderedRows = screen.getAllByTestId("leaderboard-row");
     await userEvent.click(renderedRows[1]!);
     expect(onSelect).toHaveBeenCalledWith("row-b");
@@ -84,15 +82,7 @@ describe("Leaderboard — single-row-per-report table", () => {
 
   test("selected row has data-selected=true", () => {
     const rows = [makeRow({ id: "row-a" }), makeRow({ id: "row-b" })];
-    render(
-      <Leaderboard
-        rows={rows}
-        floor={90}
-        selectedId="row-b"
-        onSelect={() => {}}
-        BadgeComponent={ModellingQualityBadge}
-      />,
-    );
+    renderLeaderboard({ rows, floor: 90, selectedId: "row-b", onSelect: () => {} });
     const renderedRows = screen.getAllByTestId("leaderboard-row");
     expect(renderedRows[0]!).toHaveAttribute("data-selected", "false");
     expect(renderedRows[1]!).toHaveAttribute("data-selected", "true");
@@ -100,15 +90,7 @@ describe("Leaderboard — single-row-per-report table", () => {
 
   test("renders the broker / symbol / trades / max DD columns", () => {
     const rows = [makeRow()];
-    render(
-      <Leaderboard
-        rows={rows}
-        floor={90}
-        selectedId={null}
-        onSelect={() => {}}
-        BadgeComponent={ModellingQualityBadge}
-      />,
-    );
+    renderLeaderboard({ rows, floor: 90, selectedId: null, onSelect: () => {} });
     expect(screen.getByText("IC Markets-Demo")).toBeInTheDocument();
     expect(screen.getByText("XAUUSD")).toBeInTheDocument();
     expect(screen.getByText("42")).toBeInTheDocument();

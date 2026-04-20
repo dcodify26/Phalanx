@@ -10,6 +10,7 @@
  */
 import type { BacktestRunSummary } from "@/ipc/bindings";
 import type { ComponentType } from "react";
+import { useScoreBreakdown } from "./useScoreBreakdown";
 
 export interface LeaderboardProps {
   rows: BacktestRunSummary[];
@@ -46,6 +47,47 @@ function fmtDate(iso: string): string {
   }
 }
 
+/** Per-row score cell. Uses useScoreBreakdown keyed by runId. */
+function ScoreCell({ runId }: { runId: string }) {
+  const query = useScoreBreakdown(runId);
+
+  if (query.isPending || query.data === undefined) {
+    return (
+      <span style={{ color: "#606060", fontStyle: "italic", fontSize: "0.75rem" }}>…</span>
+    );
+  }
+
+  if (query.data === null) {
+    return (
+      <span
+        style={{ color: "#606060", fontStyle: "italic", fontSize: "0.75rem" }}
+        data-testid="score-computing"
+        title="Score is being computed"
+      >
+        computing
+      </span>
+    );
+  }
+
+  const score = query.data.final_score;
+  if (score === null) {
+    return <span style={{ color: "#606060" }}>—</span>;
+  }
+
+  return (
+    <span
+      style={{
+        color: "var(--color-phalanx-gold, #c9a84a)",
+        fontVariantNumeric: "tabular-nums",
+        fontWeight: 600,
+      }}
+      data-testid="score-value"
+    >
+      {score.toFixed(3)}
+    </span>
+  );
+}
+
 export function Leaderboard({ rows, floor, selectedId, onSelect, BadgeComponent }: LeaderboardProps) {
   if (rows.length === 0) {
     return (
@@ -67,6 +109,7 @@ export function Leaderboard({ rows, floor, selectedId, onSelect, BadgeComponent 
             <th>Net Profit</th>
             <th>Trades</th>
             <th>Max DD</th>
+            <th>Score</th>
             <th>Imported</th>
           </tr>
         </thead>
@@ -97,6 +140,7 @@ export function Leaderboard({ rows, floor, selectedId, onSelect, BadgeComponent 
               <td>{fmtMoney(row.total_net_profit)}</td>
               <td>{row.total_trades}</td>
               <td>{fmtPct(row.maximal_drawdown_pct)}</td>
+              <td><ScoreCell runId={row.id} /></td>
               <td>{fmtDate(row.created_at)}</td>
             </tr>
           ))}

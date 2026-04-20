@@ -33,6 +33,17 @@ export type IngestProgress =
 /** Canonical Tauri event name for ingest progress (mirrors Rust const). */
 export const INGEST_PROGRESS_EVENT = "phalanx://ingest-progress";
 
+/**
+ * Plan 02-04 — Canonical Tauri event name for score-complete.
+ * Emitted by services::scoring::score_run_async when eager scoring
+ * finishes. The Lab leaderboard's TanStack Query listener invalidates
+ * ['score-breakdown', run_id] AND ['imported-reports'] on receipt.
+ *
+ * If you change this constant, change the Rust SCORE_COMPLETE_EVENT
+ * in the same commit.
+ */
+export const SCORE_COMPLETE_EVENT = "phalanx://score-complete";
+
 /** Known AppError reason substrings the UI substring-matches against. */
 export const APP_ERROR_REASONS = {
   tradeCountMismatch: "trade-count mismatch",
