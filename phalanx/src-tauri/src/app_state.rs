@@ -17,6 +17,7 @@ use std::sync::Arc;
 
 use phalanx_methodology::MethodologyRegistry;
 use sqlx::SqlitePool;
+use tokio::sync::Semaphore;
 use tracing_appender::non_blocking::WorkerGuard;
 
 use crate::config::Config;
@@ -32,6 +33,11 @@ pub struct AppState {
     /// so the registry can outlive AppState if it ever needs to be
     /// captured by a long-running task. Plan 02-01 Task 3.
     pub registry: Arc<MethodologyRegistry>,
+    /// Bounded concurrency for eager scoring (Plan 02-02 Task 3).
+    /// 4 permits — enough for a Phase 4 batch import without pinning all
+    /// CPU threads. Wrapped in `Arc` so `spawn_score_after_ingest` can
+    /// clone without cloning the whole AppState.
+    pub scoring_semaphore: Arc<Semaphore>,
     /// Lives for the app's lifetime so the non-blocking log writer
     /// can flush. Never read; never drop early.
     pub _log_guard: WorkerGuard,

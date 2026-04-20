@@ -3,8 +3,8 @@
 
 mod common;
 
-use common::{make_round_trip, make_smooth_equity};
-use phalanx_scoring::{BacktestReport, metrics};
+use common::make_smooth_equity;
+use phalanx_scoring::metrics;
 
 // ── Test 1 ───────────────────────────────────────────────────────────
 #[test]
@@ -142,8 +142,7 @@ fn ulcer_index_of_no_drawdown_curve_equals_zero() {
 fn monthly_consistency_higher_for_stable_months() {
     // 12 months of equal profit → high consistency
     // vs 1 spike month + 11 zero months → low consistency
-    use phalanx_domain::backtest::{Operation, EquityPointKind, TradeKind};
-    use phalanx_domain::backtest::EquityPoint;
+    use phalanx_domain::backtest::{Operation, TradeKind};
     use rust_decimal::Decimal;
     use std::str::FromStr;
     use chrono::NaiveDateTime;
@@ -154,7 +153,7 @@ fn monthly_consistency_higher_for_stable_months() {
     // Stable: one trade per month for 12 months, each with profit=100
     let stable_trades: Vec<_> = (0u32..12)
         .map(|i| {
-            let month = (i + 1).max(1).min(12);
+            let month = (i + 1).clamp(1, 12);
             let open_time = format!("2024-{:02}-05T09:00:00", month);
             let close_time = format!("2024-{:02}-05T14:00:00", month);
             let open = Operation {

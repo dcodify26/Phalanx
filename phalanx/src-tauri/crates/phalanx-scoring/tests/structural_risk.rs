@@ -108,7 +108,6 @@ fn martingale_detector_passes_pyramiding_after_wins() {
 // ── Test 9 ───────────────────────────────────────────────────────────
 #[test]
 fn grid_detector_flags_5_orders_within_10pct_band_no_sl() {
-    use chrono::NaiveDateTime;
     // 5 trades opened within the same 24-hour window, all within ±10% of
     // a centre price, and none have a stop-loss → grid
     let base_price = 2000.0_f64;

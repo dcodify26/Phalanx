@@ -6,6 +6,11 @@
 //! should score well), and individual builder methods allow overriding
 //! specific fields.
 
+// Not every integration test binary uses every helper — allow unused items
+// in this shared module without having to annotate each individually.
+#![allow(dead_code)]
+#![allow(unused_imports)]
+
 use chrono::NaiveDateTime;
 use phalanx_domain::backtest::{
     BrokerLabel, EquityPoint, EquityPointKind, Locale, Mt4Build, Operation, SummaryMetrics, Trade,

@@ -77,6 +77,10 @@ export const commands = {
 	 *  `phalanx://ingest-progress` events at each stage transition. Returns
 	 *  the new row's ID (or the existing row's ID if dedup'd by source
 	 *  hash).
+	 * 
+	 *  After a successful `Stored { kind: Single }` outcome, fires eager
+	 *  scoring off the ingest critical path via `scoring::spawn_score_after_ingest`.
+	 *  Optimization runs are not scored (no equity curve).
 	 */
 	ingestReport: (filePath: string) => typedError<IngestOutcome, string>(__TAURI_INVOKE("ingest_report", { filePath })),
 	/**
@@ -156,9 +160,130 @@ export const commands = {
 	 *  editor can surface inline.
 	 */
 	validateMethodologyText: (yamlText: string) => typedError<Methodology, string>(__TAURI_INVOKE("validate_methodology_text", { yamlText })),
+	/**
+	 *  IPC: fetch the latest score breakdown for a backtest run.
+	 * 
+	 *  Returns `None` if:
+	 *    - The run_id is unknown.
+	 *    - Eager scoring hasn't completed yet (fire-and-forget from ingest).
+	 *    - The score row was soft-deleted.
+	 * 
+	 *  Plan 02-04 wires this to the Lab leaderboard's row-click detail panel.
+	 */
+	getScoreBreakdown: (runId: string) => typedError<{
+	score_id: string,
+	run_id: string,
+	formula_version: number,
+	mode: string,
+	outcome: string,
+	is_score: number | null,
+	final_score: number | null,
+	/**
+	 *  Raw JSON blob — the full `ScoreBreakdown` or rejection details
+	 *  serialised by the scoring service. The frontend parses this to
+	 *  surface per-component weights, structural filter pass/fail, etc.
+	 */
+	breakdown_json: string,
+	structural_filter_passed: boolean | null,
+	created_at: string,
+} | null, string>(__TAURI_INVOKE("get_score_breakdown", { runId })),
+	/**
+	 *  Type-marker so specta emits `ScoreCompletePayload` in `bindings.ts`.
+	 *  The actual payload is emitted by `services::scoring::score_run_async`
+	 *  via `app.emit("phalanx://score-complete", ...)`. Never called at
+	 *  runtime; exists only to force type generation.
+	 */
+	scoreCompleteTypeMarker: () => typedError<{
+	// The backtest run that was scored.
+	run_id: string,
+	// The newly-created score row id.
+	score_id: string,
+	// `true` if structural filter passed, `false` if failed.
+	structural_filter_passed: boolean,
+} | null, string>(__TAURI_INVOKE("_score_complete_type_marker")),
+	/**
+	 *  Create a new tournament season.
+	 * 
+	 *  Returns the new season's UUID string.
+	 */
+	createSeason: (request: CreateSeasonRequest) => typedError<string, string>(__TAURI_INVOKE("create_season", { request })),
+	/**
+	 *  List all non-deleted tournament seasons.
+	 * 
+	 *  Each item in the returned vec includes the derived `current_phase`
+	 *  (computed by folding `season_transitions` — not stored directly).
+	 */
+	listSeasons: () => typedError<SeasonView[], string>(__TAURI_INVOKE("list_seasons")),
+	/**
+	 *  Fetch the full state for one season.
+	 * 
+	 *  Returns the season metadata, derived current phase, the last 50
+	 *  transitions (oldest-first for timeline display), and the last 50
+	 *  audit rows (newest-first).
+	 */
+	getSeasonState: (seasonId: string) => typedError<SeasonStateView, string>(__TAURI_INVOKE("get_season_state", { seasonId })),
+	/**
+	 *  Advance a season to the next phase.
+	 * 
+	 *  `intent` must be a valid `AdvanceIntent` for the current phase;
+	 *  invalid transitions return an `AppError::Tournament` with a message
+	 *  that names the `(from, intent)` pair.
+	 * 
+	 *  On success, returns the new `SeasonPhase`. A transition row + an
+	 *  audit row are written atomically.
+	 */
+	advanceSeason: (seasonId: string, intent: AdvanceIntent, actor: string, notes: string | null) => typedError<SeasonPhase, string>(__TAURI_INVOKE("advance_season", { seasonId, intent, actor, notes })),
+	/**
+	 *  Submit a backtest run to a tournament season.
+	 * 
+	 *  Runs the full gate pipeline:
+	 *    1. Modelling quality ≥ floor
+	 *    2. Spread > 0
+	 *    3. ≥ 200 round-trip trades
+	 *    4. Structural risk filter pass (martingale / grid / asymmetric payoff)
+	 *    5. Symbol in season's locked set
+	 *    6. Free-parameter cap (≤ 5 unless `free_parameter_override = true`)
+	 *    7. Sensitivity holds (Phase 2 always passes; Phase 4 wires real check)
+	 * 
+	 *  Returns `TournamentSubmissionOutcome::Accepted { final_score }` on pass,
+	 *  or `TournamentSubmissionOutcome::Rejected { rejections }` with ALL
+	 *  gate failures collected (not first-fail).
+	 */
+	submitToTournament: (runId: string, seasonId: string, methodologyId: string, freeParameterOverride: boolean) => typedError<TournamentSubmissionOutcome, string>(__TAURI_INVOKE("submit_to_tournament", { runId, seasonId, methodologyId, freeParameterOverride })),
 };
 
 /* Types */
+/**
+ *  The intent behind a phase transition request.
+ * 
+ *  Each variant names the ACTION being taken, not the destination phase —
+ *  this keeps the advance() call self-documenting at call sites.
+ */
+export type AdvanceIntent = 
+// Close submission window → move to Backtesting.
+"close_submissions" | 
+// All backtests run → move to Judging.
+"finish_backtests" | 
+// Open judging window → move to Top3Selection.
+"open_judging" | 
+// Top 3 selected → move to ForwardTest.
+"select_top3" | 
+// Forward-test account attached → move to Settlement.
+"attach_forward_test" | 
+// Season settled → move to Settlement (final state).
+"settle" | 
+// Reopen a settled season for a new cycle.
+"reopen";
+
+// One audit row for IPC.
+export type AuditView = {
+	id: string,
+	at: string,
+	actor: string,
+	kind: string,
+	detail_json: string,
+};
+
 /**
  *  Full payload for the report-detail view (Plan 01-04). Carries the
  *  summary fields used on the leaderboard PLUS the trade list +
@@ -223,6 +348,22 @@ export type Citation = {
 };
 
 export type CitationKind = "video" | "book" | "article" | "pdf" | "thread";
+
+// Request body for `create_season`.
+export type CreateSeasonRequest = {
+	name: string,
+	// JSON-serialised `Vec<String>` of MT4 symbol codes.
+	locked_symbols_json: string,
+	is_window_start: string,
+	is_window_end: string,
+	oos_window_start: string,
+	oos_window_end: string,
+	wfo_train_months: number,
+	wfo_test_months: number,
+	wfo_step_months: number,
+	free_parameter_cap: number,
+	modelling_quality_floor_pct: number,
+};
 
 /**
  *  Typed payload for Plan 00-05's `confirm_demo_broker` Tauri command.
@@ -457,6 +598,92 @@ export type RiskHints = {
 };
 
 /**
+ *  Full score breakdown view returned to the frontend for Plan 02-04's
+ *  breakdown panel. Wraps the score row + parsed breakdown so the UI
+ *  gets typed access to each component.
+ * 
+ *  `breakdown_json` is included verbatim so the frontend can deserialise
+ *  the nested `ScoreBreakdown` object — the Plan 02-04 React layer will
+ *  parse it via `JSON.parse`. Once Plan 02-04 is built, this field may
+ *  be replaced with a fully typed `ScoreBreakdown` TS type generated by
+ *  specta (since `phalanx_scoring::ScoreBreakdown` derives `specta::Type`
+ *  and is re-exported through the scoring command). For Plan 02-02 the
+ *  JSON string is the minimal contract.
+ */
+export type ScoreBreakdownView = {
+	score_id: string,
+	run_id: string,
+	formula_version: number,
+	mode: string,
+	outcome: string,
+	is_score: number | null,
+	final_score: number | null,
+	/**
+	 *  Raw JSON blob — the full `ScoreBreakdown` or rejection details
+	 *  serialised by the scoring service. The frontend parses this to
+	 *  surface per-component weights, structural filter pass/fail, etc.
+	 */
+	breakdown_json: string,
+	structural_filter_passed: boolean | null,
+	created_at: string,
+};
+
+/**
+ *  Emitted on `phalanx://score-complete` when eager scoring finishes.
+ *  The frontend's TanStack Query listener invalidates the run list so
+ *  the leaderboard score column populates without polling.
+ */
+export type ScoreCompletePayload = {
+	// The backtest run that was scored.
+	run_id: string,
+	// The newly-created score row id.
+	score_id: string,
+	// `true` if structural filter passed, `false` if failed.
+	structural_filter_passed: boolean,
+};
+
+/**
+ *  The distinct phases a tournament season can be in.
+ * 
+ *  Progression is strictly ordered except for the `Reopen` intent which
+ *  allows `Settlement → Submissions` for a new cycle on the same season.
+ */
+export type SeasonPhase = "submissions" | "backtesting" | "judging" | "top3_selection" | "forward_test" | "settlement";
+
+// Full state view returned by `get_season_state`.
+export type SeasonStateView = {
+	id: string,
+	name: string,
+	current_phase: SeasonPhase,
+	scoring_formula_version: number,
+	locked_symbols_json: string,
+	is_window_start: string,
+	is_window_end: string,
+	oos_window_start: string,
+	oos_window_end: string,
+	wfo_train_months: number,
+	wfo_test_months: number,
+	wfo_step_months: number,
+	free_parameter_cap: number,
+	modelling_quality_floor_pct: number,
+	created_at: string,
+	// Last 50 transitions (oldest first for timeline display).
+	recent_transitions: TransitionView[],
+	// Last 50 audit rows (newest first).
+	recent_audit: AuditView[],
+};
+
+// Thin view over a season row with the live derived phase.
+export type SeasonView = {
+	id: string,
+	name: string,
+	current_phase: SeasonPhase,
+	scoring_formula_version: number,
+	locked_symbols_json: string,
+	created_at: string,
+};
+
+/**
  *  Which table the row landed in. The UI may render different detail
  *  affordances per kind (`Optimization` shows the parameter table,
  *  `Single` shows trades + equity).
@@ -465,6 +692,13 @@ export type StoredKind = "single" | "optimization";
 
 // MT4 timeframe whitelist. Schema enforces the same set; keep in lock-step.
 export type Timeframe = "M1" | "M5" | "M15" | "M30" | "H1" | "H4" | "D1" | "W1" | "MN1";
+
+// Outcome of a tournament submission attempt.
+export type TournamentSubmissionOutcome = 
+// All gates passed; score was computed and stored.
+{ outcome: "accepted"; final_score: number } | 
+// One or more gates rejected the submission.
+{ outcome: "rejected"; rejections: string[] };
 
 /**
  *  A trade as the parser exposes it to downstream consumers.
@@ -496,6 +730,17 @@ export type TradeKind = { kind: "buy" } | { kind: "sell" } | { kind: "buy_limit"
 export type TradesPerMonth = {
 	min?: number | null,
 	max?: number | null,
+};
+
+// One transition event for IPC.
+export type TransitionView = {
+	id: string,
+	at: string,
+	from_phase: string,
+	to_phase: string,
+	intent: string,
+	actor: string,
+	notes: string | null,
 };
 
 /* Tauri Specta runtime */

@@ -92,6 +92,10 @@ pub struct BacktestRunDetail {
 /// `phalanx://ingest-progress` events at each stage transition. Returns
 /// the new row's ID (or the existing row's ID if dedup'd by source
 /// hash).
+///
+/// After a successful `Stored { kind: Single }` outcome, fires eager
+/// scoring off the ingest critical path via `scoring::spawn_score_after_ingest`.
+/// Optimization runs are not scored (no equity curve).
 #[tauri::command]
 #[specta::specta]
 pub async fn ingest_report(
@@ -100,7 +104,21 @@ pub async fn ingest_report(
     file_path: String,
 ) -> Result<IngestOutcome, AppError> {
     let path = PathBuf::from(&file_path);
-    crate::services::ingest::run(&state.db, &app, &path).await
+    let outcome = crate::services::ingest::run(&state.db, &app, &path).await?;
+
+    // Eager scoring — fire-and-forget, off the ingest critical path.
+    // Only Single backtests have an equity curve to score.
+    if let IngestOutcome::Stored { ref id, kind: StoredKind::Single } = outcome {
+        crate::services::scoring::spawn_score_after_ingest(
+            &app,
+            state.db.clone(),
+            state.config.clone(),
+            state.scoring_semaphore.clone(),
+            id.clone(),
+        );
+    }
+
+    Ok(outcome)
 }
 
 /// IPC: list the N most recent backtest runs (excluding optimization
