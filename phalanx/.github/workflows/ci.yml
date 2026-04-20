@@ -77,10 +77,12 @@ jobs:
         # Proves the AccountKind::Live variant is absent at compile time.
         run: cargo test --manifest-path src-tauri/Cargo.toml --test trybuild
 
-      - name: Generator look-ahead lint stub
-        # Phase 0: no templates yet → stub returns SUCCESS with a friendly message.
-        # Phase 3: drop in real rules; workflow stays unchanged.
-        run: cargo run -p phalanx-mql4-gen --bin lint --manifest-path src-tauri/Cargo.toml -- src-tauri/crates/phalanx-mql4-gen/templates/mql4
+      - name: Lint MQL4 templates
+        # Plan 03-01 (Phase 3): real 4-rule lint crate replaces the Phase 0 stub.
+        # Runs against all .tera files in templates/mql4/ — non-zero findings block merge.
+        # GEN-02 + GEN-12 enforcement point.
+        working-directory: phalanx/src-tauri
+        run: cargo run -p phalanx-mql4-lint --release --manifest-path Cargo.toml -- ../templates/mql4
 
       - name: Upload nextest junit report
         if: always()

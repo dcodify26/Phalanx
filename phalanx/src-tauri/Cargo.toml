@@ -8,11 +8,12 @@ resolver = "2"
 members = [
   "crates/phalanx-domain",
   "crates/phalanx-methodology",
+  "crates/phalanx-mql4-gen",
+  "crates/phalanx-mql4-lint",
   "crates/phalanx-mt4-parser",
+  "crates/phalanx-repository",
   "crates/phalanx-scoring",
   "crates/phalanx-tournament",
-  "crates/phalanx-mql4-gen",
-  "crates/phalanx-repository",
   "src",
 ]
 default-members = ["src"]
