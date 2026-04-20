@@ -49,9 +49,9 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. When a report's parsed trade count does not match the header total, the import fails loudly with an actionable error pointing to the file and the discrepancy — never a silent truncation.
   4. The Modelling Quality field is surfaced prominently on every imported report; reports below the configurable Tournament floor (default 90%) are clearly badged as Lab-only.
   5. Optimisation reports (multiple parameter sets) are detected and routed separately from single-run reports; embedded GIF charts are stripped without polluting parsed numeric fields.
-**Plans**: 4 plans in 4 waves
+**Plans**: 2/4 plans complete (waves 1-2 of 4)
 - [x] 01-01-PLAN.md — Bespoke Rust parser (`phalanx-mt4-parser` crate) + 5 broker fixtures + insta snapshot tests + property tests (INGEST-01..08) — landed 2026-04-19
-- [ ] 01-02-PLAN.md — Forward migration `20260420020000_backtest_runs.sql` (drops Phase-0 placeholder; creates `backtest_runs` + `optimization_runs`) + repository modules (no INGEST IDs land here — infrastructure for Plan 03)
+- [x] 01-02-PLAN.md — Forward migration `20260420020000_backtest_runs.sql` (drops Phase-0 placeholder; creates `backtest_runs` + `optimization_runs`) + repository modules (no INGEST IDs land here — infrastructure for Plan 03) — landed 2026-04-19
 - [ ] 01-03-PLAN.md — Tauri ingest service + 4 commands (`ingest_report`, `list_recent_runs`, `get_run`, `get_modelling_quality_floor`) + `phalanx://ingest-progress` events + tauri-specta bindings (INGEST-09, INGEST-10)
 - [ ] 01-04-PLAN.md — Frontend Lab view (drop zone + leaderboard + report detail + virtualised trade list + Lightweight Charts equity curve + LTTB downsampler) replacing the Plan 00-05 MainAppShell placeholder (INGEST-09, INGEST-10)
 

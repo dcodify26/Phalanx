@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-04-19T18:42:00.000Z"
+last_updated: "2026-04-19T20:00:00.000Z"
 progress:
   total_phases: 2
   completed_phases: 1
   total_plans: 9
-  completed_plans: 6
+  completed_plans: 7
 ---
 
 # Project State
@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-04-19)
 ## Current Position
 
 Phase: 1 of 6 (MT4 .htm Ingestion Vertical Slice)
-Plan: 1 of 4 complete (01-01 landed; 01-02, 01-03, 01-04 pending)
-Status: Phase 1 wave 1 complete — bespoke MT4 .htm parser fully implemented as a pure-domain crate. Five-stage pipeline (gif_strip → encoding → locale → header/trades/equity → optimization). 6 broker fixtures (5 single-run incl 2 EU decimal-comma + 1 Cyrillic-headers + 1 optimisation) gated by insta JSON snapshots. 5 proptest cases (~1280 generated tests). INGEST-01..08 satisfied. Phase 1 exit gate from ROADMAP.md is satisfied on the parser side. Plan 01-02 (forward migration + repository) is the next wave.
-Last activity: 2026-04-19 — Plan 01-01 landed (3 atomic commits: e813eda Task 1 — parser scaffold + GIF/encoding/locale stages + phalanx_domain::backtest types with specta::Type derives; 75c666b Task 2 — header/trades/equity/optimization + parse_report orchestrator + suspicious-invariant; 7c8ba11 Task 3 — 6 broker fixtures + 6 insta snapshots + 5 proptests + fixtures/README.md + reproducible generator script. 151/151 workspace tests + 2 ignored, +82 from Phase 0 baseline 69. cargo clippy --workspace --all-targets -- -D warnings clean.)
+Plan: 2 of 4 complete (01-01 + 01-02 landed; 01-03, 01-04 pending)
+Status: Phase 1 wave 2 complete — forward migration `20260420020000_backtest_runs.sql` drops the Phase-0 placeholder + creates the real `backtest_runs` (28 cols) and `optimization_runs` (15 cols) tables per RESEARCH §13. `phalanx-repository::backtest_runs` + `optimization_runs` modules ship typed insert/find/get/list functions plus 7 in-memory SQLite integration tests (insert + dedup-by-source-hash UNIQUE + full row round-trip + ordering + count + optimization variant + schema_versions sanity). `RepositoryError::Json` variant added. Phase-0 placeholder Rust module neutralised in-place (no-op + #[deprecated]) so Plan 00-05's call sites compile + pass. Plan 01-03 (Tauri ingest service + 4 commands + ingest-progress events) is the next wave.
+Last activity: 2026-04-19 — Plan 01-02 landed (2 atomic commits: 16efba9 Task 1 — forward migration drops placeholder + creates real tables, placeholder module neutralised; cab9271 Task 2 — backtest_runs + optimization_runs repository modules + 7 integration tests + RepositoryError::Json + host fan-out for the new variant. 158/158 workspace tests + 2 skipped, +7 net from Plan 01-01 baseline 151. cargo clippy --workspace --all-targets -- -D warnings clean.)
 
-Progress: [███████░░░] 67%
+Progress: [████████░░] 78%
 
 ## Performance Metrics
 
@@ -95,6 +95,14 @@ Recent decisions affecting current work:
 - 01-01: parser stage modules are `pub mod` not `pub(crate) mod` — needed so integration tests can import `locale::format_under_locale` etc. directly. Public API consumers should still only call `parse_report`.
 - 01-01: broker fixtures synthesised with reproducible RNG seeds + generator script committed alongside (`tests/fixtures/_generate_fixtures.py`). Phase 1.x swap path documented in `tests/fixtures/README.md`. Real-broker swap is one .htm replace + cargo insta test --accept + manual diff review + README provenance update.
 - 01-01: Exness Cyrillic fixture HEADER table stays English; only the broker line + trade column headers are Cyrillic. header.rs hasn't grown an i18n label dictionary yet — future-Phase extension when a real Exness export with Cyrillic header labels is in hand. Trade column classifier already has the RU dictionary baked in.
+- 01-02: Forward migration `20260420020000_backtest_runs.sql` per RESEARCH §13 — drops `placeholder_backtest_runs` (table + index) + creates `backtest_runs` (28 cols, Decimal-as-TEXT + JSON blobs for trades + equity + locale CHECK) + `optimization_runs` (15 cols, parameter_sets_json) per FOUND-03 baseline. Forward-only discipline preserved: placeholder migration STAYS in repo.
+- 01-02: `RepositoryError::Json(#[from] serde_json::Error)` variant added — categorically separate from Sqlx so the host's error mapper can route JSON failures to a distinct AppError flavour. Three host call sites (commands/onboarding.rs, lib.rs, services/sample_fixture.rs) gained matching arms.
+- 01-02: Repository write API takes a borrowed input struct (`SingleRunInput<'a>` / `OptimizationRunInput<'a>`) rather than positional args — Plan 01-03's service layer destructures `ParsedReport` variants and constructs the input inline at the call site without cloning vectors.
+- 01-02: `OptimizationRunInput::parameter_sets_json: &'a str` is pre-serialised JSON — keeps `phalanx-repository` decoupled from `phalanx-mt4-parser` (no circular dep). Plan 01-03's service does `serde_json::to_string(&parsed.summary.parameter_sets)?` at the call site.
+- 01-02: Phase-0 placeholder Rust module neutralised in-place, NOT deleted. `insert_placeholder` + `count_active` are now `#[deprecated]` no-ops (mint UUID v7 + return; return 0). Existing call sites gain `#[allow(deprecated)]`. Full deletion deferred to Phase 1.x cleanup once Plan 01-03's `services::ingest::run` replaces `services::sample_fixture`.
+- 01-02: Repository helpers (`locale_to_sql`, `mt4_build_to_sql`, `parse_naive_datetime`, `parse_created_at`) duplicated across `backtest_runs.rs` + `optimization_runs.rs` rather than extracted. Each module stays self-contained; helpers are short enough that drift would be obvious in code review. Extract if a third user emerges.
+- 01-02: Repository tests use `SqlitePoolOptions::new().max_connections(1).connect("sqlite::memory:")` + `migrate::run` directly (NOT `init_database`) — single-conn pool keeps in-memory state shared across the test; no temp files; sub-second runtime per case.
+- 01-02: All sqlx queries continue runtime-checked (`sqlx::query(...).bind(...)`) — `.sqlx/` cache stays empty per Plan 00-02 discipline. Compile-time `query!` macros remain a deferred opt-in.
 
 ### Pending Todos
 
@@ -112,5 +120,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-04-19
-Stopped at: Plan 01-01 landed (Phase 1 wave 1 closed). 151/151 workspace tests green + 2 ignored (was 69; +82 across phalanx_domain::backtest serde tests, parser stage unit tests, end-to-end orchestrator tests, 6 broker-fixture insta snapshot tests, 5 proptest cases at default 256 each ~= 1280 generated tests). cargo clippy --workspace --all-targets -- -D warnings stays clean. Three atomic commits: e813eda (Task 1: parser scaffold + GIF/encoding/locale stages + phalanx_domain::backtest types with specta::Type derives; 17 files), 75c666b (Task 2: header/trades/equity/optimization stage modules + parse_report orchestrator + suspicious-invariant; 7 files), 7c8ba11 (Task 3: 6 broker fixtures + 6 insta snapshots + 5 proptests + fixtures/README.md + reproducible generator script; 19 files). INGEST-01..08 satisfied. Phase 1 exit gate from ROADMAP.md is satisfied on the parser side: ≥5 broker fixtures (5 single-run), ≥1 EU decimal-comma (Pepperstone + XM), ≥1 non-Latin headers (Exness Cyrillic), snapshot tests committed, trade-count validation hard-Err. Plan 01-02 (forward migration `20260420020000_backtest_runs.sql` + repository modules) is the next wave.
+Stopped at: Plan 01-02 landed (Phase 1 wave 2 closed). 158/158 workspace tests green + 2 skipped (was 151; +7 net new across the new tests/backtest_runs.rs integration file). cargo clippy --workspace --all-targets -- -D warnings stays clean. Two atomic commits: 16efba9 (Task 1: forward migration 20260420020000_backtest_runs.sql + Phase-0 placeholder Rust module neutralised in-place with #[deprecated] no-op functions + sample_fixture.rs / onboarding.rs call sites get #[allow(deprecated)]; 4 files), cab9271 (Task 2: phalanx-repository::backtest_runs + optimization_runs modules with SingleRunInput/OptimizationRunInput borrowed inputs + BacktestRunRow/OptimizationRunRow read shapes + 5 functions [insert/find/get/list/count] + 7 #[tokio::test] integration cases against sqlite::memory: + RepositoryError::Json variant + 3 host call-site updates for the new variant; 9 files). Migration drops placeholder_backtest_runs cleanly + creates backtest_runs (28 cols) and optimization_runs (15 cols) per RESEARCH §13. Forward-only discipline preserved — placeholder migration file stays in repo. Plan 01-03 (Tauri ingest service + 4 commands [ingest_report, list_recent_runs, get_run, get_modelling_quality_floor] + phalanx://ingest-progress events + tauri-specta bindings) is the next wave.
 Resume file: None
