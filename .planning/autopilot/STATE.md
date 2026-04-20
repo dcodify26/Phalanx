@@ -5,15 +5,15 @@ branch: autopilot/20260419-221845
 max_iterations: 5
 max_hours: 8
 consecutive_verification_failures: 0
-iterations_used: 1
-phases_since_clear: 1
+iterations_used: 3
+phases_since_clear: 2
 clear_every_n_phases: 3
 status: running
 resume_pointer:
-  last_action: "phase_0_verified_code_level_passed"
-  last_phase: 0
+  last_action: "phase_1_executed_and_verified_passed"
+  last_phase: 1
   next_route: "progress"
-  next_phase: 1
+  next_phase: 2
 hard_stop: null
 ---
 
