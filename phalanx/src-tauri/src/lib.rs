@@ -254,6 +254,19 @@ fn bringup(app: &tauri::AppHandle) -> Result<AppState, AppError> {
             phalanx_repository::RepositoryError::Json(e) => {
                 AppError::Other(format!("repository json error: {e}"))
             }
+            // Plan 03-03: magic-number allocator errors. Full host-layer mapping
+            // (AppError::MagicExhausted arm) is Plan 03-04's responsibility.
+            // These variants are unlikely during init_database, but the match
+            // must be exhaustive.
+            phalanx_repository::RepositoryError::MagicNamespaceExhausted => {
+                AppError::MagicExhausted
+            }
+            phalanx_repository::RepositoryError::MagicAllocationConflict { attempts } => {
+                AppError::Other(format!("magic allocation conflict after {attempts} retries"))
+            }
+            phalanx_repository::RepositoryError::MagicNotFound { magic } => {
+                AppError::Other(format!("magic number {magic} not found or revoked"))
+            }
         })?;
 
     // 4. Load config.

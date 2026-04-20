@@ -40,6 +40,9 @@ phalanx-mql4-gen = { path = "../crates/phalanx-mql4-gen" }
 phalanx-repository = { path = "../crates/phalanx-repository" }
 
 serde.workspace = true
+uuid.workspace = true
+# Plan 03-03: magic pre-scan of MT4/Experts/ uses regex for magic literal matching.
+regex.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
 anyhow.workspace = true

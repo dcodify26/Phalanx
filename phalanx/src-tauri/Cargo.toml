@@ -102,6 +102,10 @@ rust_decimal = { version = "1.36", features = ["serde-str"] }
 # features used by phalanx-mt4-parser; phalanx-mql4-gen uses basic snapshots).
 insta = { version = "1.40", features = ["json", "redactions"] }
 
+# Pattern matching — used by phalanx-mql4-lint (lint rules) and
+# phalanx-app (magic pre-scan of MT4/Experts/ .mq4 files).
+regex = "1"
+
 [profile.release]
 opt-level = 3
 lto = "thin"

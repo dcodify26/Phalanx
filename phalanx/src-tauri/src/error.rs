@@ -175,6 +175,20 @@ impl From<phalanx_repository::RepositoryError> for AppError {
             phalanx_repository::RepositoryError::Json(e) => {
                 AppError::Repository(format!("repository json error: {e}"))
             }
+            // Plan 03-03: magic-number allocator errors.
+            // Full host-layer mapping per plan 03-03 context: MagicNamespaceExhausted
+            // routes to AppError::MagicExhausted (pre-declared in Plan 03-01).
+            phalanx_repository::RepositoryError::MagicNamespaceExhausted => {
+                AppError::MagicExhausted
+            }
+            phalanx_repository::RepositoryError::MagicAllocationConflict { attempts } => {
+                AppError::Repository(format!(
+                    "magic allocation conflict after {attempts} retries"
+                ))
+            }
+            phalanx_repository::RepositoryError::MagicNotFound { magic } => {
+                AppError::Repository(format!("magic number {magic} not found or revoked"))
+            }
         }
     }
 }

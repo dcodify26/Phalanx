@@ -82,6 +82,14 @@ pub async fn import_bundled(
         phalanx_repository::RepositoryError::Json(e) => {
             AppError::Other(format!("repository json error: {e}"))
         }
+        // Plan 03-03 new variants — unlikely during fixture import but exhaustive match.
+        phalanx_repository::RepositoryError::MagicNamespaceExhausted => AppError::MagicExhausted,
+        phalanx_repository::RepositoryError::MagicAllocationConflict { attempts } => {
+            AppError::Other(format!("magic allocation conflict after {attempts} retries"))
+        }
+        phalanx_repository::RepositoryError::MagicNotFound { magic } => {
+            AppError::Other(format!("magic number {magic} not found or revoked"))
+        }
     })?;
 
     tracing::info!(

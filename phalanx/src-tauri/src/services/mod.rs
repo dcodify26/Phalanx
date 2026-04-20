@@ -23,3 +23,9 @@ pub mod tournament;
 // Plan 03-01 Task 3 pre-declared placeholders for Wave 2 + Wave 3 plans.
 // Plan 03-04 OVERWRITES services/generate.rs via full Write (not Edit).
 pub mod generate;
+
+// Plan 03-03 Task 3: hardened pre-scan of user's MT4/Experts/ folder.
+// Regex-extracts magic number literals + reserves them as 'external'
+// in magic_numbers table. Security-hardened: byte limit, wall-clock timeout,
+// malformed-tolerant, symlink-safe.
+pub mod magic_pre_scan;

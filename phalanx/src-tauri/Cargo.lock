@@ -3130,6 +3130,7 @@ dependencies = [
  "phalanx-repository",
  "phalanx-scoring",
  "phalanx-tournament",
+ "regex",
  "serde",
  "serde_json",
  "serial_test",
@@ -3152,6 +3153,7 @@ dependencies = [
  "tracing-appender",
  "tracing-subscriber",
  "trybuild",
+ "uuid",
 ]
 
 [[package]]
