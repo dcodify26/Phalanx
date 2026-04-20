@@ -85,14 +85,26 @@
             "pattern": "^[a-z][a-z0-9_]*$"
           },
           "kind": {
-            "enum": ["int", "float", "bool", "enum"]
+            "enum": ["int", "float", "bool", "enum", "shift_literal"]
           },
           "default": {},
           "min": { "type": "number" },
           "max": { "type": "number" },
           "values": { "type": "array" },
           "description": { "type": "string" }
-        }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "kind": { "const": "shift_literal" } }, "required": ["kind"] },
+            "then": {
+              "properties": {
+                "default": { "type": "integer", "minimum": 1 },
+                "min":     { "type": "integer", "minimum": 1 },
+                "max":     { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
+        ]
       }
     },
     "template": {

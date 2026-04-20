@@ -371,3 +371,101 @@ fn harmonic_bat_pattern_validates() {
         Family::Harmonic,
     );
 }
+
+// ─── Plan 03-01 Task 1: shift_literal schema tests ──────────────────────────
+
+/// A methodology YAML with `kind: shift_literal, default: 1, min: 1` must pass validation.
+#[test]
+fn shift_literal_accepts_valid_value() {
+    let yaml = r#"
+schema_version: 1
+id: shift-test-valid
+name: Shift Literal Valid Test
+family: donchian
+description: Tests that shift_literal with a valid integer default is accepted.
+symbols: [EURUSD]
+timeframes: [H1]
+parameters:
+  - name: entry_shift
+    kind: shift_literal
+    default: 1
+    min: 1
+template: shift-test-valid.v1.tera
+citations:
+  - title: "Test citation"
+    url: "https://example.com"
+"#;
+    let v = validator();
+    v.validate(yaml)
+        .expect("shift_literal with default=1, min=1 must pass validation");
+}
+
+/// A methodology YAML with `kind: shift_literal, default: 0` (below min=1) must fail validation.
+/// The error must reference the `parameters` JSON pointer.
+#[test]
+fn shift_literal_rejects_below_min() {
+    let yaml = r#"
+schema_version: 1
+id: shift-test-below-min
+name: Shift Literal Below Min Test
+family: donchian
+description: Tests that shift_literal with default=0 is rejected.
+symbols: [EURUSD]
+timeframes: [H1]
+parameters:
+  - name: entry_shift
+    kind: shift_literal
+    default: 0
+    min: 1
+template: shift-test-below-min.v1.tera
+citations:
+  - title: "Test citation"
+    url: "https://example.com"
+"#;
+    let v = validator();
+    let err = v
+        .validate(yaml)
+        .expect_err("shift_literal with default=0 must fail validation (min=1)");
+    match err {
+        MethodologyError::SchemaViolation(messages) => {
+            let combined = messages.join(" | ");
+            assert!(
+                combined.contains("parameters"),
+                "error must reference /parameters JSON pointer; got: {combined}"
+            );
+        }
+        other => panic!("expected SchemaViolation, got: {other:?}"),
+    }
+}
+
+/// A methodology YAML with `kind: shift_literal, default: 1.5` (non-integer) must fail.
+#[test]
+fn shift_literal_rejects_float_default() {
+    let yaml = r#"
+schema_version: 1
+id: shift-test-float
+name: Shift Literal Float Test
+family: donchian
+description: Tests that shift_literal with a float default is rejected (integer-only).
+symbols: [EURUSD]
+timeframes: [H1]
+parameters:
+  - name: entry_shift
+    kind: shift_literal
+    default: 1.5
+template: shift-test-float.v1.tera
+citations:
+  - title: "Test citation"
+    url: "https://example.com"
+"#;
+    let v = validator();
+    let err = v
+        .validate(yaml)
+        .expect_err("shift_literal with default=1.5 must fail validation (integer-only)");
+    match err {
+        MethodologyError::SchemaViolation(_) => {
+            // Correct — schema rejected the float default
+        }
+        other => panic!("expected SchemaViolation, got: {other:?}"),
+    }
+}

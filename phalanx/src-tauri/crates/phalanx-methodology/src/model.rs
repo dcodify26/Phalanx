@@ -216,12 +216,19 @@ pub struct Parameter {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, specta::Type)]
-#[serde(rename_all = "lowercase")]
+#[serde(rename_all = "snake_case")]
 pub enum ParameterKind {
     Int,
     Float,
     Bool,
     Enum,
+    /// A variable that flows into an MQL4 `shift` position. The methodology
+    /// JSON Schema enforces `integer-only + min >= 1` at validation time,
+    /// preventing Tera template authors from piping a free-form string or
+    /// float into a shift slot. v1 ADD-ONLY extension per CONTEXT.md
+    /// §Decisions (Phase 0 FROZEN-schema contract preserved — schema_version
+    /// stays at 1). Defined in Plan 03-01 Task 1.
+    ShiftLiteral,
 }
 
 /// Public-source citation. The HoF + Methodology Editor surface these
