@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./lab.css";
 
 /* Phalanx visual identity tokens (locked).
    Serif-italic display + austere dark palette + gold accent. */

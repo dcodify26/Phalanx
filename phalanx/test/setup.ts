@@ -10,6 +10,12 @@
 // Mocks `@tauri-apps/api/window` so titlebar buttons (minimize/maximize/
 // close) are no-ops in tests.
 //
+// Mocks `@tauri-apps/api/webview` so the Lab DropZone's drag-drop
+// listener is a no-op in jsdom.
+//
+// Mocks `@tauri-apps/api/event` so ProgressIndicator's listen() doesn't
+// throw in jsdom.
+//
 // Mocks `@tauri-apps/plugin-dialog` so Mt4PathWizard's manual file
 // picker doesn't try to open a real OS dialog.
 import "@testing-library/jest-dom/vitest";
@@ -41,6 +47,18 @@ vi.mock("@tauri-apps/api/core", () => ({
       case "import_sample_fixture":
       case "enter_main_app":
         return null;
+      // Plan 01-04 ingest commands — defaults so simple tests don't
+      // need to remock; tests that assert specific shapes override.
+      case "ingest_report":
+        return { outcome: "stored", id: "mock-ingest-id", kind: "single" };
+      case "list_recent_runs":
+        return [];
+      case "get_run":
+        return null;
+      case "get_modelling_quality_floor":
+        return 90;
+      case "_ingest_progress_type_marker":
+        return null;
       default:
         throw new Error(`unmocked tauri command: ${cmd}`);
     }
@@ -53,6 +71,23 @@ vi.mock("@tauri-apps/api/window", () => ({
     toggleMaximize: vi.fn(async () => {}),
     close: vi.fn(async () => {}),
   }),
+}));
+
+vi.mock("@tauri-apps/api/webview", () => ({
+  getCurrentWebview: () => ({
+    onDragDropEvent: vi.fn(async (_handler: (event: unknown) => void) => {
+      // Return a no-op unlisten.
+      return () => {};
+    }),
+  }),
+}));
+
+vi.mock("@tauri-apps/api/event", () => ({
+  listen: vi.fn(async (_event: string, _handler: (event: unknown) => void) => {
+    // Return a no-op unlisten.
+    return () => {};
+  }),
+  emit: vi.fn(async () => {}),
 }));
 
 vi.mock("@tauri-apps/plugin-dialog", () => ({
