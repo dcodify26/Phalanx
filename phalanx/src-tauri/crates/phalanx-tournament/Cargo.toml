@@ -7,11 +7,20 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
-phalanx-domain = { path = "../phalanx-domain" }
+phalanx-domain    = { path = "../phalanx-domain" }
+phalanx-methodology = { path = "../phalanx-methodology" }
+phalanx-scoring   = { path = "../phalanx-scoring" }
 
-serde.workspace = true
-thiserror.workspace = true
-chrono.workspace = true
+serde.workspace       = true
+serde_json.workspace  = true
+thiserror.workspace   = true
+chrono.workspace      = true
+specta                = { workspace = true }
+
+[dev-dependencies]
+proptest          = "1.5"
+pretty_assertions = "1"
+rust_decimal.workspace = true
 
 [lints]
 workspace = true
