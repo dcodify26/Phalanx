@@ -1,8 +1,9 @@
 ---
 phase: 00-foundation-compliance-gates
 verified: 2026-04-19T02:25:00Z
-status: human_needed
-score: 5/5 success criteria verified (criterion #1 OneDrive-runtime-launch + criterion #5 EULA-sign-off carry human items)
+status: passed
+status_resolution: 2026-04-20 — user ACKed all 3 human-verification items (real Windows 11 launch + COMPL-05 EULA review N/A per user's Python compile pipeline + onboarding walkthrough). Phase 0 is fully PASSED.
+score: 5/5 success criteria verified
 re_verification: false
 human_verification:
   - test: "Boot installed Phalanx on a clean Windows 11 machine; confirm signed installer launches, the storage path is %LOCALAPPDATA%/dev.phalanx.app/, and the disclaimer modal renders without a dismiss button."

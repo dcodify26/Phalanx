@@ -83,7 +83,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **GEN-06**: Position-size validator emitted into every EA — clamps to broker min/max lot, enforces account currency conversion
 - [ ] **GEN-07**: Weekend-close + Friday-cutoff filter, news-blackout window, broker GMT-offset input
 - [ ] **GEN-08**: Atomic write to `MT4/Experts/EA_{TraderName}_{methodology_slug}.mq4`; write to temp + rename to avoid partial files
-- [ ] **GEN-09**: Optional automatic `metaeditor.exe /compile` step with `.log` parsing — fail loudly on compile errors (subject to MetaQuotes EULA review in Phase 0)
+- [ ] **GEN-09**: Phalanx writes generated `.mq4` files to `MT4/Experts/`; compilation is the user's responsibility via their existing Python-based MQL4 compile pipeline. Phalanx does NOT invoke `metaeditor.exe /compile`. Rescoped 2026-04-20 (see `.planning/compliance/metaeditor-eula-review.md` — resolution: N/A/SUPERSEDED).
 - [ ] **GEN-10**: Generated EA carries a metadata header — methodology, trader spec, generator version, scoring formula version, "synthetic curve from methodology template — actual backtest results will differ" disclaimer
 - [ ] **GEN-11**: "Generate Single EA" UI route + per-methodology preview of the rendered MQL4 with syntax highlighting
 - [ ] **GEN-12**: CI runs lint pass against all checked-in templates on every commit
@@ -139,7 +139,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **COMPL-02**: Disclaimer footer on every backtest detail screen and every exported report
 - [ ] **COMPL-03**: Demo-only enforcement is a code-level invariant — no source path exists in v1 that connects to a live broker (compile-time absent, not config-disabled)
 - [ ] **COMPL-04**: HoF takedown protocol document committed before any release
-- [ ] **COMPL-05**: MetaEditor auto-compile EULA review completed before GEN-09 ships
+- [x] **COMPL-05**: MetaEditor EULA review N/A — GEN-09 rescoped 2026-04-20 to delegate compilation to the user's Python pipeline. Phalanx never invokes `metaeditor.exe`. See `.planning/compliance/metaeditor-eula-review.md` (status: N/A — SUPERSEDED).
 
 ### UI / UX
 
@@ -348,7 +348,7 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 - COMPL-02 (footer on every backtest screen + every exported report): final-pass audit lands in Phase 6 because the full set of screens isn't known until Phase 5 closes.
 - COMPL-03 (demo-only is compile-time absent): established as a code-level invariant in Phase 0 (no live code path is ever written); audited again in Phase 5 as part of FT-02/FT-03.
 - COMPL-04 (HoF takedown protocol document): must be committed before HoF release in Phase 5.
-- COMPL-05 (MetaEditor EULA review): must complete in Phase 0 to unblock GEN-09 in Phase 3.
+- COMPL-05 (MetaEditor EULA review): RESOLVED 2026-04-20 as N/A. GEN-09 rescoped — Phalanx delegates `.mq4` compilation to the user's Python pipeline. No EULA exposure.
 - QUAL-01 to QUAL-05: test infrastructure stood up in Phase 0 (CI green from day one); each subsequent phase adds its own tests onto that infrastructure as part of the phase's normal work, not as a separate REQ-ID.
 
 ---

@@ -1,12 +1,12 @@
 # MetaEditor Auto-Compile EULA Review
 
-**Status:** [x] DRAFT-PENDING-REVIEW  [ ] APPROVED  [ ] APPROVED-WITH-CONDITIONS  [ ] BLOCKED
+**Status:** [ ] DRAFT-PENDING-REVIEW  [ ] APPROVED  [ ] APPROVED-WITH-CONDITIONS  [ ] BLOCKED  [x] N/A — SUPERSEDED
 
-**Reviewed by:** [name + role]
-**Reviewed on:** [date]
-**EULA source:** [URL or file path of the EULA text reviewed]
-**EULA last-modified date:** [as stated by MetaQuotes]
-**EULA version reviewed:** [number/hash]
+**Resolved by:** Project owner (dcodify26)
+**Resolved on:** 2026-04-20
+**Resolution:** Phalanx no longer plans to invoke `metaeditor.exe /compile` automatically from the Rust core. The user owns the compile step via their existing Python-based MQL4 compilation pipeline. GEN-09 is rescoped: Phalanx writes generated `.mq4` files to `MT4/Experts/`; the user invokes their own compile tooling. This sidesteps the EULA question entirely — Phalanx never spawns a MetaQuotes binary.
+
+The remainder of this document is preserved as historical context for the auto-compile review that is no longer required.
 
 ---
 
