@@ -22,12 +22,12 @@ See: .planning/PROJECT.md (updated 2026-04-19)
 
 ## Current Position
 
-Phase: 2 of 6 (Methodology Registry + Tournament Scoring + WFO)
-Plan: 4 of 4 complete — Phase 2 complete (all 4 plans landed)
-Status: Phase 2 COMPLETE — Methodology registry, scoring engine, tournament engine, and full Wave 3 UI composition all shipped. Plan 02-04: Methodology Editor (FormMode + YamlMode + Monaco-YAML schema autocomplete), Tournament view (season state machine, PhaseIndicator, GateDecisionsLog, Top3SelectionPanel), Score Breakdown panel (vertical Recharts BarChart, structural risk badges, warning banner), Lab leaderboard Score column (ScoreCell per-row), 3-tab MainAppShell navigation (Lab | Methodology | Tournament, default=lab). EVENT: phalanx://score-complete singleton listener in LabView invalidates score-breakdown queries. 61 Vitest tests passing. METHOD-06 + SCORE-08 satisfied at UI layer.
-Last activity: 2026-04-20 — Plan 02-04 landed (3 atomic commits: 2e7654c Task 1 — Methodology Editor route; f7a8fe9 Task 2 — Tournament view route; e55ac63 Task 3 — Score Breakdown + leaderboard Score column + 3-tab nav).
+Phase: 3 of 6 (MQL4 EA Generator)
+Plan: 1 of 4 complete — Phase 3 Wave 1 landed (Plan 03-01: lint foundation)
+Status: Phase 3 Wave 1 COMPLETE — shift_literal schema extension (v1 ADD-ONLY, FROZEN contract preserved), phalanx-mql4-lint pure crate (4 rules: banned_tokens, shift_guard, ibarshift_zero, ordersend_sl), LintFinding Rust-diagnostic output, CI lint step (GEN-12), Wave 2+3 placeholder files pre-declared, AppError::Generator/Lint/MagicExhausted. Wave 2 (03-02 generator engine + 03-03 magic allocator) and Wave 3 (03-04 generate command) can now execute.
+Last activity: 2026-04-20 — Plan 03-01 landed (3 atomic commits: 4438d51 Task 1 — shift_literal schema; 07e9f81 Task 2 — phalanx-mql4-lint crate; 1b404a7 Task 3 — Wave 2+3 placeholders).
 
-Progress: [██████████] 100% (4/4 Phase 2 plans)
+Progress: [██░░░░░░░░] 25% (1/4 Phase 3 plans)
 
 ## Performance Metrics
 
@@ -149,6 +149,12 @@ Recent decisions affecting current work:
 - 02-04: breakdown_json parsed in ScoreBreakdownPanel — the TEXT blob from Rust contains full per-component metrics/weights needed for the Recharts BarChart; summary columns (final_score, is_score) are also available directly on ScoreBreakdownView.
 - 02-04: JSX rejected in .ts test setup file — used React.createElement in vi.mock factories for monaco stub. noUncheckedIndexedAccess required ! assertion on test fixture array accesses.
 - 02-04: Fake timer conflicts with waitFor internal polling in Vitest — YamlMode debounce test uses real timers + waitFor({ timeout: 2000 }) instead of vi.useFakeTimers() + vi.advanceTimersByTime.
+- 03-01: shift_literal schema extension is v1 ADD-ONLY — schema_version stays at 1 (FROZEN contract from Plan 00-03 preserved). allOf/if/then conditional enforces integer-only + min >= 1 when kind == shift_literal. Existing methodologies unaffected.
+- 03-01: phalanx-mql4-lint pure crate is the single home for look-ahead lint. Plan 00-01 stub at phalanx-mql4-gen/src/bin/lint.rs deleted; only phalanx-mql4-lint/src/bin/lint.rs exists workspace-wide.
+- 03-01: ParameterKind serde rename changed from lowercase to snake_case — existing variants identical under both conventions; ShiftLiteral needs snake_case.
+- 03-01: ordersend_sl test fixtures use entry_price variable (not raw Bid/Ask) to isolate ordersend_sl rule from banned_tokens cross-firing.
+- 03-01: GEN-02 enforcement point is CI-only (phalanx-mql4-lint binary runs on every PR); re-linting post-render deleted per Musk Step 2 (templates are checked in, CI catches every change).
+- 03-01: Wave 2+3 pre-declared placeholder pattern extended from Phase 2 to Phase 3 — services/generate.rs, commands/generate.rs, magic_numbers.rs, ea_files.rs are single-line stubs; AppError::Generator/Lint/MagicExhausted pre-declared without From<> impls.
 
 ### Pending Todos
 
@@ -166,5 +172,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-04-20
-Stopped at: Plans 02-02 + 02-03 landed in Wave 2 parallel execution. Phase 2 now 3/4 complete. Next: Plan 02-04 (Methodology Editor UI — Wave 3, fully autonomous). Tournament engine: `phalanx-tournament` pure crate (36 tests), 3 repository modules (tournament_seasons, season_transitions, audit_log), migration 20260420030001_tournament.sql (schema_version 4), 5 typed Tauri commands (create_season, list_seasons, get_season_state, advance_season, submit_to_tournament), audit-on-everything service layer. Scoring engine: `phalanx-scoring` pure crate (29 + proptest tests), scores repository + migration (schema_version 3), 4 scoring Tauri commands. SCORE-01..12 + TOURN-01..10 all satisfied. Key commits: 02-02 [eeae625, 3164858, 4217490]; 02-03 [d344bee, 1b322f1, f5ffbbd].
+Stopped at: Plan 03-01 complete (Wave 1 of Phase 3). Phase 3 now 1/4 complete. Next: Plans 03-02 (MQL4 generator engine — Wave 2) and 03-03 (magic allocator — Wave 2) can run in parallel. Plan 03-04 (generate command + UI — Wave 3) depends on both. Key commits: 03-01 [4438d51, 07e9f81, 1b404a7].
 Resume file: None

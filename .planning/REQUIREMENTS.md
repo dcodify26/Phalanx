@@ -76,8 +76,8 @@ Requirements for initial release. Each maps to roadmap phases.
 ### MQL4 EA Generator
 
 - [ ] **GEN-01**: Render compilable `.mq4` from `(Methodology, TraderSpec)` using a template engine (Phase 0 decides askama vs Tera)
-- [ ] **GEN-02**: Look-ahead lint pass blocks any template referencing `Close[0]`, `Open[0]`, `High[0]`, `Low[0]`, `iClose(..,0)`, `Bid`, `Ask`, or `Volume[0]` in signal-evaluation logic — built **before** the first generator template ships; the lint runs in CI on every commit
-- [ ] **GEN-03**: All entry signal logic must use `shift=1` or higher; multi-timeframe lookups use `iBarShift` not `0`
+- [x] **GEN-02**: Look-ahead lint pass blocks any template referencing `Close[0]`, `Open[0]`, `High[0]`, `Low[0]`, `iClose(..,0)`, `Bid`, `Ask`, or `Volume[0]` in signal-evaluation logic — built **before** the first generator template ships; the lint runs in CI on every commit
+- [x] **GEN-03**: All entry signal logic must use `shift=1` or higher; multi-timeframe lookups use `iBarShift` not `0`
 - [ ] **GEN-04**: Generated EA includes mandatory risk management — ATR-based position sizing, ATR-based stop-loss, max position cap, daily and total drawdown halt thresholds
 - [ ] **GEN-05**: Magic-number sequence allocator — SQLite-backed counter in namespace 8000000-8999999, prevents collision when running multiple EAs
 - [ ] **GEN-06**: Position-size validator emitted into every EA — clamps to broker min/max lot, enforces account currency conversion
@@ -86,7 +86,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **GEN-09**: Phalanx writes generated `.mq4` files to `MT4/Experts/`; compilation is the user's responsibility via their existing Python-based MQL4 compile pipeline. Phalanx does NOT invoke `metaeditor.exe /compile`. Rescoped 2026-04-20 (see `.planning/compliance/metaeditor-eula-review.md` — resolution: N/A/SUPERSEDED).
 - [ ] **GEN-10**: Generated EA carries a metadata header — methodology, trader spec, generator version, scoring formula version, "synthetic curve from methodology template — actual backtest results will differ" disclaimer
 - [ ] **GEN-11**: "Generate Single EA" UI route + per-methodology preview of the rendered MQL4 with syntax highlighting
-- [ ] **GEN-12**: CI runs lint pass against all checked-in templates on every commit
+- [x] **GEN-12**: CI runs lint pass against all checked-in templates on every commit
 
 ### Batch Orchestration
 
@@ -274,8 +274,8 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 | TOURN-09 | Phase 2 | Complete |
 | TOURN-10 | Phase 2 | Complete |
 | GEN-01 | Phase 3 | Pending |
-| GEN-02 | Phase 3 | Pending |
-| GEN-03 | Phase 3 | Pending |
+| GEN-02 | Phase 3 | Complete |
+| GEN-03 | Phase 3 | Complete |
 | GEN-04 | Phase 3 | Pending |
 | GEN-05 | Phase 3 | Pending |
 | GEN-06 | Phase 3 | Pending |
@@ -284,7 +284,7 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 | GEN-09 | Phase 3 | Pending |
 | GEN-10 | Phase 3 | Pending |
 | GEN-11 | Phase 3 | Pending |
-| GEN-12 | Phase 3 | Pending |
+| GEN-12 | Phase 3 | Complete |
 | BATCH-01 | Phase 4 | Pending |
 | BATCH-02 | Phase 4 | Pending |
 | BATCH-03 | Phase 4 | Pending |
