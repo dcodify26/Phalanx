@@ -16,6 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: MT4 `.htm` Ingestion Vertical Slice** - Drop one .htm → see one row in Lab; parser passes against ≥5 broker locales (completed 2026-04-20)
 - [x] **Phase 2: Methodology Registry + Tournament Scoring + WFO** - Schema-frozen registry, composite score with structural risk filter, walk-forward + OOS-degradation, season state machine (completed 2026-04-20)
 - [ ] **Phase 3: MQL4 EA Generator (with look-ahead lint)** - Compilable .mq4 produced from `(Methodology, TraderSpec)`; look-ahead lint built **before** first template
+- [ ] **Phase 3.1: Methodology Template Backfill** — Backfill MQL4 bodies for remaining 7 starter methodologies (SMC, ICT, Malaysian SNR, Wyckoff, Bollinger, EMA-ribbon, harmonic) + byte-identical snapshot coverage per methodology × supported symbol (completes ROADMAP Phase 3 criterion 4)
 - [ ] **Phase 4: Batch Orchestration + Phalanx 100 Roster + UI Port** - Generate N EAs in parallel, ingest a directory, sorted leaderboard; stand up the Phalanx 100 elite roster via qualifier tournament; brand-locked UI ported from prototype
 - [ ] **Phase 5: Forward-Test on Demo Broker + Hall of Fame** - Top-3 attached to demo with three-source verification; HoF personas swapped from synthetic to real backtest curves
 - [ ] **Phase 6: Polish + Final Compliance + Release** - Disclaimer footers everywhere, performance pass, code signing, QA + Security + Compliance sign-off, signed installer
@@ -84,6 +85,16 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. Optional `metaeditor.exe /compile` step (gated behind the COMPL-05 EULA sign-off from Phase 0) parses the `.log` output and surfaces compile errors loudly to the user; success or failure is recorded against the strategy row.
 **Plans**: TBD
 
+### Phase 3.1: Methodology Template Backfill
+**Goal**: Backfill MQL4 bodies for the 7 starter methodologies that Phase 3 left as placeholder, and extend the snapshot harness to cover every methodology × every supported symbol byte-identical.
+**Depends on**: Phase 3
+**Requirements**: GEN-01, GEN-02, GEN-04, GEN-07, GEN-12 (template-coverage subset — traceability update only; no new REQ-IDs)
+**Success Criteria** (what must be TRUE):
+  1. All 8 starter methodologies (SMC, ICT, Malaysian SNR, Wyckoff, Donchian, Bollinger, EMA-ribbon, harmonic) ship with real MQL4 template bodies — no remaining placeholders.
+  2. CI snapshot harness asserts byte-identical rendering for every methodology × every supported symbol combination; Phase 3's 1×N harness is now populated at 8×N.
+  3. CI look-ahead lint passes on all 8 templates on every commit.
+**Plans**: TBD
+
 ### Phase 4: Batch Orchestration + Phalanx 100 Roster + UI Port
 **Goal**: Make the product fully demoable — generate N EAs in parallel for a season, ingest a directory of reports with progress + cancellation, render the brand-locked UI ported from the prototype, and stand up the **Phalanx 100 elite roster** by running 500–1000 procedural candidates through a qualifier tournament that applies the full Tournament-mode gate.
 **Depends on**: Phase 3
@@ -132,6 +143,7 @@ Phases execute in numeric order: 0 → 1 → 2 → 3 → 4 → 5 → 6 (decimals
 | 1. MT4 `.htm` Ingestion Vertical Slice | 1/4 | Complete    | 2026-04-20 |
 | 2. Methodology Registry + Tournament Scoring + WFO | 4/4 | Complete   | 2026-04-20 |
 | 3. MQL4 EA Generator (with look-ahead lint) | 0/TBD | Not started | - |
+| 3.1. Methodology Template Backfill | 0/TBD | Not started | - |
 | 4. Batch Orchestration + Phalanx 100 Roster + UI Port | 0/TBD | Not started | - |
 | 5. Forward-Test on Demo Broker + Hall of Fame | 0/TBD | Not started | - |
 | 6. Polish + Final Compliance + Release | 0/TBD | Not started | - |

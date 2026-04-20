@@ -76,7 +76,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### MQL4 EA Generator
 
 - [ ] **GEN-01**: Render compilable `.mq4` from `(Methodology, TraderSpec)` using a template engine (Phase 0 decides askama vs Tera)
-- [ ] **GEN-02**: Look-ahead lint pass blocks any template referencing `Close[0]`, `Open[0]`, `High[0]`, `Low[0]`, `iClose(..,0)`, `Bid`, `Ask`, or `Volume[0]` in signal-evaluation logic — built **before** the first generator template ships
+- [ ] **GEN-02**: Look-ahead lint pass blocks any template referencing `Close[0]`, `Open[0]`, `High[0]`, `Low[0]`, `iClose(..,0)`, `Bid`, `Ask`, or `Volume[0]` in signal-evaluation logic — built **before** the first generator template ships; the lint runs in CI on every commit
 - [ ] **GEN-03**: All entry signal logic must use `shift=1` or higher; multi-timeframe lookups use `iBarShift` not `0`
 - [ ] **GEN-04**: Generated EA includes mandatory risk management — ATR-based position sizing, ATR-based stop-loss, max position cap, daily and total drawdown halt thresholds
 - [ ] **GEN-05**: Magic-number sequence allocator — SQLite-backed counter in namespace 8000000-8999999, prevents collision when running multiple EAs
