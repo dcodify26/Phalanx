@@ -62,16 +62,16 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Tournament Engine
 
-- [ ] **TOURN-01**: Season state machine with phases — Submissions → Backtesting → Judging → Top-3 Selection → Forward-Test → Settlement
-- [ ] **TOURN-02**: Lab mode accepts any backtest range and any trade count; Tournament mode requires explicit IS+OOS split metadata
-- [ ] **TOURN-03**: Tournament mode rejects submissions missing IS/OOS split, modelling quality below floor, spread = 0, or fewer than 200 trades
-- [ ] **TOURN-04**: Locked symbol set per season (e.g. XAUUSD + GBPJPY for Diera-archetype seasons)
-- [ ] **TOURN-05**: Walk-forward window configurable per methodology family (default: 12mo train / 3mo test, stepped quarterly)
-- [ ] **TOURN-06**: Top-3 selection requires ≥70% positive OOS windows in addition to highest composite score
-- [ ] **TOURN-07**: Sensitivity check — score must hold within tolerance under ±10% / ±20% parameter perturbation; failures flagged
-- [ ] **TOURN-08**: Methodologies declaring more than 5 free parameters require explicit override flag (overfitting risk)
-- [ ] **TOURN-09**: Season transitions update STATE persistently; UI shows current phase and next gate
-- [ ] **TOURN-10**: Audit trail — every score, every gate decision, every top-3 selection logged with timestamp + scoring formula version
+- [x] **TOURN-01**: Season state machine with phases — Submissions → Backtesting → Judging → Top-3 Selection → Forward-Test → Settlement
+- [x] **TOURN-02**: Lab mode accepts any backtest range and any trade count; Tournament mode requires explicit IS+OOS split metadata
+- [x] **TOURN-03**: Tournament mode rejects submissions missing IS/OOS split, modelling quality below floor, spread = 0, or fewer than 200 trades
+- [x] **TOURN-04**: Locked symbol set per season (e.g. XAUUSD + GBPJPY for Diera-archetype seasons)
+- [x] **TOURN-05**: Walk-forward window configurable per methodology family (default: 12mo train / 3mo test, stepped quarterly)
+- [x] **TOURN-06**: Top-3 selection requires ≥70% positive OOS windows in addition to highest composite score
+- [x] **TOURN-07**: Sensitivity check — score must hold within tolerance under ±10% / ±20% parameter perturbation; failures flagged
+- [x] **TOURN-08**: Methodologies declaring more than 5 free parameters require explicit override flag (overfitting risk)
+- [x] **TOURN-09**: Season transitions update STATE persistently; UI shows current phase and next gate
+- [x] **TOURN-10**: Audit trail — every score, every gate decision, every top-3 selection logged with timestamp + scoring formula version
 
 ### MQL4 EA Generator
 
@@ -263,16 +263,16 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 | SCORE-06 | Phase 2 | Complete |
 | SCORE-07 | Phase 2 | Complete |
 | SCORE-08 | Phase 2 | Complete |
-| TOURN-01 | Phase 2 | Pending |
-| TOURN-02 | Phase 2 | Pending |
-| TOURN-03 | Phase 2 | Pending |
-| TOURN-04 | Phase 2 | Pending |
-| TOURN-05 | Phase 2 | Pending |
-| TOURN-06 | Phase 2 | Pending |
-| TOURN-07 | Phase 2 | Pending |
-| TOURN-08 | Phase 2 | Pending |
-| TOURN-09 | Phase 2 | Pending |
-| TOURN-10 | Phase 2 | Pending |
+| TOURN-01 | Phase 2 | Complete |
+| TOURN-02 | Phase 2 | Complete |
+| TOURN-03 | Phase 2 | Complete |
+| TOURN-04 | Phase 2 | Complete |
+| TOURN-05 | Phase 2 | Complete |
+| TOURN-06 | Phase 2 | Complete |
+| TOURN-07 | Phase 2 | Complete |
+| TOURN-08 | Phase 2 | Complete |
+| TOURN-09 | Phase 2 | Complete |
+| TOURN-10 | Phase 2 | Complete |
 | GEN-01 | Phase 3 | Pending |
 | GEN-02 | Phase 3 | Pending |
 | GEN-03 | Phase 3 | Pending |
