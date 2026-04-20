@@ -1,8 +1,10 @@
 //! Property-test invariants for the composite scoring engine.
 //! Tests 16-20 per the plan's behavior spec.
 
+#![allow(clippy::match_single_binding)]
+
 mod common;
-use common::{make_smooth_report, make_round_trip};
+use common::make_smooth_report;
 use phalanx_scoring::{
     compose::{score_report, SubmissionMode, ScoringWeights},
     breakdown::ScoreOutcome,
@@ -76,21 +78,18 @@ proptest! {
         };
 
         let outcome = score_report(&report, &default_weights(), SubmissionMode::Lab);
-        match outcome {
-            ScoreOutcome::Scored { breakdown } => {
-                prop_assert!(
-                    breakdown.final_score.is_finite(),
-                    "final_score must be finite: {}",
-                    breakdown.final_score
-                );
-                prop_assert!(
-                    breakdown.final_score >= 0.0,
-                    "final_score must be ≥ 0: {}",
-                    breakdown.final_score
-                );
-            }
-            // Rejected paths are valid outcomes for degenerate inputs
-            _ => {}
+        // Rejected paths are valid outcomes for degenerate inputs; only assert on Scored
+        if let ScoreOutcome::Scored { breakdown } = outcome {
+            prop_assert!(
+                breakdown.final_score.is_finite(),
+                "final_score must be finite: {}",
+                breakdown.final_score
+            );
+            prop_assert!(
+                breakdown.final_score >= 0.0,
+                "final_score must be ≥ 0: {}",
+                breakdown.final_score
+            );
         }
     }
 }
@@ -111,25 +110,23 @@ proptest! {
             oos_drop_ratio: raw_ratio,
         };
         let outcome = score_report(&report, &default_weights(), mode);
-        match outcome {
-            ScoreOutcome::Scored { breakdown } => {
-                // final_score = is_score × (1 - clamp(ratio, 0, 0.5))
-                // so final_score ≥ is_score × 0.5
-                let lower_bound = breakdown.is_score * 0.5;
-                prop_assert!(
-                    breakdown.final_score >= lower_bound - 1e-9,
-                    "final_score ({}) should be ≥ is_score × 0.5 ({})",
-                    breakdown.final_score,
-                    lower_bound
-                );
-                prop_assert!(
-                    breakdown.final_score <= breakdown.is_score + 1e-9,
-                    "final_score ({}) should be ≤ is_score ({})",
-                    breakdown.final_score,
-                    breakdown.is_score
-                );
-            }
-            _ => {} // rejection is also valid
+        // rejection is also a valid outcome; only assert on Scored
+        if let ScoreOutcome::Scored { breakdown } = outcome {
+            // final_score = is_score × (1 - clamp(ratio, 0, 0.5))
+            // so final_score ≥ is_score × 0.5
+            let lower_bound = breakdown.is_score * 0.5;
+            prop_assert!(
+                breakdown.final_score >= lower_bound - 1e-9,
+                "final_score ({}) should be ≥ is_score × 0.5 ({})",
+                breakdown.final_score,
+                lower_bound
+            );
+            prop_assert!(
+                breakdown.final_score <= breakdown.is_score + 1e-9,
+                "final_score ({}) should be ≤ is_score ({})",
+                breakdown.final_score,
+                breakdown.is_score
+            );
         }
     }
 }

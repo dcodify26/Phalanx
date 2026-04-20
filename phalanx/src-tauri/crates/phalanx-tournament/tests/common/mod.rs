@@ -1,4 +1,9 @@
 //! Shared test fixtures for phalanx-tournament integration tests.
+//!
+//! Each fixture function is `pub` so it can be used by all integration test
+//! files under `tests/`. Clippy flags unused functions when only a subset of
+//! tests run, so we allow dead_code here.
+#![allow(dead_code)]
 
 use chrono::NaiveDateTime;
 use phalanx_domain::backtest::SummaryMetrics;

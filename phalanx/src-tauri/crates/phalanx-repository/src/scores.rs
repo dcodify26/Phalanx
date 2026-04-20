@@ -9,6 +9,11 @@
 //!
 //! Pattern: same borrowed-input + UUID-v7 generation as `backtest_runs`.
 
+// The tuple types used in `sqlx::query_as` rows are intentionally long
+// (10 columns each). Extracting a `type RawTuple = ...` alias would
+// make the code less, not more, readable at the call sites.
+#![allow(clippy::type_complexity)]
+
 use serde::{Deserialize, Serialize};
 use sqlx::SqlitePool;
 use uuid::Uuid;

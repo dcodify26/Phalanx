@@ -69,8 +69,16 @@ pub fn build_specta_builder() -> Builder<tauri::Wry> {
         commands::get_methodology,
         commands::save_methodology,
         commands::validate_methodology_text,
-        // Plans 02-02 (SCORE-*) + 02-03 (TOURN-*) append their commands
-        // here in Wave 2. Keep this section comment block as the anchor.
+        // ── Plan 02-02 (SCORE-*) ────────────────────────────────────
+        commands::get_score_breakdown,
+        // Type-marker so specta emits ScoreCompletePayload in bindings.ts.
+        commands::_score_complete_type_marker,
+        // ── Plan 02-03 (TOURN-*) ────────────────────────────────────
+        commands::create_season,
+        commands::list_seasons,
+        commands::get_season_state,
+        commands::advance_season,
+        commands::submit_to_tournament,
     ])
 }
 
@@ -277,6 +285,7 @@ fn bringup(app: &tauri::AppHandle) -> Result<AppState, AppError> {
         db,
         config,
         registry: Arc::new(registry),
+        scoring_semaphore: Arc::new(tokio::sync::Semaphore::new(4)),
         _log_guard: log_guard,
     })
 }

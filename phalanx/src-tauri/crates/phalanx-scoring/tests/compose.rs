@@ -1,6 +1,8 @@
 //! Tests for phalanx-scoring::compose — score_report entry point.
 //! TDD RED phase.
 
+#![allow(dead_code, unused_variables, unused_imports)]
+
 mod common;
 use common::make_smooth_report;
 use phalanx_scoring::{
