@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 0: Foundation + Compliance Gates** - Tauri/Rust/SQLite scaffold, frozen methodology schema, disclaimer + demo-only gates, onboarding wizard, test infrastructure (completed 2026-04-20)
 - [x] **Phase 1: MT4 `.htm` Ingestion Vertical Slice** - Drop one .htm → see one row in Lab; parser passes against ≥5 broker locales (completed 2026-04-20)
-- [ ] **Phase 2: Methodology Registry + Tournament Scoring + WFO** - Schema-frozen registry, composite score with structural risk filter, walk-forward + OOS-degradation, season state machine
+- [x] **Phase 2: Methodology Registry + Tournament Scoring + WFO** - Schema-frozen registry, composite score with structural risk filter, walk-forward + OOS-degradation, season state machine (completed 2026-04-20)
 - [ ] **Phase 3: MQL4 EA Generator (with look-ahead lint)** - Compilable .mq4 produced from `(Methodology, TraderSpec)`; look-ahead lint built **before** first template
 - [ ] **Phase 4: Batch Orchestration + Phalanx 100 Roster + UI Port** - Generate N EAs in parallel, ingest a directory, sorted leaderboard; stand up the Phalanx 100 elite roster via qualifier tournament; brand-locked UI ported from prototype
 - [ ] **Phase 5: Forward-Test on Demo Broker + Hall of Fame** - Top-3 attached to demo with three-source verification; HoF personas swapped from synthetic to real backtest curves
@@ -130,7 +130,7 @@ Phases execute in numeric order: 0 → 1 → 2 → 3 → 4 → 5 → 6 (decimals
 |-------|----------------|--------|-----------|
 | 0. Foundation + Compliance Gates | 5/5 | Complete    | 2026-04-19 |
 | 1. MT4 `.htm` Ingestion Vertical Slice | 1/4 | Complete    | 2026-04-20 |
-| 2. Methodology Registry + Tournament Scoring + WFO | 3/4 | In Progress|  |
+| 2. Methodology Registry + Tournament Scoring + WFO | 4/4 | Complete   | 2026-04-20 |
 | 3. MQL4 EA Generator (with look-ahead lint) | 0/TBD | Not started | - |
 | 4. Batch Orchestration + Phalanx 100 Roster + UI Port | 0/TBD | Not started | - |
 | 5. Forward-Test on Demo Broker + Hall of Fame | 0/TBD | Not started | - |

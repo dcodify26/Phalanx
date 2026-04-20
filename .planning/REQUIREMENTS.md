@@ -46,7 +46,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **METHOD-03**: Schema includes: name, family (SMC/ICT/SNR/Wyckoff/Donchian/Bollinger/EMA-ribbon/harmonic/stat-arb/engulfing/gap-go), description, supported symbols, supported timeframes, parameters with defaults + ranges, MQL4 template fragment slot, public source citations
 - [ ] **METHOD-04**: Registry loaded into `Arc<RwLock<MethodologyRegistry>>` at startup; explicit reload on save (no file watcher in v1)
 - [ ] **METHOD-05**: Schema validation on every load with actionable error messages pointing to file + line
-- [ ] **METHOD-06**: In-app methodology editor with Form mode (typed fields) and YAML mode (Monaco editor) — both write to same file
+- [x] **METHOD-06**: In-app methodology editor with Form mode (typed fields) and YAML mode (Monaco editor) — both write to same file
 - [ ] **METHOD-07**: Bundled starter library with at least 8 methodologies (SMC order blocks, ICT Silver Bullet, Malaysian SNR MTF TL, Wyckoff, Donchian breakout, Bollinger mean reversion, EMA-ribbon trend, harmonic patterns)
 
 ### Scoring Engine
@@ -253,7 +253,7 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 | METHOD-03 | Phase 2 | Pending |
 | METHOD-04 | Phase 2 | Pending |
 | METHOD-05 | Phase 2 | Pending |
-| METHOD-06 | Phase 2 | Pending |
+| METHOD-06 | Phase 2 | Complete |
 | METHOD-07 | Phase 2 | Pending |
 | SCORE-01 | Phase 2 | Complete |
 | SCORE-02 | Phase 2 | Complete |

@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-04-20T07:14:13.731Z"
+last_updated: "2026-04-20T07:46:26Z"
 progress:
   total_phases: 3
   completed_phases: 2
   total_plans: 13
-  completed_plans: 12
+  completed_plans: 13
 ---
 
 # Project State
@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-04-19)
 ## Current Position
 
 Phase: 2 of 6 (Methodology Registry + Tournament Scoring + WFO)
-Plan: 3 of 4 complete — Phase 2 Wave 2 (Plans 02-02 + 02-03) both landed
-Status: Phase 2 Wave 2 complete — composite scoring engine + structural risk filter + tournament engine all shipped. Plan 02-02: `phalanx-scoring` crate gains 6 pure metric functions (log_r2, sharpe, sortino, calmar, ulcer_index, monthly_consistency), structural risk filter (martingale/grid/size-doubling detection, 4 checks), composite score_report (Lab + Tournament modes, OOS-degradation penalty clamped [0,0.5]), `scores` repository table (breakdown_json + numeric summary columns), 4 Tauri scoring commands (score_backtest, get_score, list_recent_scores, get_scoring_weights). Plan 02-03: `phalanx-tournament` pure crate gains season state machine (7-phase enum fold over append-only transition log), gate enforcement (collect-all rejections), WFO window computation (default 12/3/3 months), top-3 selection (≥70% positive OOS windows + final_score sort), sensitivity stub (Phase 4 wires real MT4 perturbation). Migration `20260420030001_tournament.sql` creates tournament_seasons + season_transitions + audit_log (open kind — no CHECK constraint). 3 repository modules (tournament_seasons, season_transitions, audit_log) all runtime sqlx::query. 5 Tauri tournament commands (create_season, list_seasons, get_season_state, advance_season, submit_to_tournament). Audit-on-everything: every gate decision, state transition, top-3 selection written to audit_log. SCORE-01..12 + TOURN-01..10 satisfied end-to-end.
-Last activity: 2026-04-20 — Plan 02-03 landed (3 atomic commits: d344bee Task 1 — pure tournament crate 36 tests; 1b322f1 Task 2 — tournament migration + 3 repository modules; f5ffbbd Task 3 — tournament service + 5 Tauri commands + audit-on-everything).
+Plan: 4 of 4 complete — Phase 2 complete (all 4 plans landed)
+Status: Phase 2 COMPLETE — Methodology registry, scoring engine, tournament engine, and full Wave 3 UI composition all shipped. Plan 02-04: Methodology Editor (FormMode + YamlMode + Monaco-YAML schema autocomplete), Tournament view (season state machine, PhaseIndicator, GateDecisionsLog, Top3SelectionPanel), Score Breakdown panel (vertical Recharts BarChart, structural risk badges, warning banner), Lab leaderboard Score column (ScoreCell per-row), 3-tab MainAppShell navigation (Lab | Methodology | Tournament, default=lab). EVENT: phalanx://score-complete singleton listener in LabView invalidates score-breakdown queries. 61 Vitest tests passing. METHOD-06 + SCORE-08 satisfied at UI layer.
+Last activity: 2026-04-20 — Plan 02-04 landed (3 atomic commits: 2e7654c Task 1 — Methodology Editor route; f7a8fe9 Task 2 — Tournament view route; e55ac63 Task 3 — Score Breakdown + leaderboard Score column + 3-tab nav).
 
-Progress: [████████▒▒] 75% (3/4 Phase 2 plans)
+Progress: [██████████] 100% (4/4 Phase 2 plans)
 
 ## Performance Metrics
 
@@ -144,6 +144,11 @@ Recent decisions affecting current work:
 - 02-03: phalanx-tournament pure crate MUST NOT depend on tokio/sqlx/tauri — services/tournament.rs is the only async/IO layer. Verified by Cargo.toml dep list.
 - 02-03: SensitivityResult stub { holds: true, perturbations: vec![] } — Phase 4 wires real MT4 perturbation execution. Stub passes all gates so Phase 2 can exercise the full pipeline without MT4 runner.
 - 02-03: Runtime sqlx::query() throughout repository modules (tournament_seasons, season_transitions, audit_log) — consistent with existing backtest_runs.rs pattern; .sqlx/ cache stays empty.
+- 02-04: Monaco YAML worker uses Vite worker.format:es to bundle yaml.worker correctly in Tauri webview. Inline _schema.v1.json via ?raw import avoids network fetch inside Tauri sandbox.
+- 02-04: Singleton phalanx://score-complete listener in LabView (not per-hook) avoids N event subscriptions for N leaderboard rows. TanStack Query deduplicates identical queryKeys for ScoreCell per-row hook pattern.
+- 02-04: breakdown_json parsed in ScoreBreakdownPanel — the TEXT blob from Rust contains full per-component metrics/weights needed for the Recharts BarChart; summary columns (final_score, is_score) are also available directly on ScoreBreakdownView.
+- 02-04: JSX rejected in .ts test setup file — used React.createElement in vi.mock factories for monaco stub. noUncheckedIndexedAccess required ! assertion on test fixture array accesses.
+- 02-04: Fake timer conflicts with waitFor internal polling in Vitest — YamlMode debounce test uses real timers + waitFor({ timeout: 2000 }) instead of vi.useFakeTimers() + vi.advanceTimersByTime.
 
 ### Pending Todos
 
