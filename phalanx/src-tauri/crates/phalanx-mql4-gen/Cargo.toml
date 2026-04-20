@@ -19,3 +19,6 @@ tera.workspace = true
 
 [dev-dependencies]
 proptest = "1.5"
+
+[lints]
+workspace = true

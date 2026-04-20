@@ -114,3 +114,14 @@ incremental = true
 #
 # See `.planning/phases/00-foundation-compliance-gates/00-RESEARCH.md`
 # §5.2 for the full doctrine.
+
+# ─── Workspace lints ───
+#
+# `result_large_err` allowed at workspace scope. AppError carries
+# `figment::Error`, `sqlx::Error`, and other foreign error types whose
+# in-stack size we don't control. Boxing every variant is API churn for
+# negligible benefit on a single-process desktop app where startup-error
+# paths run a handful of times per session. Revisit if a hot-loop function
+# ever returns Result<_, AppError>.
+[workspace.lints.clippy]
+result_large_err = "allow"

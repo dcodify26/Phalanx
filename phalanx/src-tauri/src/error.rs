@@ -4,6 +4,12 @@
 //!
 //! All variants serialise to a string so they can cross the IPC boundary
 //! cleanly (`tauri::command` requires `Result<_, AppError>` to be Serde).
+//!
+//! NOTE on enum size: `Methodology(Box<MethodologyError>)` is intentionally
+//! boxed. The methodology-error variant carries the largest payload (file
+//! path + multi-line schema validation messages); boxing it keeps `AppError`
+//! itself under clippy's `result_large_err` threshold so callers don't pay
+//! for the worst-case variant on every `Result<_, AppError>` return.
 
 use std::path::PathBuf;
 
@@ -72,10 +78,16 @@ pub enum AppError {
     /// registry. Surfaces from Plan 00-03's runtime resource-resolved
     /// smoke check (Pitfall G).
     #[error("Methodology subsystem error: {0}")]
-    Methodology(#[from] phalanx_methodology::MethodologyError),
+    Methodology(Box<phalanx_methodology::MethodologyError>),
 
     #[error("{0}")]
     Other(String),
+}
+
+impl From<phalanx_methodology::MethodologyError> for AppError {
+    fn from(e: phalanx_methodology::MethodologyError) -> Self {
+        Self::Methodology(Box::new(e))
+    }
 }
 
 impl Serialize for AppError {

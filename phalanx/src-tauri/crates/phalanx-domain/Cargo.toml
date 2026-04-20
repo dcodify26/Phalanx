@@ -27,3 +27,6 @@ specta = { workspace = true }
 # regression in a tempdir, invokes pwsh against the audit script, and
 # asserts non-zero exit code.
 tempfile = "3"
+
+[lints]
+workspace = true

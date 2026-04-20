@@ -25,23 +25,12 @@ use serde::{Deserialize, Serialize};
 
 use crate::error::AppError;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct Config {
     pub paths: PathsConfig,
     pub scoring: ScoringConfig,
     pub forward_test: ForwardTestConfig,
     pub logging: LoggingConfig,
-}
-
-impl Default for Config {
-    fn default() -> Self {
-        Self {
-            paths: PathsConfig::default(),
-            scoring: ScoringConfig::default(),
-            forward_test: ForwardTestConfig::default(),
-            logging: LoggingConfig::default(),
-        }
-    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -51,17 +40,9 @@ pub struct PathsConfig {
     pub mt4_install_root: Option<PathBuf>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct ScoringConfig {
     pub weights: ScoringWeights,
-}
-
-impl Default for ScoringConfig {
-    fn default() -> Self {
-        Self {
-            weights: ScoringWeights::default(),
-        }
-    }
 }
 
 /// Composite-score component weights. Phase 2 fills in real values;

@@ -90,3 +90,6 @@ trybuild = "1"
 # review happens. (See .planning/phases/00-foundation-compliance-gates/
 # 00-RESEARCH.md §5.2 for the COMPL-03 compile-time-absent doctrine.)
 default = []
+
+[lints]
+workspace = true
