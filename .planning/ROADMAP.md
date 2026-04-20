@@ -82,8 +82,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. The look-ahead lint pass blocks any template that references `Close[0]`, `Open[0]`, `High[0]`, `Low[0]`, `iClose(..,0)`, `Bid`, `Ask`, or `Volume[0]` inside signal-evaluation logic; the lint runs in CI on every commit and on every generation; multi-timeframe lookups must use `iBarShift`, never `0`.
   3. Every generated EA includes mandatory risk management — ATR-based position sizing, ATR-based stop-loss, max position cap, daily and total drawdown halt thresholds, broker-min/max lot clamping, and a magic-number from the SQLite-backed allocator (8000000-8999999 namespace) that cannot collide with other Phalanx EAs.
   4. Every generated EA emits a weekend-close + Friday-cutoff filter, a news-blackout window, and a broker GMT-offset input; CI snapshot tests assert that for every starter methodology × every supported symbol, the rendered MQL4 is byte-identical to the golden snapshot.
-  5. Optional `metaeditor.exe /compile` step (gated behind the COMPL-05 EULA sign-off from Phase 0) parses the `.log` output and surfaces compile errors loudly to the user; success or failure is recorded against the strategy row.
-**Plans**: TBD
+  5. (RESCOPED — GEN-09 SUPERSEDED 2026-04-20): Phalanx writes the generated `.mq4` to `MT4/Experts/` via atomic write; the user compiles the EA via their own Python-based MQL4 compile pipeline. Phalanx never invokes `metaeditor.exe` — EULA exposure sidestepped. See `.planning/compliance/metaeditor-eula-review.md` (status: N/A — SUPERSEDED).
+  **Note on criterion 4**: Phase 3 ships ONE real MQL4 template body (donchian-breakout-baseline × 2 symbols). Criterion 4's byte-identical snapshot coverage for every starter methodology × every supported symbol is completed by **Phase 3.1** (Methodology Template Backfill) per CONTEXT.md vertical-slice discipline.
+**Plans**: 4 plans (Wave 1: 03-01; Wave 2: 03-02 || 03-03; Wave 3: 03-04)
+- [ ] 03-01-PLAN.md — `shift_literal` schema extension + `phalanx-mql4-lint` crate + CI lint step + Wave 2/3 placeholder files (GEN-02, GEN-03, GEN-12)
+- [ ] 03-02-PLAN.md — `phalanx-mql4-gen` crate + donchian-breakout-baseline real MQL4 template + `_macros.tera` risk block + parameterised 8×N snapshot harness populated at 1×N (GEN-01, GEN-04, GEN-06, GEN-07, GEN-10)
+- [ ] 03-03-PLAN.md — Migration `20260420040000_generator.sql` + `magic_numbers` + `ea_files` + `MagicAllocator` (race-safe, never-reclaim) + hardened MT4/Experts/ pre-scan (GEN-05)
+- [ ] 03-04-PLAN.md — Host services + 4 Tauri commands + AppState extension + `/generate` route (Monaco MQL4 Monarch + two-pane + confirm modal) + MainAppShell 4-tab extension + GEN-09 SUPERSEDED-in-code comment (GEN-08, GEN-09 [superseded], GEN-11)
 
 ### Phase 3.1: Methodology Template Backfill
 **Goal**: Backfill MQL4 bodies for the 7 starter methodologies that Phase 3 left as placeholder, and extend the snapshot harness to cover every methodology × every supported symbol byte-identical.
@@ -142,7 +147,7 @@ Phases execute in numeric order: 0 → 1 → 2 → 3 → 4 → 5 → 6 (decimals
 | 0. Foundation + Compliance Gates | 5/5 | Complete    | 2026-04-19 |
 | 1. MT4 `.htm` Ingestion Vertical Slice | 1/4 | Complete    | 2026-04-20 |
 | 2. Methodology Registry + Tournament Scoring + WFO | 4/4 | Complete   | 2026-04-20 |
-| 3. MQL4 EA Generator (with look-ahead lint) | 0/TBD | Not started | - |
+| 3. MQL4 EA Generator (with look-ahead lint) | 0/4 | Planned | - |
 | 3.1. Methodology Template Backfill | 0/TBD | Not started | - |
 | 4. Batch Orchestration + Phalanx 100 Roster + UI Port | 0/TBD | Not started | - |
 | 5. Forward-Test on Demo Broker + Hall of Fame | 0/TBD | Not started | - |
