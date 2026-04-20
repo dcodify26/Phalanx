@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-04-20T07:00:00.000Z"
+last_updated: "2026-04-20T07:14:13.731Z"
 progress:
   total_phases: 3
   completed_phases: 2
   total_plans: 13
-  completed_plans: 10
+  completed_plans: 12
 ---
 
 # Project State
@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-04-19)
 ## Current Position
 
 Phase: 2 of 6 (Methodology Registry + Tournament Scoring + WFO)
-Plan: 1 of 4 complete — Phase 2 wave 1 closed
-Status: Phase 2 wave 1 complete — methodology registry + atomic save + 4 Tauri commands + 8 starter methodologies + Wave 2 infrastructure stubs all shipped. `phalanx-methodology` crate gains `MethodologyRegistry` (tokio::sync::RwLock<HashMap<Id, Methodology>> + per-id save mutex map; `Arc<tokio::sync::Mutex<()>>` per-id from a `std::sync::Mutex<HashMap<Id, Arc<Mutex>>>` get-or-insert lookup), `save_atomic` (tempfile + sync_all + rename), and `JsonValue` newtype wrapper (custom Serialize/Deserialize round-tripping serde_json::Value through a JSON-encoded string at the IPC boundary; specta 2.0.0-rc.24 emits broken recursive `Value`/`Vec<Value>` references for serde_json::Value otherwise). Bundled methodology library expands from 1 → 8 (METHOD-07): smc-order-blocks, ict-silver-bullet, malaysian-snr-mtf-tl, wyckoff-spring-upthrust, donchian-breakout-baseline (Plan 00-03), bollinger-mean-reversion, ema-ribbon-trend, harmonic-bat-pattern. Each ships a placeholder .tera template (Phase 3 GEN-XX fills MQL4 bodies). 4 typed Tauri commands surfaced in bindings.ts (listMethodologies, getMethodology, saveMethodology, validateMethodologyText) backing Plan 02-04's Methodology Editor route. AppState gains `pub registry: Arc<MethodologyRegistry>`; bringup loads via `BaseDirectory::Resource`; methodology_smoke_check expanded to iterate every bundled methodology (1 → 8). tauri.conf.json bundle.resources extends from 4 → 18 entries. Pre-declared infrastructure for Wave 2 plans (02-02 + 02-03): services/scoring.rs + services/tournament.rs + commands/scoring.rs + commands/tournament.rs + phalanx-repository::{scores, tournament_seasons, season_transitions, audit_log} placeholder modules; AppError::Scoring + AppError::Tournament variants; SCORING_FORMULA_VERSION pre-declared const. Wave 2 plans OVERWRITE the placeholder files (full Write, not Edit) — no merge conflict because placeholders are single-line stubs. Workspace: 187/187 (was 166; +21 net new = 17 from Tasks 1+2 in phalanx-methodology + 4 from Task 3's tests/methodology.rs). pnpm tsc + clippy + vitest 38/38 all clean. Schema_version stays at 1 — no Phase 2 schema bump per the FROZEN contract from Plan 00-03. METHOD-01..07 satisfied end-to-end at the data + IPC layer; Plan 02-04 will surface them in the UI.
-Last activity: 2026-04-20 — Plan 02-01 landed (3 atomic commits: dfc5daf Task 1 — MethodologyRegistry + save_atomic + JsonValue + 10 new tests; 67f9d34 Task 2 — 7 starter methodology YAMLs + 7 placeholder .tera + bundle.resources extension + smoke check expansion + 7 per-starter validation tests; 7f04cca Task 3 — AppState wiring + 4 Tauri commands + service layer + 6 Wave-2 placeholders + AppError::Scoring/Tournament + 4 service smoke tests).
+Plan: 2 of 4 complete — Phase 2 wave 2 in progress (02-02 done, 02-03 done in parallel)
+Status: Phase 2 wave 2 in progress — pure scoring crate shipped (29 tests, SCORE-01..08 satisfied). `phalanx-scoring` crate: 6 metric functions (log_r2, sharpe, sortino, calmar, ulcer_index, monthly_consistency) + structural-risk filter (martingale/grid/asymmetric_payoff) running BEFORE scoring + `compose_weighted` with weight renormalisation + `score_report` 5-stage pipeline + OOS drop_ratio clamped [0, 0.5] + SCORING_FORMULA_VERSION = 1. `scores` table migration at schema_version 3. `phalanx-repository::scores` CRUD (insert, get, list). Eager post-ingest scoring via `services::scoring::spawn_score_after_ingest` (tokio::spawn, 4-permit semaphore in AppState). `commands::get_score_breakdown` + `_score_complete_type_marker`. `bindings.ts` regenerated with ScoreBreakdownView + ScoreCompletePayload. 262/262 workspace tests pass (was 187). Pure crate verified (no direct tokio/sqlx/tauri in Cargo.toml). SCORE-01..08 all satisfied.
+Last activity: 2026-04-20 — Plan 02-02 landed (3 atomic commits: eeae625 Task 1 — pure scoring crate + 29 tests; 3164858 Task 2 — scores migration + repository CRUD; 4217490 Task 3 — eager scoring service + Tauri command + bindings).
 
-Progress: [███▒▒▒▒▒▒▒] 25% (1/4 Phase 2 plans)
+Progress: [█████▒▒▒▒▒] 50% (2/4 Phase 2 plans)
 
 ## Performance Metrics
 
@@ -47,6 +47,7 @@ Progress: [███▒▒▒▒▒▒▒] 25% (1/4 Phase 2 plans)
 - Trend: — (no data yet)
 
 *Updated after each plan completion*
+| Phase 02 P02 | 150 | 3 tasks | 25 files |
 
 ## Accumulated Context
 
@@ -134,6 +135,7 @@ Recent decisions affecting current work:
 - 02-01: MethodologyError gains IdMismatch + DuplicateId + NotFound variants. AppError::Methodology already exists; no AppError change needed for these.
 - 02-01: specta workspace dep features += `serde_json` (was just `derive`, `chrono`, `rust_decimal`). Required so Methodology can derive specta::Type even with the JsonValue wrapper — adding `#[derive(specta::Type)]` to Parameter forced the feature flag.
 - 02-01: Schema_version stays at 1 — no Phase 2 schema bump per the FROZEN contract from Plan 00-03. METHOD-02 honoured.
+- [Phase 02]: SCORING_FORMULA_VERSION = 1 locked; structural-risk filter runs before scoring (SCORE-04); OOS drop_ratio clamped [0, 0.5]; ScoringWeights defined in scoring crate not host (pure crate constraint); scores table breakdown_json blob + numeric summary columns; eager scoring via tokio::spawn with 4-permit semaphore
 
 ### Pending Todos
 

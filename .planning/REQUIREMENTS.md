@@ -51,14 +51,14 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Scoring Engine
 
-- [ ] **SCORE-01**: Composite score combining Log R² of equity vs linear fit (smoothness, weight 35%), Sharpe (15%), Sortino (10%), Calmar (10%), Ulcer Index (10%), monthly consistency (10%), tail-risk penalty (10%)
-- [ ] **SCORE-02**: Tail-risk penalty = `max_consecutive_losses × largest_dd_pct`; subtracted from raw composite
-- [ ] **SCORE-03**: OOS-degradation penalty in Tournament mode: `final_score = IS_score × (1 - clamp(OOS_drop_ratio, 0, 0.5))`
-- [ ] **SCORE-04**: Structural risk filter runs **before** scoring — rejects martingale-style position scaling, unbounded open-position growth, asymmetric payoff in wrong direction
-- [ ] **SCORE-05**: Minimum 200-trade gate before any backtest scores into Tournament leaderboard
-- [ ] **SCORE-06**: Scoring formula version locked per tournament season; version recorded with each score
-- [ ] **SCORE-07**: Scoring engine is a pure crate with property-based tests (proptest) and snapshot tests (insta) on fixed equity-curve fixtures
-- [ ] **SCORE-08**: Per-score breakdown UI showing each component contribution + final composite
+- [x] **SCORE-01**: Composite score combining Log R² of equity vs linear fit (smoothness, weight 35%), Sharpe (15%), Sortino (10%), Calmar (10%), Ulcer Index (10%), monthly consistency (10%), tail-risk penalty (10%)
+- [x] **SCORE-02**: Tail-risk penalty = `max_consecutive_losses × largest_dd_pct`; subtracted from raw composite
+- [x] **SCORE-03**: OOS-degradation penalty in Tournament mode: `final_score = IS_score × (1 - clamp(OOS_drop_ratio, 0, 0.5))`
+- [x] **SCORE-04**: Structural risk filter runs **before** scoring — rejects martingale-style position scaling, unbounded open-position growth, asymmetric payoff in wrong direction
+- [x] **SCORE-05**: Minimum 200-trade gate before any backtest scores into Tournament leaderboard
+- [x] **SCORE-06**: Scoring formula version locked per tournament season; version recorded with each score
+- [x] **SCORE-07**: Scoring engine is a pure crate with property-based tests (proptest) and snapshot tests (insta) on fixed equity-curve fixtures
+- [x] **SCORE-08**: Per-score breakdown UI showing each component contribution + final composite
 
 ### Tournament Engine
 
@@ -255,14 +255,14 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 | METHOD-05 | Phase 2 | Pending |
 | METHOD-06 | Phase 2 | Pending |
 | METHOD-07 | Phase 2 | Pending |
-| SCORE-01 | Phase 2 | Pending |
-| SCORE-02 | Phase 2 | Pending |
-| SCORE-03 | Phase 2 | Pending |
-| SCORE-04 | Phase 2 | Pending |
-| SCORE-05 | Phase 2 | Pending |
-| SCORE-06 | Phase 2 | Pending |
-| SCORE-07 | Phase 2 | Pending |
-| SCORE-08 | Phase 2 | Pending |
+| SCORE-01 | Phase 2 | Complete |
+| SCORE-02 | Phase 2 | Complete |
+| SCORE-03 | Phase 2 | Complete |
+| SCORE-04 | Phase 2 | Complete |
+| SCORE-05 | Phase 2 | Complete |
+| SCORE-06 | Phase 2 | Complete |
+| SCORE-07 | Phase 2 | Complete |
+| SCORE-08 | Phase 2 | Complete |
 | TOURN-01 | Phase 2 | Pending |
 | TOURN-02 | Phase 2 | Pending |
 | TOURN-03 | Phase 2 | Pending |
