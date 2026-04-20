@@ -4,18 +4,49 @@ name: Donchian Breakout (Baseline)
 family: donchian
 description: |
   Classic Donchian channel breakout — entry on close above the prior
-  20-bar high (long) or below the prior 20-bar low (short). Exit on
-  opposite-channel touch. Baseline reference for Phase 2 registry tests.
-symbols: [XAUUSD, EURUSD]
+  N-bar high (long) or below the prior N-bar low (short). Exit on
+  opposite-channel touch. ATR-based position sizing and stop-loss.
+  Baseline reference for Phase 2 registry tests and Phase 3 generator.
+symbols: [XAUUSD, GBPJPY]
 timeframes: [H1, H4]
 parameters:
-  - { name: lookback, kind: int, default: 20, min: 5, max: 200, description: "Channel lookback bars" }
-  - { name: risk_pct, kind: float, default: 0.5, min: 0.1, max: 2.0, description: "Risk % per trade" }
+  - name: channel_period
+    kind: int
+    default: 20
+    min: 5
+    max: 200
+    description: "Donchian channel lookback bars"
+  - name: atr_period
+    kind: int
+    default: 14
+    min: 5
+    max: 50
+    description: "ATR period for position sizing and stop-loss"
+  - name: atr_mult
+    kind: float
+    default: 2.0
+    min: 0.5
+    max: 5.0
+    description: "ATR multiplier for stop-loss distance"
+  - name: risk_pct
+    kind: float
+    default: 1.0
+    min: 0.1
+    max: 2.0
+    description: "Risk % of free margin per trade"
+  - name: entry_shift
+    kind: shift_literal
+    default: 1
+    min: 1
+    description: "Bar shift for entry signal (1 = last closed bar; schema rejects < 1 to prevent look-ahead)"
 template: donchian-breakout-baseline.v1.tera
 citations:
   - title: "Turtle Trading System Original Rules"
     url: "https://www.tradingblox.com/originalturtles/rules.htm"
     kind: pdf
+  - title: "Donchian Channel - Investopedia"
+    url: "https://www.investopedia.com/terms/d/donchianchannel.asp"
+    kind: article
 risk_hints:
   expected_trades_per_month: { min: 4, max: 12 }
   expected_drawdown_pct: { max: 25 }

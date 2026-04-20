@@ -40,13 +40,15 @@ fn sample_validates() {
     assert_eq!(m.id, "donchian-breakout-baseline");
     assert_eq!(m.family, Family::Donchian);
     assert_eq!(m.template, "donchian-breakout-baseline.v1.tera");
-    assert_eq!(m.symbols, vec!["XAUUSD".to_string(), "EURUSD".to_string()]);
-    assert_eq!(m.parameters.len(), 2);
-    assert_eq!(m.parameters[0].name, "lookback");
+    // Plan 03-02 updated symbols to [XAUUSD, GBPJPY] per TOURN-04 default symbols.
+    assert_eq!(m.symbols, vec!["XAUUSD".to_string(), "GBPJPY".to_string()]);
+    // Plan 03-02 added channel_period, atr_period, atr_mult, risk_pct, entry_shift (5 params)
+    assert_eq!(m.parameters.len(), 5);
+    assert_eq!(m.parameters[0].name, "channel_period");
     assert_eq!(m.parameters[0].kind, ParameterKind::Int);
-    assert_eq!(m.parameters[1].name, "risk_pct");
-    assert_eq!(m.parameters[1].kind, ParameterKind::Float);
-    assert_eq!(m.citations.len(), 1);
+    assert_eq!(m.parameters[4].name, "entry_shift");
+    assert_eq!(m.parameters[4].kind, ParameterKind::ShiftLiteral);
+    assert_eq!(m.citations.len(), 2);  // original turtle-trading + investopedia
     assert!(m.risk_hints.is_some());
 }
 

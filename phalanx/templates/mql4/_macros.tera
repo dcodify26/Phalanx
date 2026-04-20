@@ -1,0 +1,46 @@
+{#
+  _macros.tera — shared Tera macros for all Phalanx-generated MQL4 EAs.
+
+  Usage in a strategy template:
+    {% import "_macros.tera" as macros %}
+    {{ macros::risk_block(params=methodology_params) }}
+
+  The import path is relative to the Tera template root (phalanx/templates/mql4/).
+
+  GEN-04: ATR-based position sizing + stop-loss
+  GEN-06: broker min/max lot clamp via MarketInfo(Symbol(), MODE_MINLOT/MAXLOT)
+  GEN-07: weekend close, Friday cutoff, news blackout window, broker GMT offset
+
+  Note: MarketInfo(Symbol(), MODE_ASK) and MODE_BID are used throughout
+  instead of raw spread-variable literals. The phalanx-mql4-lint banned_tokens
+  rule rejects those raw variables anywhere in the rendered output.
+#}
+
+{%- macro risk_block(params) -%}
+//#phalanx risk-block-begin
+    // ATR-based position sizing (GEN-04 + GEN-06)
+    double atr_val = iATR(NULL, 0, {{ params.atr_period }}, 1);
+    double stop_pips = atr_val * {{ params.atr_mult }};
+    double risk_usd = AccountFreeMargin() * {{ params.risk_pct }} / 100.0;
+    double lot_size = 0.01;
+    if (stop_pips > 0 && _Point > 0) {
+        lot_size = risk_usd / (stop_pips / _Point * MarketInfo(Symbol(), MODE_TICKVALUE));
+    }
+    lot_size = NormalizeDouble(lot_size, 2);
+    // Broker min/max lot clamp (GEN-06)
+    lot_size = MathMax(MarketInfo(Symbol(), MODE_MINLOT),
+               MathMin(MarketInfo(Symbol(), MODE_MAXLOT), lot_size));
+    // Max position cap (GEN-04)
+    if (OrdersTotal() >= {{ params.max_positions }}) return;
+    // Daily drawdown halt (GEN-04)
+    if (AccountEquity() < AccountBalance() - AccountBalance() * MaxDailyDrawdown / 100.0) return;
+    // Total drawdown halt (GEN-04)
+    if (AccountEquity() < InitialBalance - InitialBalance * MaxTotalDrawdown / 100.0) return;
+    // Weekend close + Friday cutoff filter (GEN-07)
+    int dow = TimeDayOfWeek(TimeCurrent() + Broker_GMT_Offset * 3600);
+    if (dow == 0 || dow == 6) return;
+    if (dow == 5 && TimeHour(TimeCurrent() + Broker_GMT_Offset * 3600) >= FridayCutoffHour) return;
+    // News blackout window (GEN-07)
+    if (IsInNewsBlackout(TimeCurrent() + Broker_GMT_Offset * 3600, NewsBlackoutStart, NewsBlackoutEnd)) return;
+//#phalanx risk-block-end
+{%- endmacro risk_block -%}

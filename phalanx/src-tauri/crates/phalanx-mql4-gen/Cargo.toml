@@ -24,6 +24,8 @@ phalanx-mql4-lint = { path = "../phalanx-mql4-lint" }
 # Keep proptest for the properties harness (Phase 0 baseline, reused in Phase 3.1)
 proptest = "1.5"
 serde_norway.workspace = true
+# regex for lint_integration test assertions
+regex = "1"
 
 [lints]
 workspace = true
