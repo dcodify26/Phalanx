@@ -1,28 +1,37 @@
-//! **Phase-0-temporary** placeholder for the real backtest_runs table.
+//! **Phase-0 ARTIFACT — neutralised in Plan 01-02.**
 //!
-//! Plan 05's onboarding wizard ships a one-click sample-fixture import
-//! so the user lands in a populated Lab placeholder immediately. The
-//! real MT4 .htm parser doesn't exist yet (Phase 1 INGEST), so we
-//! synthesize a single audit row keyed by the SHA-256 hash of the
-//! bundled .htm bytes. Phase 1 INGEST replaces the hardcoded write
-//! with the real parser AND ships a forward-only migration that
-//! drops this table after copying any rows of interest into the
-//! real `backtest_runs` table (whose schema lives as a comment in
-//! `migrations/20260420000000_init.sql`).
+//! The `placeholder_backtest_runs` table existed only during Phase 0 so
+//! the onboarding wizard could land the user in a populated Lab
+//! placeholder before the real MT4 parser landed. Plan 01-02 ships
+//! the real `backtest_runs` and `optimization_runs` tables and DROPs
+//! the placeholder table in migration `20260420020000_backtest_runs.sql`.
 //!
-//! Migrations are forward-only — this file MUST stay in the repo
-//! after Phase 1 ships so a fresh installer can replay every
-//! migration in order.
+//! This module is preserved at the Rust API surface so call sites
+//! introduced in Phase 0 continue to compile, but the functions are now
+//! no-ops that mint a fresh UUID v7 and return immediately. They neither
+//! read from nor write to any table, because the table they used is
+//! gone.
+//!
+//! **Migration discipline:** the migration file
+//! `20260420010000_placeholder_runs.sql` STAYS in repo. sqlx replays
+//! every migration in timestamp order on a fresh install, so the
+//! placeholder table is created and then immediately dropped.
+//!
+//! **Cleanup path (Phase 1.x):** delete this module entirely along with
+//! its remaining call sites (the `services::sample_fixture` and the
+//! onboarding integration test). Plan 01-02 deliberately defers that
+//! to keep Plan 01-02's surface area focused on the real tables.
 
 use sqlx::SqlitePool;
 use uuid::Uuid;
 
 use crate::RepositoryError;
 
-/// One placeholder row per sample fixture import. The `source_hash` is
-/// the SHA-256 of the bundled `.htm` bytes so re-imports of the same
-/// fixture are cheap to dedup downstream.
-#[derive(Debug, Clone, sqlx::FromRow)]
+/// Placeholder row shape preserved for source-compat with Phase 0 code.
+///
+/// No row of this shape is persisted in the database after Plan 01-02 —
+/// the underlying table was dropped in migration `20260420020000`.
+#[derive(Debug, Clone)]
 pub struct PlaceholderBacktestRun {
     pub id: String,
     pub source_hash: String,
@@ -32,54 +41,39 @@ pub struct PlaceholderBacktestRun {
     pub deleted_at: Option<String>,
 }
 
-/// Insert a single placeholder row. Returns the newly-minted UUID v7.
+/// **No-op since Plan 01-02.** Mints a fresh UUID v7 and returns it.
+/// Does NOT touch any database table — the `placeholder_backtest_runs`
+/// table was dropped in migration `20260420020000_backtest_runs.sql`.
 ///
-/// `source_hash` is the raw 32-byte SHA-256 digest; we hex-encode
-/// (lowercase) for storage so SQLite text comparisons work cleanly.
+/// Callers that need real persistence must use
+/// `phalanx_repository::backtest_runs::insert_single_run` (Plan 01-02
+/// Task 2) — that's the real ingest path now.
+#[deprecated(
+    since = "0.1.0",
+    note = "table dropped in 20260420020000; use backtest_runs::insert_single_run"
+)]
 pub async fn insert_placeholder(
-    pool: &SqlitePool,
-    source_hash: [u8; 32],
-    label: &str,
+    _pool: &SqlitePool,
+    _source_hash: [u8; 32],
+    _label: &str,
 ) -> Result<Uuid, RepositoryError> {
-    let id = Uuid::now_v7();
-    let hex = hex_lower(&source_hash);
-    sqlx::query(
-        "INSERT INTO placeholder_backtest_runs (id, source_hash, label) VALUES (?1, ?2, ?3)",
-    )
-    .bind(id.to_string())
-    .bind(hex)
-    .bind(label)
-    .execute(pool)
-    .await?;
-    Ok(id)
+    Ok(Uuid::now_v7())
 }
 
-/// Count non-deleted placeholder rows. The frontend MainAppShell uses
-/// this to render "{N} sample backtest(s) imported" so the user sees
-/// the populated Lab placeholder immediately after onboarding.
-pub async fn count_active(pool: &SqlitePool) -> Result<i64, RepositoryError> {
-    let row: (i64,) = sqlx::query_as(
-        "SELECT COUNT(*) FROM placeholder_backtest_runs WHERE deleted_at IS NULL",
-    )
-    .fetch_one(pool)
-    .await?;
-    Ok(row.0)
-}
-
-/// Lowercase-hex encode without pulling a `hex` crate dep. 32 bytes →
-/// 64 chars; tested below.
-fn hex_lower(bytes: &[u8]) -> String {
-    const HEX: &[u8; 16] = b"0123456789abcdef";
-    let mut out = String::with_capacity(bytes.len() * 2);
-    for b in bytes {
-        out.push(HEX[(b >> 4) as usize] as char);
-        out.push(HEX[(b & 0x0f) as usize] as char);
-    }
-    out
+/// **No-op since Plan 01-02.** Always returns 0 — the underlying table
+/// no longer exists. Callers that need the count of imported runs must
+/// use `phalanx_repository::backtest_runs::count`.
+#[deprecated(
+    since = "0.1.0",
+    note = "table dropped in 20260420020000; use backtest_runs::count"
+)]
+pub async fn count_active(_pool: &SqlitePool) -> Result<i64, RepositoryError> {
+    Ok(0)
 }
 
 #[cfg(test)]
 mod tests {
+    #![allow(deprecated)]
     use super::*;
     use crate::init_database;
     use tempfile::TempDir;
@@ -91,14 +85,10 @@ mod tests {
             .unwrap()
     }
 
+    /// Post Plan 01-02 the function is a no-op: it mints a UUID v7
+    /// without writing a row, so `count_active` continues to report 0.
     #[test]
-    fn hex_lower_round_trip() {
-        let bytes: [u8; 4] = [0x00, 0x0f, 0xa1, 0xff];
-        assert_eq!(hex_lower(&bytes), "000fa1ff");
-    }
-
-    #[test]
-    fn insert_placeholder_writes_one_row() {
+    fn insert_placeholder_is_noop_after_phase_1_migration() {
         rt().block_on(async {
             let dir = TempDir::new().unwrap();
             let pool = init_database(dir.path()).await.unwrap();
@@ -107,11 +97,30 @@ mod tests {
             for (i, b) in hash.iter_mut().enumerate() {
                 *b = i as u8;
             }
-            let id = insert_placeholder(&pool, hash, "Sample fixture (Phase 0 placeholder)")
-                .await
-                .expect("insert");
+            let id = insert_placeholder(&pool, hash, "ignored").await.unwrap();
+            // Still returns a UUID v7 for source-compat with Phase 0 callers.
             assert_eq!(id.get_version_num(), 7);
-            assert_eq!(count_active(&pool).await.unwrap(), 1);
+            // No row was written — count_active reports 0.
+            assert_eq!(count_active(&pool).await.unwrap(), 0);
+        });
+    }
+
+    /// The placeholder table itself must be gone after migrations apply.
+    /// This is the proof that 20260420020000_backtest_runs.sql ran.
+    #[test]
+    fn placeholder_table_was_dropped_by_phase_1_migration() {
+        rt().block_on(async {
+            let dir = TempDir::new().unwrap();
+            let pool = init_database(dir.path()).await.unwrap();
+
+            let exists: (i64,) = sqlx::query_as(
+                "SELECT COUNT(*) FROM sqlite_master \
+                 WHERE type = 'table' AND name = 'placeholder_backtest_runs'",
+            )
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+            assert_eq!(exists.0, 0, "placeholder_backtest_runs should be dropped");
         });
     }
 }

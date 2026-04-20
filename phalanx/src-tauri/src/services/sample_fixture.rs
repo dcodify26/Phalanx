@@ -13,10 +13,13 @@
 //!   3. Write one row to the Phase-0-temporary
 //!      `placeholder_backtest_runs` table.
 //!
-//! Phase 1 INGEST replaces the row write with a real parser invocation
-//! AND ships a forward-only migration that drops the placeholder table
-//! after copying any rows of interest into the real `backtest_runs`
-//! table.
+//! **Plan 01-02 update:** the placeholder table is dropped by migration
+//! `20260420020000_backtest_runs.sql`. The call to `insert_placeholder`
+//! below now no-ops (returns Ok without writing). The bundled-file read
+//! and SHA-256 hash still execute exactly as before so the onboarding UX
+//! is unchanged in Phase 0 mode. Plan 01-03 will replace this entire
+//! function with the real `services::ingest::run` pipeline that calls
+//! `phalanx_mt4_parser::parse_report` then writes to `backtest_runs`.
 
 use sha2::{Digest, Sha256};
 use tauri::path::BaseDirectory;
@@ -62,6 +65,9 @@ pub async fn import_bundled(
     hasher.update(&bytes);
     let digest: [u8; 32] = hasher.finalize().into();
 
+    // Plan 01-02: insert_placeholder is now a no-op (table dropped). Plan
+    // 01-03 replaces this whole function with the real ingest pipeline.
+    #[allow(deprecated)]
     phalanx_repository::placeholder_backtest_runs::insert_placeholder(
         &state.db,
         digest,

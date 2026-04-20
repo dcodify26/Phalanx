@@ -79,11 +79,16 @@ fn state_machine_advances_through_every_step() {
             OnboardingStep::SampleFixture,
         );
 
-        // Import sample fixture (placeholder repository write).
+        // Import sample fixture (Plan 01-02: insert_placeholder is now a
+        // no-op since the underlying placeholder_backtest_runs table was
+        // dropped by migration 20260420020000. The state-machine
+        // assertions below still hold because the onboarding step
+        // advancement is independent of the placeholder write.).
         let mut hash = [0u8; 32];
         for (i, b) in hash.iter_mut().enumerate() {
             *b = (i as u8).wrapping_mul(3);
         }
+        #[allow(deprecated)]
         phalanx_repository::placeholder_backtest_runs::insert_placeholder(
             &pool, hash, "Sample fixture (Phase 0 placeholder)",
         )
