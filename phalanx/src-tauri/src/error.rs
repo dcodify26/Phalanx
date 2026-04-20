@@ -125,6 +125,27 @@ pub enum AppError {
     #[error("Tournament error: {0}")]
     Tournament(String),
 
+    // ── Phase 03 (Plan 03-04: generator) ─────────────────────────────────────
+    // Pre-declared by Plan 03-01 Task 3 so Plans 03-02 / 03-03 / 03-04 can
+    // use these variants without touching shared error.rs in parallel.
+    // Plan 03-04 wires From<> impls for Generator + Lint.
+    // Plan 03-03 wires From<RepositoryError::MagicNamespaceExhausted> → MagicExhausted.
+    // DO NOT add From<> impls here — downstream plans own those.
+
+    /// MQL4 generator subsystem error. Plan 03-04 fills the body.
+    #[error("generator error: {0}")]
+    Generator(String),
+
+    /// Look-ahead lint failure. Plan 03-04 fills the body.
+    #[error("lint error: {0}")]
+    Lint(String),
+
+    /// Magic number namespace exhausted (>= 1M claimed in the 8_000_000..8_999_999 range).
+    /// Panic-replacement: surface gracefully via this variant instead of unwrap/panic.
+    #[error("magic number namespace exhausted")]
+    MagicExhausted,
+    // ─────────────────────────────────────────────────────────────────────────
+
     #[error("{0}")]
     Other(String),
 }

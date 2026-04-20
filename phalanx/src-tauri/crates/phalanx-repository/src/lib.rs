@@ -47,6 +47,12 @@ pub mod scores;
 pub mod season_transitions;
 pub mod tournament_seasons;
 
+// ── Phase 03 ─────────────────────────────────────────────────────────────────
+// Plan 03-01 Task 3 pre-declared placeholders for Phase 3 Wave 2 + Wave 3.
+// Plan 03-03 OVERWRITES magic_numbers.rs + ea_files.rs via full Write.
+pub mod ea_files;
+pub mod magic_numbers;
+
 /// Repository-layer errors. Mapped into `AppError` by the host via
 /// the `#[from] sqlx::Error` impl.
 #[derive(Debug, thiserror::Error)]

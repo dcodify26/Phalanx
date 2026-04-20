@@ -18,3 +18,8 @@ pub mod storage_safety;
 // without conflicting on this file.
 pub mod scoring;
 pub mod tournament;
+
+// ── Phase 03 ─────────────────────────────────────────────────────────────────
+// Plan 03-01 Task 3 pre-declared placeholders for Wave 2 + Wave 3 plans.
+// Plan 03-04 OVERWRITES services/generate.rs via full Write (not Edit).
+pub mod generate;

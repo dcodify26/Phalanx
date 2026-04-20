@@ -25,6 +25,14 @@ pub mod ping;
 pub mod scoring;
 pub mod tournament;
 
+// ── Phase 03 ─────────────────────────────────────────────────────────────────
+// Plan 03-01 Task 3 pre-declared placeholders for Wave 2 + Wave 3 plans.
+// Plan 03-04 OVERWRITES commands/generate.rs via full Write (not Edit).
+// NOTE: collect_commands![] in lib.rs is the shared file Plan 03-04 must
+// register generate commands through; see the Phase 03 section comment in
+// lib.rs for the coordination marker.
+pub mod generate;
+
 pub use disclaimer::*;
 pub use ingest::*;
 pub use methodology::*;
@@ -38,3 +46,6 @@ pub use ping::*;
 pub use scoring::*;
 #[allow(unused_imports)]
 pub use tournament::*;
+// Plan 03-01 placeholder — empty re-export until Plan 03-04 fills the module.
+#[allow(unused_imports)]
+pub use generate::*;
