@@ -9,12 +9,32 @@
 
 pub mod disclaimer;
 pub mod ingest;
+pub mod methodology;
 pub mod mt4;
 pub mod onboarding;
 pub mod ping;
 
+// Plan 02-01 Task 3 pre-declared placeholders for Wave 2 plans. Each
+// file is a single-line stub Plan 02-02 / Plan 02-03 OVERWRITES with
+// the real Tauri command surface. Pre-declared so the downstream plans
+// don't have to edit commands/mod.rs and can run in parallel without
+// conflicting on this file. NOTE: collect_commands![] in lib.rs is the
+// shared file Wave 2 plans must register their commands through;
+// see .planning/phases/02-methodology-tournament-scoring/02-02-PLAN.md
+// for that coordination.
+pub mod scoring;
+pub mod tournament;
+
 pub use disclaimer::*;
 pub use ingest::*;
+pub use methodology::*;
 pub use mt4::*;
 pub use onboarding::*;
 pub use ping::*;
+// Plan 02-01 placeholders — empty re-export until Plans 02-02/03 fill
+// the modules with real Tauri commands. `unused_imports` suppressed
+// because today these glob exports legitimately surface nothing.
+#[allow(unused_imports)]
+pub use scoring::*;
+#[allow(unused_imports)]
+pub use tournament::*;

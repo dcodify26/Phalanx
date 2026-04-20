@@ -17,7 +17,7 @@
 //! Why this matters: a crash mid-write must NEVER leave a half-written
 //! YAML on disk that fails schema validation at next startup. The temp
 //! + rename pattern means the only two on-disk states are "old bytes"
-//! and "new bytes" — never "half of new".
+//!   and "new bytes" — never "half of new".
 
 use std::fs;
 use std::io::Write;

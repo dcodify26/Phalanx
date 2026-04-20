@@ -36,6 +36,12 @@ use crate::error::AppError;
 /// Build the tauri-specta `Builder` with every IPC command + event the
 /// app exposes. Single source of truth shared by `run()` and the
 /// `bindings` generator binary.
+///
+/// NOTE for Wave 2 plans (02-02 + 02-03): the `collect_commands![]`
+/// block is the shared file you both extend. The block is structured
+/// section-by-section to make additions diff-friendly. Append your
+/// commands in the appropriate section and don't reorder existing
+/// entries.
 pub fn build_specta_builder() -> Builder<tauri::Wry> {
     Builder::<tauri::Wry>::new().commands(collect_commands![
         commands::ping,
@@ -58,6 +64,13 @@ pub fn build_specta_builder() -> Builder<tauri::Wry> {
         // the event payload type the frontend listens for. Not invoked
         // at runtime; documented in commands::_ingest_progress_type_marker.
         commands::_ingest_progress_type_marker,
+        // ── Plan 02-01 (METHOD-01..07) ───────────────────────────────
+        commands::list_methodologies,
+        commands::get_methodology,
+        commands::save_methodology,
+        commands::validate_methodology_text,
+        // Plans 02-02 (SCORE-*) + 02-03 (TOURN-*) append their commands
+        // here in Wave 2. Keep this section comment block as the anchor.
     ])
 }
 
@@ -202,6 +215,8 @@ pub fn run() {
 /// async db init.
 fn bringup(app: &tauri::AppHandle) -> Result<AppState, AppError> {
     use crate::services::storage_safety;
+    use std::sync::Arc;
+    use tauri::path::BaseDirectory;
 
     // 1. Resolve + safety-check storage directory.
     let storage_dir = storage_safety::default_storage_dir(app)?;
@@ -236,19 +251,32 @@ fn bringup(app: &tauri::AppHandle) -> Result<AppState, AppError> {
     // 4. Load config.
     let config = config::Config::load(&app_config_dir)?;
 
-    // 5. Single highest-signal startup line — captures the four locations
+    // 5. Load methodology registry from the bundled directory. Uses
+    // the SAME BaseDirectory::Resource resolution path the smoke check
+    // uses, so dev (project files) and packaged (bundle resources)
+    // both land at the right tree.
+    let methodologies_dir = app
+        .path()
+        .resolve("methodologies", BaseDirectory::Resource)?;
+    let registry = runtime
+        .block_on(async { phalanx_methodology::MethodologyRegistry::load_from_dir(methodologies_dir).await })?;
+    let registry_count = runtime.block_on(async { registry.list().await }).len();
+
+    // 6. Single highest-signal startup line — captures the locations
     // ops will need when something goes sideways at boot.
     tracing::info!(
         storage_dir = %storage_dir.display(),
         log_dir = %app_data_dir.join("logs").display(),
         config_dir = %app_config_dir.display(),
         sqlx_pool_size = 8,
+        registry_count,
         "phalanx bringup complete",
     );
 
     Ok(AppState {
         db,
         config,
+        registry: Arc::new(registry),
         _log_guard: log_guard,
     })
 }

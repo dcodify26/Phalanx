@@ -38,6 +38,15 @@ pub mod optimization_runs;
 pub mod placeholder_backtest_runs;
 pub mod settings;
 
+// Plan 02-01 pre-declared placeholders for Plans 02-02/03. Each file is
+// a single-line stub that Wave 2 OVERWRITES with the real repository
+// module. Pre-declared here so Plans 02-02/03 don't have to edit lib.rs
+// and can run in parallel without conflicting on this file.
+pub mod audit_log;
+pub mod scores;
+pub mod season_transitions;
+pub mod tournament_seasons;
+
 /// Repository-layer errors. Mapped into `AppError` by the host via
 /// the `#[from] sqlx::Error` impl.
 #[derive(Debug, thiserror::Error)]

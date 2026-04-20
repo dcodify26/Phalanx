@@ -27,8 +27,8 @@ pub use editor::save_atomic;
 pub use error::MethodologyError;
 pub use migrate::{migrate_to_current, rewrite_file};
 pub use model::{
-    Citation, CitationKind, DrawdownPct, Family, Methodology, Parameter, ParameterKind, RiskHints,
-    Timeframe, TradesPerMonth,
+    Citation, CitationKind, DrawdownPct, Family, JsonValue, Methodology, Parameter, ParameterKind,
+    RiskHints, Timeframe, TradesPerMonth,
 };
 pub use registry::MethodologyRegistry;
 pub use validator::MethodologyValidator;

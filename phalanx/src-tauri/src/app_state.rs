@@ -13,6 +13,9 @@
 //! ties its lifetime to the Tauri-managed state, which lives until the
 //! app exits.
 
+use std::sync::Arc;
+
+use phalanx_methodology::MethodologyRegistry;
 use sqlx::SqlitePool;
 use tracing_appender::non_blocking::WorkerGuard;
 
@@ -24,6 +27,11 @@ pub struct AppState {
     pub db: SqlitePool,
     /// Layered config (defaults → TOML → env). Read-only after load.
     pub config: Config,
+    /// Methodology registry — loaded once at startup, reloaded on save
+    /// via `services::methodology::save_methodology`. Wrapped in `Arc`
+    /// so the registry can outlive AppState if it ever needs to be
+    /// captured by a long-running task. Plan 02-01 Task 3.
+    pub registry: Arc<MethodologyRegistry>,
     /// Lives for the app's lifetime so the non-blocking log writer
     /// can flush. Never read; never drop early.
     pub _log_guard: WorkerGuard,

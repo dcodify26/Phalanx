@@ -6,6 +6,15 @@
 //! import for the populated-Lab-on-first-run UX).
 
 pub mod ingest;
+pub mod methodology;
 pub mod mt4_discovery;
 pub mod sample_fixture;
 pub mod storage_safety;
+
+// Plan 02-01 Task 3 pre-declared placeholders for Wave 2 plans. Each
+// file is a single-line stub Plan 02-02 / Plan 02-03 OVERWRITES with
+// the real service implementation. Pre-declared here so the downstream
+// plans don't have to edit services/mod.rs and can run in parallel
+// without conflicting on this file.
+pub mod scoring;
+pub mod tournament;

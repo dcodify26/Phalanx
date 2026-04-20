@@ -133,6 +133,29 @@ export const commands = {
 	 *  exists purely for type binding generation.
 	 */
 	ingestProgressTypeMarker: () => typedError<{ stage: "reading"; file: string } | { stage: "hashing"; file: string; bytes: number } | { stage: "parsing"; file: string } | { stage: "persisting"; file: string } | { stage: "done"; file: string; id: string; kind: StoredKind } | { stage: "already_imported"; file: string; id: string; kind: StoredKind } | null, string>(__TAURI_INVOKE("_ingest_progress_type_marker")),
+	// IPC: list every methodology currently in the registry, sorted by id.
+	listMethodologies: () => typedError<Methodology[], string>(__TAURI_INVOKE("list_methodologies")),
+	/**
+	 *  IPC: fetch one methodology by id. `Err` if no methodology with that
+	 *  id is currently loaded.
+	 */
+	getMethodology: (id: string) => typedError<Methodology, string>(__TAURI_INVOKE("get_methodology", { id })),
+	/**
+	 *  IPC: save (create-or-overwrite) a methodology by id. Atomic write
+	 *  (temp + sync_all + rename) + schema validation + registry reload.
+	 *  Per-id mutex inside the service so concurrent saves of the same id
+	 *  serialise. Returns the parsed Methodology so the editor can refresh
+	 *  its view without a follow-up `get` call.
+	 */
+	saveMethodology: (id: string, yamlText: string) => typedError<Methodology, string>(__TAURI_INVOKE("save_methodology", { id, yamlText })),
+	/**
+	 *  IPC: validate a YAML methodology text against the FROZEN schema
+	 *  without touching disk. For the editor's "validate-as-you-type" flow.
+	 *  Returns the parsed Methodology on success; the SchemaViolation error
+	 *  carries pre-formatted "at <json-pointer>: <reason>" strings the
+	 *  editor can surface inline.
+	 */
+	validateMethodologyText: (yamlText: string) => typedError<Methodology, string>(__TAURI_INVOKE("validate_methodology_text", { yamlText })),
 };
 
 /* Types */
@@ -189,6 +212,19 @@ export type BacktestRunSummary = {
 };
 
 /**
+ *  Public-source citation. The HoF + Methodology Editor surface these
+ *  so users (and Compliance) can audit where a methodology came from.
+ */
+export type Citation = {
+	title: string,
+	url: string,
+	author?: string | null,
+	kind?: CitationKind | null,
+};
+
+export type CitationKind = "video" | "book" | "article" | "pdf" | "thread";
+
+/**
  *  Typed payload for Plan 00-05's `confirm_demo_broker` Tauri command.
  * 
  *  The `server` field is what the demo-verification gate checks against
@@ -208,6 +244,10 @@ export type DemoBroker = {
 	 *  Matched against the broker dictionary at enrolment time.
 	 */
 	server: string,
+};
+
+export type DrawdownPct = {
+	max?: number | null,
 };
 
 /**
@@ -234,6 +274,12 @@ export type EquityPointKind =
 "post_trade";
 
 /**
+ *  One of the 11 frozen methodology families. Variant order matches the
+ *  schema enum order — keep them in sync if you ever reshuffle.
+ */
+export type Family = "smc" | "ict" | "snr-mtf-tl" | "wyckoff" | "donchian" | "bollinger-mr" | "ema-ribbon" | "harmonic" | "stat-arb" | "engulfing" | "gap-go";
+
+/**
  *  Service-layer outcome — what the Tauri command returns to the UI.
  * 
  *  `Stored` is the happy path; `AlreadyImported` is the dedup short-
@@ -258,6 +304,27 @@ export type Locale =
 "dot" | 
 // `1.234,56` — comma as decimal separator (EU continent, parts of LATAM).
 "comma";
+
+/**
+ *  Top-level methodology document. After `MethodologyValidator::validate`
+ *  returns Ok, every field below is guaranteed to satisfy the schema's
+ *  constraints (length bounds, enum values, regex patterns, etc.) — the
+ *  Rust types intentionally use plain strings + Vec to keep the layer
+ *  thin; downstream consumers can rely on the validator's contract.
+ */
+export type Methodology = {
+	schema_version: number,
+	id: string,
+	name: string,
+	family: Family,
+	description: string,
+	symbols: string[],
+	timeframes: Timeframe[],
+	parameters: Parameter[],
+	template: string,
+	citations: Citation[],
+	risk_hints?: RiskHints | null,
+};
 
 /**
  *  One candidate MT4 install discovered by `scan_mt4_installs`.
@@ -359,11 +426,45 @@ export type Operation = {
 };
 
 /**
+ *  One free parameter exposed to the generator + scorer. METHOD-04 caps
+ *  the parameter count in Tournament mode.
+ */
+export type Parameter = {
+	name: string,
+	kind: ParameterKind,
+	/**
+	 *  Free-form default — schema does not constrain its type because
+	 *  `kind` determines the expected shape (int/float => number,
+	 *  bool => bool, enum => one of `values`).
+	 */
+	default: string,
+	min?: number | null,
+	max?: number | null,
+	values?: string[] | null,
+	description?: string | null,
+};
+
+export type ParameterKind = "int" | "float" | "bool" | "enum";
+
+/**
+ *  Optional authored hints about expected risk profile. The scorer can
+ *  flag a methodology that out-performs its expected_drawdown_pct as a
+ *  potential overfit canary.
+ */
+export type RiskHints = {
+	expected_trades_per_month?: TradesPerMonth | null,
+	expected_drawdown_pct?: DrawdownPct | null,
+};
+
+/**
  *  Which table the row landed in. The UI may render different detail
  *  affordances per kind (`Optimization` shows the parameter table,
  *  `Single` shows trades + equity).
  */
 export type StoredKind = "single" | "optimization";
+
+// MT4 timeframe whitelist. Schema enforces the same set; keep in lock-step.
+export type Timeframe = "M1" | "M5" | "M15" | "M30" | "H1" | "H4" | "D1" | "W1" | "MN1";
 
 /**
  *  A trade as the parser exposes it to downstream consumers.
@@ -391,6 +492,11 @@ export type TradeKind = { kind: "buy" } | { kind: "sell" } | { kind: "buy_limit"
  *  The original cell text is preserved verbatim.
  */
 { kind: "other"; label: string };
+
+export type TradesPerMonth = {
+	min?: number | null,
+	max?: number | null,
+};
 
 /* Tauri Specta runtime */
 async function typedError<T, E>(result: Promise<T>): Promise<{ status: "ok"; data: T } | { status: "error"; error: E }> {

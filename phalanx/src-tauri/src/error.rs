@@ -111,6 +111,20 @@ pub enum AppError {
     #[error("Source already imported (existing id: {existing_id})")]
     AlreadyImported { existing_id: String },
 
+    /// Scoring subsystem error — pre-declared by Plan 02-01 Task 3 so
+    /// Plan 02-02 (Wave 2) can use this variant without touching
+    /// shared error.rs in parallel with Plan 02-03. Plan 02-02 wires
+    /// the inner String to phalanx-scoring's structured error type.
+    #[error("Scoring error: {0}")]
+    Scoring(String),
+
+    /// Tournament subsystem error — pre-declared by Plan 02-01 Task 3 so
+    /// Plan 02-03 (Wave 2) can use this variant without touching
+    /// shared error.rs in parallel with Plan 02-02. Plan 02-03 wires
+    /// the inner String to phalanx-tournament's structured error type.
+    #[error("Tournament error: {0}")]
+    Tournament(String),
+
     #[error("{0}")]
     Other(String),
 }
