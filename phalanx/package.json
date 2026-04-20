@@ -19,6 +19,7 @@
   "dependencies": {
     "@tanstack/react-query": "^5.62.0",
     "@tauri-apps/api": "^2.1.1",
+    "@tauri-apps/plugin-dialog": "^2.7.0",
     "@tauri-apps/plugin-window-state": "^2.2.2",
     "lightweight-charts": "^5.0.0",
     "react": "^19.0.0",
