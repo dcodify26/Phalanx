@@ -75,16 +75,16 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### MQL4 EA Generator
 
-- [ ] **GEN-01**: Render compilable `.mq4` from `(Methodology, TraderSpec)` using a template engine (Phase 0 decides askama vs Tera)
+- [x] **GEN-01**: Render compilable `.mq4` from `(Methodology, TraderSpec)` using a template engine (Phase 0 decides askama vs Tera)
 - [x] **GEN-02**: Look-ahead lint pass blocks any template referencing `Close[0]`, `Open[0]`, `High[0]`, `Low[0]`, `iClose(..,0)`, `Bid`, `Ask`, or `Volume[0]` in signal-evaluation logic — built **before** the first generator template ships; the lint runs in CI on every commit
 - [x] **GEN-03**: All entry signal logic must use `shift=1` or higher; multi-timeframe lookups use `iBarShift` not `0`
-- [ ] **GEN-04**: Generated EA includes mandatory risk management — ATR-based position sizing, ATR-based stop-loss, max position cap, daily and total drawdown halt thresholds
+- [x] **GEN-04**: Generated EA includes mandatory risk management — ATR-based position sizing, ATR-based stop-loss, max position cap, daily and total drawdown halt thresholds
 - [ ] **GEN-05**: Magic-number sequence allocator — SQLite-backed counter in namespace 8000000-8999999, prevents collision when running multiple EAs
-- [ ] **GEN-06**: Position-size validator emitted into every EA — clamps to broker min/max lot, enforces account currency conversion
-- [ ] **GEN-07**: Weekend-close + Friday-cutoff filter, news-blackout window, broker GMT-offset input
+- [x] **GEN-06**: Position-size validator emitted into every EA — clamps to broker min/max lot, enforces account currency conversion
+- [x] **GEN-07**: Weekend-close + Friday-cutoff filter, news-blackout window, broker GMT-offset input
 - [ ] **GEN-08**: Atomic write to `MT4/Experts/EA_{TraderName}_{methodology_slug}.mq4`; write to temp + rename to avoid partial files
 - [ ] **GEN-09**: Phalanx writes generated `.mq4` files to `MT4/Experts/`; compilation is the user's responsibility via their existing Python-based MQL4 compile pipeline. Phalanx does NOT invoke `metaeditor.exe /compile`. Rescoped 2026-04-20 (see `.planning/compliance/metaeditor-eula-review.md` — resolution: N/A/SUPERSEDED).
-- [ ] **GEN-10**: Generated EA carries a metadata header — methodology, trader spec, generator version, scoring formula version, "synthetic curve from methodology template — actual backtest results will differ" disclaimer
+- [x] **GEN-10**: Generated EA carries a metadata header — methodology, trader spec, generator version, scoring formula version, "synthetic curve from methodology template — actual backtest results will differ" disclaimer
 - [ ] **GEN-11**: "Generate Single EA" UI route + per-methodology preview of the rendered MQL4 with syntax highlighting
 - [x] **GEN-12**: CI runs lint pass against all checked-in templates on every commit
 
@@ -273,16 +273,16 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 | TOURN-08 | Phase 2 | Complete |
 | TOURN-09 | Phase 2 | Complete |
 | TOURN-10 | Phase 2 | Complete |
-| GEN-01 | Phase 3 | Pending |
+| GEN-01 | Phase 3 | Complete |
 | GEN-02 | Phase 3 | Complete |
 | GEN-03 | Phase 3 | Complete |
-| GEN-04 | Phase 3 | Pending |
+| GEN-04 | Phase 3 | Complete |
 | GEN-05 | Phase 3 | Pending |
-| GEN-06 | Phase 3 | Pending |
-| GEN-07 | Phase 3 | Pending |
+| GEN-06 | Phase 3 | Complete |
+| GEN-07 | Phase 3 | Complete |
 | GEN-08 | Phase 3 | Pending |
 | GEN-09 | Phase 3 | Pending |
-| GEN-10 | Phase 3 | Pending |
+| GEN-10 | Phase 3 | Complete |
 | GEN-11 | Phase 3 | Pending |
 | GEN-12 | Phase 3 | Complete |
 | BATCH-01 | Phase 4 | Pending |

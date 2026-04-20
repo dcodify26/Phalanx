@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-04-19)
 ## Current Position
 
 Phase: 3 of 6 (MQL4 EA Generator)
-Plan: 1 of 4 complete — Phase 3 Wave 1 landed (Plan 03-01: lint foundation)
-Status: Phase 3 Wave 1 COMPLETE — shift_literal schema extension (v1 ADD-ONLY, FROZEN contract preserved), phalanx-mql4-lint pure crate (4 rules: banned_tokens, shift_guard, ibarshift_zero, ordersend_sl), LintFinding Rust-diagnostic output, CI lint step (GEN-12), Wave 2+3 placeholder files pre-declared, AppError::Generator/Lint/MagicExhausted. Wave 2 (03-02 generator engine + 03-03 magic allocator) and Wave 3 (03-04 generate command) can now execute.
-Last activity: 2026-04-20 — Plan 03-01 landed (3 atomic commits: 4438d51 Task 1 — shift_literal schema; 07e9f81 Task 2 — phalanx-mql4-lint crate; 1b404a7 Task 3 — Wave 2+3 placeholders).
+Plan: 2 of 4 complete — Phase 3 Wave 2A landed (Plan 03-02: generator engine + donchian template)
+Status: Phase 3 Wave 2 IN PROGRESS — 03-02 (generator engine) COMPLETE; 03-03 (magic allocator) COMPLETE (parallel). Wave 3 (03-04 generate command) depends on both and can now execute.
+Last activity: 2026-04-20 — Plan 03-02 landed (3 atomic commits: ccb5bae Task 1 — render API; 6eadc5c Task 2 — donchian template + lint integration; 3bb3a18 Task 3 — snapshot harness).
 
-Progress: [██░░░░░░░░] 25% (1/4 Phase 3 plans)
+Progress: [████░░░░░░] 50% (2/4 Phase 3 plans)
 
 ## Performance Metrics
 
@@ -155,6 +155,11 @@ Recent decisions affecting current work:
 - 03-01: ordersend_sl test fixtures use entry_price variable (not raw Bid/Ask) to isolate ordersend_sl rule from banned_tokens cross-firing.
 - 03-01: GEN-02 enforcement point is CI-only (phalanx-mql4-lint binary runs on every PR); re-linting post-render deleted per Musk Step 2 (templates are checked in, CI catches every change).
 - 03-01: Wave 2+3 pre-declared placeholder pattern extended from Phase 2 to Phase 3 — services/generate.rs, commands/generate.rs, magic_numbers.rs, ea_files.rs are single-line stubs; AppError::Generator/Lint/MagicExhausted pre-declared without From<> impls.
+- 03-02: Metadata header PREPENDED in Rust outside Tera render (emit_header() called after tera.render()) — template authors cannot drop the synthetic-curve disclaimer; SYNTHETIC_CURVE_DISCLAIMER const is a pub export for Compliance grep-audits.
+- 03-02: Tera autoescape_on(vec![]) explicit in build_tera() — MQL4 { } chars must not be HTML-escaped; documented in lib.rs + metadata.rs.
+- 03-02: MarketInfo(MODE_ASK/BID) required everywhere instead of raw Bid/Ask — phalanx-mql4-lint banned_tokens rule is not comment-aware, fires on Bid/Ask even in Tera {# #} comments and MQL4 comments.
+- 03-02: FIXTURES const slice over insta::glob feature — simpler, no feature flag needed, Phase 3.1 appends entries without harness rewrite.
+- 03-02: donchian YAML symbols updated to [XAUUSD, GBPJPY] (from [XAUUSD, EURUSD]) per TOURN-04 default symbols; 5 parameters added (channel_period, atr_period, atr_mult, risk_pct, entry_shift:shift_literal).
 
 ### Pending Todos
 
@@ -172,5 +177,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-04-20
-Stopped at: Plan 03-01 complete (Wave 1 of Phase 3). Phase 3 now 1/4 complete. Next: Plans 03-02 (MQL4 generator engine — Wave 2) and 03-03 (magic allocator — Wave 2) can run in parallel. Plan 03-04 (generate command + UI — Wave 3) depends on both. Key commits: 03-01 [4438d51, 07e9f81, 1b404a7].
+Stopped at: Plan 03-02 complete (Wave 2A of Phase 3). Phase 3 now 2/4 complete. Next: Plan 03-04 (generate command + UI — Wave 3) depends on 03-02 + 03-03 (both done). Key commits: 03-02 [ccb5bae Task 1, 6eadc5c Task 2, 3bb3a18 Task 3].
 Resume file: None
