@@ -66,7 +66,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. User can view a per-score breakdown that shows each component (Log R², Sharpe, Sortino, Calmar, Ulcer, monthly consistency, tail-risk penalty, OOS-degradation penalty) and the final composite, with the scoring formula version recorded against every score.
   5. User can advance a season through its phases (Submissions → Backtesting → Judging → Top-3 Selection → Forward-Test → Settlement) and the state persists across app restarts; every gate decision is logged with timestamp + scoring formula version in the audit trail.
   6. Top-3 selection requires ≥ 70% positive OOS windows AND highest composite score AND parameter sensitivity within ±10%/±20% tolerance; methodologies declaring more than 5 free parameters are blocked from the Tournament without an explicit override flag.
-**Plans**: TBD
+**Plans**: 4 plans (Wave 1: 02-01 || 02-02 || 02-03; Wave 2: 02-04)
+- [ ] 02-01-PLAN.md — Methodology Registry crate expansion + 7 new starter YAMLs (8 total) + atomic save flow + 4 Tauri commands (METHOD-01..07)
+- [ ] 02-02-PLAN.md — Scoring engine crate (composite formula + tail-risk + OOS-degradation + structural risk filter BEFORE scoring + 200-trade gate + formula version + proptest invariants) + scores migration + eager scoring on ingest (SCORE-01..08)
+- [ ] 02-03-PLAN.md — Tournament engine crate (event-sourced season state machine + WFO stepper + Tournament-mode submission gate + top-3 selection + sensitivity check data structure + audit trail) + tournament migration + 5 Tauri commands (TOURN-01..10)
+- [ ] 02-04-PLAN.md — Frontend (Methodology Editor route with Form + Monaco YAML mode + Tournament view route with state machine + Lab Score Breakdown panel + Lab leaderboard Score column + MainAppShell tabs) (METHOD-06, SCORE-08 UI surfaces)
 
 ### Phase 3: MQL4 EA Generator (with look-ahead lint)
 **Goal**: Render compilable `.mq4` from `(Methodology, TraderSpec)` with safety gates that make look-ahead bias and unsafe risk patterns impossible to ship. Build the look-ahead lint **before** the first generator template.
@@ -126,7 +130,7 @@ Phases execute in numeric order: 0 → 1 → 2 → 3 → 4 → 5 → 6 (decimals
 |-------|----------------|--------|-----------|
 | 0. Foundation + Compliance Gates | 5/5 | Complete    | 2026-04-19 |
 | 1. MT4 `.htm` Ingestion Vertical Slice | 1/4 | Complete    | 2026-04-20 |
-| 2. Methodology Registry + Tournament Scoring + WFO | 0/TBD | Not started | - |
+| 2. Methodology Registry + Tournament Scoring + WFO | 0/4 | Not started | - |
 | 3. MQL4 EA Generator (with look-ahead lint) | 0/TBD | Not started | - |
 | 4. Batch Orchestration + Phalanx 100 Roster + UI Port | 0/TBD | Not started | - |
 | 5. Forward-Test on Demo Broker + Hall of Fame | 0/TBD | Not started | - |
