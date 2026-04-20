@@ -69,7 +69,26 @@ pub enum RepositoryError {
     /// + parameter_sets_json columns introduced in Plan 01-02.
     #[error("json error: {0}")]
     Json(#[from] serde_json::Error),
+
+    // ── Phase 03 — magic-number allocator errors (Plan 03-03) ────────────────
+    /// All 1M slots in `[8_000_000, 8_999_999]` have been claimed.
+    /// Plan 03-04's host-layer mapping routes this to `AppError::MagicExhausted`.
+    #[error("magic number namespace exhausted (8_000_000..8_999_999)")]
+    MagicNamespaceExhausted,
+
+    /// Every retry attempt found its candidate taken by a concurrent claimer.
+    /// Indicates pathological concurrency — should not occur in normal usage.
+    #[error("magic number allocation conflict after {attempts} retries")]
+    MagicAllocationConflict { attempts: u32 },
+
+    /// `revoke` was called on a magic that does not exist or is already revoked.
+    #[error("magic number {magic} not found or already revoked")]
+    MagicNotFound { magic: i64 },
 }
+
+// ── Phase 03 re-exports ───────────────────────────────────────────────────────
+pub use magic_numbers::{MagicAllocator, EXHAUSTION_WARN_THRESHOLD, NAMESPACE_MAX, NAMESPACE_MIN};
+pub use ea_files::{EaFileInput, EaFileRow, get_ea_file, insert_ea_file, list_ea_files_for_trader, soft_delete_ea_file};
 
 /// Open the Phalanx SQLite store at `<storage_dir>/phalanx.db`,
 /// applying init pragmas + migrations. Idempotent — re-running on an
