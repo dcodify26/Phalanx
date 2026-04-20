@@ -21,6 +21,6 @@ pub use onboarding::{Mt4InstallCandidate, OnboardingState, OnboardingStep};
 // (producer), phalanx-repository (persistence), and the Tauri host's
 // IPC layer (Plan 01-03).
 pub use backtest::{
-    BrokerLabel, EquityPoint, EquityPointKind, Locale, Mt4Build, Operation, SummaryMetrics,
-    Trade, TradeKind,
+    BacktestReport, BrokerLabel, EquityPoint, EquityPointKind, Locale, Mt4Build, Operation,
+    SummaryMetrics, Trade, TradeKind,
 };

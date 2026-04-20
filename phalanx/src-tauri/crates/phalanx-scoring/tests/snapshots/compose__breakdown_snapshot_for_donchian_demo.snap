@@ -1,0 +1,48 @@
+---
+source: crates/phalanx-scoring/tests/compose.rs
+expression: "&breakdown"
+---
+{
+  "metrics": {
+    "log_r2": 0.9892332907323624,
+    "sharpe": 4.217821679667781,
+    "sortino": null,
+    "calmar": 223320100723213.22,
+    "ulcer": 0.0,
+    "monthly_consistency": null,
+    "tail_risk_penalty": 0.0
+  },
+  "weights": {
+    "log_r2": 0.3,
+    "sharpe": 0.1,
+    "sortino": 0.1,
+    "calmar": 0.1,
+    "ulcer": 0.1,
+    "monthly_consistency": 0.1,
+    "tail_risk_penalty": 0.1,
+    "oos_degradation_penalty": 0.1
+  },
+  "structural_filter": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "martingale",
+        "passed": true,
+        "details": "No martingale-style position scaling detected"
+      },
+      {
+        "name": "grid",
+        "passed": true,
+        "details": "No grid-trading pattern detected"
+      },
+      {
+        "name": "asymmetric_payoff",
+        "passed": true,
+        "details": "All wins or all losses -- asymmetric payoff check skipped"
+      }
+    ]
+  },
+  "is_score": 0.9626748357569878,
+  "final_score": 0.9626748357569878,
+  "formula_version": 1
+}

@@ -200,6 +200,27 @@ pub struct EquityPoint {
     pub kind: EquityPointKind,
 }
 
+// ─── Backtest report (aggregate) ────────────────────────────────────
+
+/// A complete backtest report as consumed by the scoring engine.
+///
+/// This type aggregates the individual domain types into a single value
+/// that `phalanx-scoring` (Phase 2) can operate on without depending on
+/// `phalanx-mt4-parser`. The Tauri host's `services::scoring` module
+/// reconstructs this from the `backtest_runs` DB row.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct BacktestReport {
+    pub source_path: String,
+    pub source_hash: String,
+    pub encoding: String,
+    pub locale: Locale,
+    pub mt4_build: Mt4Build,
+    pub broker_label: BrokerLabel,
+    pub summary: SummaryMetrics,
+    pub trades: Vec<Trade>,
+    pub equity_points: Vec<EquityPoint>,
+}
+
 // ─── Tests ──────────────────────────────────────────────────────────
 
 #[cfg(test)]
