@@ -82,10 +82,10 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **GEN-05**: Magic-number sequence allocator — SQLite-backed counter in namespace 8000000-8999999, prevents collision when running multiple EAs
 - [x] **GEN-06**: Position-size validator emitted into every EA — clamps to broker min/max lot, enforces account currency conversion
 - [x] **GEN-07**: Weekend-close + Friday-cutoff filter, news-blackout window, broker GMT-offset input
-- [ ] **GEN-08**: Atomic write to `MT4/Experts/EA_{TraderName}_{methodology_slug}.mq4`; write to temp + rename to avoid partial files
-- [ ] **GEN-09**: Phalanx writes generated `.mq4` files to `MT4/Experts/`; compilation is the user's responsibility via their existing Python-based MQL4 compile pipeline. Phalanx does NOT invoke `metaeditor.exe /compile`. Rescoped 2026-04-20 (see `.planning/compliance/metaeditor-eula-review.md` — resolution: N/A/SUPERSEDED).
+- [x] **GEN-08**: Atomic write to `MT4/Experts/EA_{TraderName}_{methodology_slug}.mq4`; write to temp + rename to avoid partial files
+- [x] **GEN-09**: Phalanx writes generated `.mq4` files to `MT4/Experts/`; compilation is the user's responsibility via their existing Python-based MQL4 compile pipeline. Phalanx does NOT invoke `metaeditor.exe /compile`. Rescoped 2026-04-20 (see `.planning/compliance/metaeditor-eula-review.md` — resolution: N/A/SUPERSEDED).
 - [x] **GEN-10**: Generated EA carries a metadata header — methodology, trader spec, generator version, scoring formula version, "synthetic curve from methodology template — actual backtest results will differ" disclaimer
-- [ ] **GEN-11**: "Generate Single EA" UI route + per-methodology preview of the rendered MQL4 with syntax highlighting
+- [x] **GEN-11**: "Generate Single EA" UI route + per-methodology preview of the rendered MQL4 with syntax highlighting
 - [x] **GEN-12**: CI runs lint pass against all checked-in templates on every commit
 
 ### Batch Orchestration
@@ -280,10 +280,10 @@ Which phases cover which requirements. Each REQ-ID maps to exactly one phase.
 | GEN-05 | Phase 3 | Complete |
 | GEN-06 | Phase 3 | Complete |
 | GEN-07 | Phase 3 | Complete |
-| GEN-08 | Phase 3 | Pending |
-| GEN-09 | Phase 3 | Pending |
+| GEN-08 | Phase 3 | Complete |
+| GEN-09 | Phase 3 | Complete (SUPERSEDED) |
 | GEN-10 | Phase 3 | Complete |
-| GEN-11 | Phase 3 | Pending |
+| GEN-11 | Phase 3 | Complete |
 | GEN-12 | Phase 3 | Complete |
 | BATCH-01 | Phase 4 | Pending |
 | BATCH-02 | Phase 4 | Pending |
