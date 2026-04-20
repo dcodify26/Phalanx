@@ -12,7 +12,7 @@ Phalanx is built in seven phases that each ship a verifiable, demoable slice of 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 0: Foundation + Compliance Gates** - Tauri/Rust/SQLite scaffold, frozen methodology schema, disclaimer + demo-only gates, onboarding wizard, test infrastructure
+- [x] **Phase 0: Foundation + Compliance Gates** - Tauri/Rust/SQLite scaffold, frozen methodology schema, disclaimer + demo-only gates, onboarding wizard, test infrastructure (completed 2026-04-20)
 - [ ] **Phase 1: MT4 `.htm` Ingestion Vertical Slice** - Drop one .htm → see one row in Lab; parser passes against ≥5 broker locales
 - [ ] **Phase 2: Methodology Registry + Tournament Scoring + WFO** - Schema-frozen registry, composite score with structural risk filter, walk-forward + OOS-degradation, season state machine
 - [ ] **Phase 3: MQL4 EA Generator (with look-ahead lint)** - Compilable .mq4 produced from `(Methodology, TraderSpec)`; look-ahead lint built **before** first template
@@ -120,7 +120,7 @@ Phases execute in numeric order: 0 → 1 → 2 → 3 → 4 → 5 → 6 (decimals
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 0. Foundation + Compliance Gates | 4/5 | In Progress | - |
+| 0. Foundation + Compliance Gates | 4/5 | Complete    | 2026-04-20 |
 | 1. MT4 `.htm` Ingestion Vertical Slice | 0/TBD | Not started | - |
 | 2. Methodology Registry + Tournament Scoring + WFO | 0/TBD | Not started | - |
 | 3. MQL4 EA Generator (with look-ahead lint) | 0/TBD | Not started | - |

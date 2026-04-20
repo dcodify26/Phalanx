@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(echo 'export PATH=\"/c/Users/duy19/.cargo/bin:$PATH\"')",
+      "Bash(export PATH=\"/c/Users/duy19/.cargo/bin:$PATH\")",
+      "Bash(cargo --version)"
+    ]
+  }
+}
